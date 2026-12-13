@@ -11,7 +11,11 @@
 | Project takeover | [Guide](../playbooks/project-takeover/README.en.md) · [Report](../playbooks/project-takeover/templates/takeover-report.en.md) | [接手指南](../playbooks/project-takeover/README.md) · [报告](../playbooks/project-takeover/templates/takeover-report.md) |
 | Evidence | [Log](../templates/en/evidence-log.md) · [Responsible use](compliance-and-safety.en.md) | [证据日志](../templates/evidence-log.md) · [合规边界](compliance-and-safety.md) |
 
-## 专题资料 · Further reading in Chinese
+## 团队工程 · Team engineering
+
+[English field guide](engineering.en.md) · [Task specification](../templates/en/task-spec.md) · [Architecture map](../templates/en/architecture-map.md) · [Project rules](../templates/en/global-agent-rules.md) · [Merge review](../templates/en/merge-gate.md)
+
+The original articles and registry notes below are in Chinese. The English field guide covers the team workflow, maintenance, extension evaluation and upstream checks.
 
 | 主题 | 资料 |
 | --- | --- |

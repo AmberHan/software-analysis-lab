@@ -1,5 +1,7 @@
 # 全局 Agent 规则模板
 
+[English](en/global-agent-rules.md)
+
 > 放进全局 CLAUDE.md / AGENTS.md，只保留适用于大多数会话的规则；项目专属规则放项目文件，重复流程做成 Skill。定期用 `prompts/07-agent-text-audit.md` 审计删减。
 
 ## 沟通
