@@ -1,5 +1,7 @@
 # 项目接手报告：<项目名>
 
+[English](takeover-report.en.md) · [接手指南](../README.md)
+
 - 接手日期：
 - 分支 / 提交：
 - 原维护者与交接材料：

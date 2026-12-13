@@ -1,5 +1,7 @@
 # 合规与安全边界
 
+[English](compliance-and-safety.en.md) · [首页](../README.zh-CN.md)
+
 ## 允许
 
 - 分析合法取得的软件样本、官方文档、公开资料和自有试用账号内的正常功能。

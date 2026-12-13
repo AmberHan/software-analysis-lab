@@ -1,47 +1,52 @@
 # Software Analysis Lab
 
-软件分析与维护工作台，包含两套共用证据方法的工作流：
+**English** · [简体中文](README.zh-CN.md)　|　[Examples](cases/README.md) · [Library](docs/README.md) · [MIT](LICENSE)
 
-1. **竞品分析**：系统拆解友商软件的功能、交互、实现思路与取舍，转化成我们自己的产品与技术决策。
-2. **项目接手与维护**（`playbooks/project-takeover/`）：快速接手陌生/大型项目，先达到能跑、能改、能验证、能回滚，再按证据优化和治理。
+**What does this product actually do? What can I safely change in a codebase I just inherited?**
 
-## 解决什么问题
+Two Markdown playbooks for product teams and maintainers. Use the prompts with an AI assistant or fill in the reports yourself. Every recommendation links back to an observation, an inference or a question you can test.
 
-- 功能看不全：只看界面，漏掉隐藏流程、配置、导入导出、权限、异常处理和后台任务。
-- 做法看不清：知道对方有某功能，但不知道数据流、模块边界、性能与容错怎么做。
-- 结论不可信：把推测写成事实，借鉴时踩坑。
-- 经验不沉淀：每次分析从零开始，好用的逆向 Skill 和提示词没有持续优化。
+| Your goal | Start here | See a finished example | Take a template |
+| --- | --- | --- | --- |
+| Decide which product behavior to adopt | [Product analysis](prompts/README.en.md) | [Filtered CSV export](cases/filtered-export.md) | [Decision report](templates/en/case-report.md) |
+| Make the first change in an unfamiliar repo | [Project takeover](playbooks/project-takeover/README.en.md) | [This repo's handoff](cases/repo-handoff.md) | [Handoff report](playbooks/project-takeover/templates/takeover-report.en.md) |
 
-## 工作流
+## Try it in a minute
 
-1. **立项与边界**：确认样本来源、授权范围、分析目标和禁止事项。见 `prompts/00-intake.md`。
-2. **功能盘点**：从界面、文档、配置、文件、接口多路罗列功能。见 `prompts/01-feature-inventory.md`。
-3. **静态分析**：文件结构、技术栈、依赖、资源、字符串、导入表、配置与数据模型。见 `prompts/02-static-analysis.md`。
-4. **动态分析**：隔离环境运行，观察进程、文件、注册表/配置、网络、性能与异常行为。见 `prompts/03-dynamic-analysis.md`。
-5. **接口与协议**：在授权范围内梳理 API、数据格式、同步与更新机制。见 `prompts/04-network-api-analysis.md`。
-6. **对比与借鉴决策**：哪些借鉴、哪些不借、如何用自己的架构实现。见 `prompts/05-comparison-and-adoption.md`。
-7. **报告复核**：逐条核对证据等级，删除无证据结论。见 `prompts/06-report-review.md`。
-8. **Agent 文本审计**：定期审计面向 Agent 的文本，能转代码的转代码。见 `prompts/07-agent-text-audit.md`。
-9. **安全审计**：先机械扫描后模型判断，结论标证据等级。见 `prompts/08-security-audit.md`。
+A table has three rows. You filter it down to two, click **Export CSV** and get two rows. **Where did the filtering happen?**
 
-## 目录
+Copy this self-contained prompt into your assistant, or [solve it on paper](cases/filtered-export.md). No installation needed.
 
-- `prompts/`：分阶段提示词，可直接复制到内网 AI 工具。
-- `skills/competitor-software-analysis/`：自有 Skill，把整套流程固化给 Claude Code / Codex 等 Agent。
-- `templates/`：案例报告、证据日志、任务规格、架构地图、合并前安检、全局规则、一键验证脚本模板。
-- `registry/`：第三方 Skill / MCP / 工具候选与已采用清单，含评估标准与上游登记。
-- `cases/`：脱敏后的案例索引。样本、密钥、真实数据、友商受版权保护的资产不入库。
-- `docs/`：维护规范、多 Agent 协作、团队 AI 工作流、扩展机制选型、Skill 评估、合规与安全、上游同步策略。
-- `tools/check-upstreams.sh`：只读检查登记的上游开源项目是否有新提交，不克隆、不执行上游代码。
+```text
+E01  The filtered view shows IDs 11 and 13.
+E02  The export contains 11 and 13.
+E03  Clearing the filter exports 11, 12 and 13.
+E04  A setting reads export_scope = current_view.
 
-## 证据等级
+Review the claim "The server filters the export, so it cannot export all rows."
+Separate A (observed), B (inferred) and C (unverified) claims.
+Cite evidence IDs, identify a contradiction and propose one acceptance test
+for an export button. Use only the evidence above.
+```
 
-- **A 已证实**：官方文档、实际运行观察、日志/抓包/文件证据可复现。
-- **B 强推断**：静态证据与动态现象互相印证，但未直接观察到内部实现。
-- **C 待验证**：只有单一线索或经验猜测，必须标注验证方法。
+| Grade | What you can write in the report |
+| --- | --- |
+| **A · Confirmed** | The first file contains exactly the two visible IDs. E01 and E02 agree. |
+| **B · Inferred** | The current view likely sets the default scope. E01–E04 support this. |
+| **C · Unverified** | The server performs the filtering. Check the export handler in an authorized implementation. |
 
-报告里每条关键结论都要标证据等级和来源。没有证据的功能不写进“已确认”清单。
+E03 disproves the claim that exporting all rows is impossible. That's enough to design a better label and a test, even while the implementation remains unknown.
 
-## 边界
+## Use it on your own project
 
-只做合法授权范围内的竞品研究、互操作性与安全分析。不绕过许可证、付费墙、DRM、登录或访问控制；不提取他人凭据与密钥；不复制友商代码、文案、图标等受保护资产。借鉴的是功能思想、交互模式和工程取舍，实现用自己的代码完成。详见 `docs/compliance-and-safety.md`。
+1. **Choose a decision.** Name the behavior you need to understand or the first change you want to ship. Set [scope and permissions](docs/compliance-and-safety.en.md).
+2. **Keep an [evidence log](templates/en/evidence-log.md).** Cite the source of each claim. For C, write down the smallest check that could settle it.
+3. **Review the decision.** Challenge the strongest assumption. Attach an acceptance test to a feature proposal or a rollback step to a maintenance change.
+
+Using a coding agent? Point it to the [product analysis skill](skills/competitor-software-analysis/SKILL.md) or [maintenance skill](skills/project-takeover-maintenance/SKILL.md) and specify your output language. The [library](docs/README.md) also indexes advanced Chinese-language material.
+
+## Contribute
+
+A good first contribution is a small fictional example where a plausible conclusion turns out to be wrong. Include the input, your evidence grades and the check that changed your mind. Keep real reports, captures, credentials and third-party assets private.
+
+[Browse examples](cases/README.md) · [MIT license](LICENSE)

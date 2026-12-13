@@ -1,9 +1,18 @@
 ---
 name: project-takeover-maintenance
-description: 快速接手、优化和维护陌生或大型项目：跑通基线、绘制项目地图、识别热点与风险、建立验证安全网和维护规范。用户提到接手新项目、项目交接、老项目维护、优化治理时使用。
+description: Take over and maintain an unfamiliar project with a baseline, dependency map and rollback plan. 快速接手、优化和维护陌生或大型项目，跑通基线、绘制项目地图、识别热点与风险、建立验证安全网和维护规范。
 ---
 
 # 项目接手与维护
+
+## English workflow
+
+Respond in the user's language. Start with a read-only review. Cite files, commits and observed runs. Keep unknowns separate from measured results.
+
+1. Record the revision, environment, build, startup, tests and known failures. Distinguish suggested commands from executed ones.
+2. Map entry points, module boundaries, dependencies, data flow, deployment and rollback. Rank risks by impact, change frequency and missing tests.
+3. Choose a reversible first change. Establish a regression or characterization test before modifying a fragile area. Keep refactoring separate from behavior changes.
+4. Measure one improvement at a time against a baseline. Deliver a handoff report with verification commands, recovery steps, a 30/60/90-day plan and open questions.
 
 ## 原则
 

@@ -1,5 +1,7 @@
 # 竞品分析报告：<软件名> <版本>
 
+[English](en/case-report.md) · [证据日志](evidence-log.md)
+
 - 分析日期：
 - 样本来源与哈希：
 - 分析目标：

@@ -1,5 +1,9 @@
 # 项目快速接手、优化与维护规范
 
+[English](README.en.md) · [示例](../../cases/repo-handoff.zh-CN.md) · [接手报告](templates/takeover-report.md)
+
+按需复制提示词：[只读盘点](prompts/01-takeover-scan.md) → [健康检查](prompts/02-health-check.md) → [优化方案](prompts/03-optimization-plan.md)。
+
 目标：接手一个陌生项目时，先用最短时间达到“能跑、能改、能验证、能上线、能回滚”，再按证据优化，而不是一上来重构。
 
 ## 四个阶段
