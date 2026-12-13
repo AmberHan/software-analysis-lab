@@ -23,5 +23,6 @@
 | dstack（pstack fork） | Lauren Tan 工程技能包的跨工具版：61 技能、22 playbook、25 原则，入口按任务路由，how/why/blast-radius 三件套带证据阶梯，另有验证技能生成器 | https://github.com/EvilIrving/prompts-can/tree/promptpaste/dstack | Skill 包 | 机制已试跑，整包未采用（2026-12-14，P1）。[试用记录](../docs/dstack-pilot.md) · MIT。不要整包安装（与 Matt Pocock、Addy Osmani 包重叠），只提取机制，详见[研究简报](../docs/research-dstack-2026-12-14.md)；其自治规则与本仓确认边界冲突，脚本未经安全审查不运行。注意与同名 GPU 编排项目无关 |
 | Ponytail | 编码前先检查现有能力，减少重复实现 | [官方仓库](https://github.com/DietrichGebert/ponytail) | Skill/插件 | 暂缓（2026-12-14）。与已有流程重叠，未核实本仓增益。仅跟踪，不安装。[评估依据](../docs/research-ponytail-2026-12-14.md) |
 | Craft Anything | 纯 Rust clean-room 引擎：Study→Build→Check→Ready，研究原版外部表现后独立实现再比对迭代，320 工具 CLI+MCP | https://github.com/storytold/craft-anything | 工具/MCP | 待评估（2026-12-14 登记，P1）：MIT/Apache-2.0 双许可，early alpha。只提取机制不整包，方案见 `docs/research-craft-anything-2026-12-14.md`；Codex 适配官方未在真实安装验证，320 工具面装前安全审查，Clean room 是工具层规则非 OS 沙箱 |
+| Claude-BugHunter | 85 技能、16 命令，681 份 HackerOne 报告提炼 24 类漏洞模式，7 问验证关卡治假阳性 | https://github.com/elementalsouls/Claude-BugHunter | Skill 包 | 待评估（2026-12-14 登记，P1）：MIT，38,078 星（2026-12-14 核对）。只提取 7 问关卡与 24 类模式索引补强安全审计提示词，不整包安装、脚本不运行，方案见 `docs/research-claude-bughunter-2026-12-14.md`；含企业攻击链内容，只限自有/已授权资产 |
 
 评估时重点核对：许可证、最近维护、脚本是否安全、是否要求外传样本、与内网环境的兼容性（离线可用性）。
