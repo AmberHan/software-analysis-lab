@@ -4,6 +4,8 @@
 
 Issue、提交和 PR 都可以用中文或英文。
 
+Muse 和 Codex 共用[交接页](AGENTS.md)。调研回报按任务号提交，先看[采用标准](docs/skill-evaluation.md)。一般贡献者沿用自己的 Git 身份。
+
 ## 选择一个小改动
 
 - **案例**　使用虚构输入，给出一条观察、一个容易误判的推断和验证方法。参考 [CSV 练习](cases/filtered-export.zh-CN.md)。

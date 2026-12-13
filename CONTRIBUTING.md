@@ -4,6 +4,8 @@
 
 You can write an issue, commit or pull request in English or Chinese.
 
+Muse and Codex use a shared [handoff page](AGENTS.md) for research requests and review decisions. Other contributors should use their own Git identities.
+
 ## Pick a small change
 
 - **Example** — Use fictional inputs. Include one observation, one tempting inference and the evidence that would settle it. See the [CSV exercise](cases/filtered-export.md).

@@ -28,6 +28,8 @@ After an incident, restore service first. Document the timeline, the cause and w
 
 ## Choose an extension
 
+Keep ordinary findings out of the repository. Use the [handoff page](../AGENTS.md) for actionable research. Adopt only when a reproducible gain addresses a specific gap, independent user feedback supports the change, and the benefit justifies the ongoing cost. Stars and author claims alone are insufficient. If evidence is missing, state what would justify another review. Prefer improving an existing tool to installing an overlapping bundle.
+
 [扩展选型](extension-selection.md) · [Skill 评估](skill-evaluation.md)
 
 | Need | Starting point | Check before adopting |
