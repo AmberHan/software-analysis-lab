@@ -18,3 +18,4 @@ OpenSRE	Tracer-Cloud/opensre	73d8f596dddae040cbfd2838548010174b28cf41	2026-12-14
 Cloudflare Security Audit Skill	cloudflare/security-audit-skill	b76cf16b6b6b9d386f37ca15dbc8b4d292c9a7f6	2026-12-14	待评估，安全审计	HEAD
 dstack (pstack fork)	EvilIrving/prompts-can	ebe4b062c25a86cbc4a93f478ba66033c8b0fbc7	2026-12-14	已试用验证方法，分支更新后人工复核 dstack 子目录，不安装整包	refs/heads/promptpaste
 Ponytail	DietrichGebert/ponytail	5cc61361772831d090f2f4c37129580d3be692ff	2026-12-14	暂缓，仅观察，不安装	HEAD
+Craft Anything	storytold/craft-anything	44e20e77260cdfd717e6b3e070876cf05fb4c7dd	2026-12-14	待评估，early alpha，只提取机制不整包安装	HEAD
