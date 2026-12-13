@@ -20,5 +20,6 @@
 | CLI-Anything | 自动把任意软件包成结构化 CLI 让 Agent 调用 | https://github.com/HKUDS/CLI-Anything | 框架 | 待评估：竞品动态分析与自有工具 Agent 化，只对授权软件使用 |
 | Chrome DevTools MCP | Chrome 官方 MCP，Agent 直接操控真实浏览器调试、截图、测性能 | https://github.com/ChromeDevTools/chrome-devtools-mcp | MCP | 待评估：动态分析与前端验证，官方实现优先 |
 | OpenSRE | 读 CI 日志定位根因、把修复推到 PR 分支等人审 | https://github.com/Tracer-Cloud/opensre | 工具 | 待评估：只开 PR 不直合，符合评审规范 |
+| dstack（pstack fork） | Lauren Tan 工程技能包的跨工具版：61 技能、22 playbook、25 原则，入口按任务路由，how/why/blast-radius 三件套带证据阶梯，另有验证技能生成器 | https://github.com/EvilIrving/prompts-can/tree/promptpaste/dstack | Skill 包 | 待评估（2026-12-14 登记，P1）：MIT。不要整包安装（与 Matt Pocock、Addy Osmani 包重叠），只提取机制，方案见 `docs/research-dstack-2026-12-14.md`；其自治规则与本仓确认边界冲突，脚本未经安全审查不运行。注意与同名 GPU 编排项目无关 |
 
 评估时重点核对：许可证、最近维护、脚本是否安全、是否要求外传样本、与内网环境的兼容性（离线可用性）。

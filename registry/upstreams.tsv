@@ -16,3 +16,4 @@ CLI-Anything	HKUDS/CLI-Anything	34f519533bc175d2fe287ab8316b0dd99bb9cc43	2026-12
 Chrome DevTools MCP	ChromeDevTools/chrome-devtools-mcp	09ccf1c00bcbe3fa8d4d89fd1313c6cca69bc0e9	2026-12-14	待评估，浏览器动态分析
 OpenSRE	Tracer-Cloud/opensre	73d8f596dddae040cbfd2838548010174b28cf41	2026-12-14	待评估，CI 修复
 Cloudflare Security Audit Skill	cloudflare/security-audit-skill	b76cf16b6b6b9d386f37ca15dbc8b4d292c9a7f6	2026-12-14	待评估，安全审计
+dstack (pstack fork)	EvilIrving/prompts-can	ebe4b062c25a86cbc4a93f478ba66033c8b0fbc7	2026-12-14	待评估，promptpaste 分支 dstack 子目录，只提取机制不整包安装
