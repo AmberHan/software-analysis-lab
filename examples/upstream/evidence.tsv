@@ -1,0 +1,6 @@
+id	grade	claim	source	next_check
+E01	A	The previous workflow returned success when issue creation failed in the offline simulation.	26468f4, upstream-check.yml, simulated gh exit 4	Compare with E02
+E02	A	The new notifier propagates exit 4 on creation failure and exit 3 on list failure.	tests/test_upstreams.sh, create-error and list-error	Repeat offline regression test
+E03	A	A mixed run creates one notification and exits 2 in the simulation.	tests/test_upstreams.sh, mixed	Repeat offline regression test
+E04	B	Weekly update failures should now be visible to maintainers who review failed jobs.	E02, E03 and the workflow run step	Review a scheduled run
+E05	C	The hosted job can create an issue in this repository.	Offline doubles do not exercise hosted permissions	Check the next legitimate update and its issue link

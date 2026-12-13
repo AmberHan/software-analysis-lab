@@ -1,0 +1,6 @@
+id	grade	claim	source	next_check
+E01	A	离线模拟创建 Issue 失败时，旧工作流仍返回成功。	26468f4 的 upstream-check.yml，模拟 gh 退出码 4	与 E02 对照
+E02	A	新脚本在创建失败和列表查询失败时分别返回 4 和 3。	tests/test_upstreams.sh 的 create-error 与 list-error	重跑离线回归测试
+E03	A	混合场景下创建一条模拟通知，并以 2 退出。	tests/test_upstreams.sh 的 mixed	重跑离线回归测试
+E04	B	查看失败任务的维护者应能发现每周更新通知异常。	E02、E03 及工作流调用步骤	核对一次定时运行结果
+E05	C	线上任务具有在当前仓库创建 Issue 的权限。	离线模拟未覆盖托管环境权限	下次正常更新后核对运行结果及 Issue 链接

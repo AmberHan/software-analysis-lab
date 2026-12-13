@@ -1,51 +1,51 @@
 # Software Analysis Lab
 
-[English](README.md) · **简体中文**　|　[案例](cases/README.md) · [资料索引](docs/README.md) · [MIT 许可](LICENSE)
+[English](README.md) · **简体中文** · [命令行](docs/cli.zh-CN.md) · [案例](cases/README.md) · [参与贡献](CONTRIBUTING.zh-CN.md) · [MIT 许可](LICENSE)
 
-**竞品的功能到底怎么用？刚接手一个项目，第一处改动从哪里开始？**
+**接手陌生项目，先生成一份 Markdown 交接清单。** 找到可能的入口、测试和工作流，再把观察结果、推断依据和待验证事项分开记录。
 
-这里有两套给产品和工程团队的 Markdown 工作流。你可以把提示词交给 AI，也可以自己填写报告。每条建议都能追溯到观察结果、推断依据或下一步验证方法。
+![salab 项目接手清单，展示候选入口、测试数量和下一步验证](assets/demo.zh-CN.svg)
 
-| 你的目标 | 从这里开始 | 看完整示例 | 复制模板 |
-| --- | --- | --- | --- |
-| 判断哪些竞品功能值得做 | [竞品分析](prompts/README.md) | [筛选后导出 CSV](cases/filtered-export.zh-CN.md) | [竞品分析报告](templates/case-report.md) |
-| 在陌生项目里完成第一次改动 | [项目接手](playbooks/project-takeover/README.md) | [接手本仓库](cases/repo-handoff.zh-CN.md) | [项目接手报告](playbooks/project-takeover/templates/takeover-report.md) |
+## 在本仓库试一次
 
-## 一分钟试用
+准备 Git 和 Python 3.10+，打开终端执行以下命令。下载仓库后，最后一条命令可以离线运行，无需安装依赖或注册 AI 账号。
 
-表格有三行，筛选后只显示两行，点「导出 CSV」也得到两行。**能据此判断筛选发生在服务端吗？**
-
-把下面这段发给 AI，或直接[打开练习自己判断](cases/filtered-export.zh-CN.md)。无需安装工具。
-
-```text
-E01  筛选后界面显示 ID 11、13。
-E02  导出的文件包含 11、13。
-E03  清除筛选条件后，导出结果为 11、12、13。
-E04  配置里有 export_scope = current_view。
-
-请复核「服务端会应用筛选条件，所以不可能导出全部数据」这句话。
-只使用上面的材料，按 A 已证实、B 强推断、C 待验证拆分结论。
-标注证据编号，指出一处矛盾，并为导出按钮设计一个验收用例。
+```sh
+git clone https://github.com/AmberHan/software-analysis-lab.git
+cd software-analysis-lab
+python -m salab takeover . --lang zh
 ```
 
-| 等级 | 可以写进报告的结论 |
+工具只盘点目录项，不执行目标项目的代码。清单里的**候选路径**需要人工核实，运行项目命令前请先确认用途。
+
+想在任意目录调用 `salab`，可在虚拟环境中执行 `python -m pip install .`。语言选择、输出文件和排除规则见[命令行指南](docs/cli.zh-CN.md)。
+
+| 想做什么 | 在仓库根目录运行 |
 | --- | --- |
-| **A 已证实** | 第一次导出的 ID 与界面可见的两行完全一致。依据是 E01 和 E02。 |
-| **B 强推断** | 默认导出范围可能取决于当前视图。E01–E04 相互印证。 |
-| **C 待验证** | 筛选由服务端完成。需要在有权查看的实现里核对导出逻辑。 |
+| 找到接手起点 | `python -m salab takeover . --lang zh` |
+| 查看目录和依赖清单分布 | `python -m salab architecture . --lang zh` |
+| 新建本地证据日志 | `python -m salab init` |
+| 用示例证据生成报告 | `python -m salab report . --lang zh --evidence examples/upstream/evidence.zh-CN.tsv -o review.md` |
 
-E03 已经推翻了「不可能导出全部数据」。即使暂时不知道内部实现，也能据此改进按钮文案并写出验收用例。
+## 真实案例：任务显示成功，通知去哪儿了？
 
-## 用到自己的项目
+本仓库的每周任务在创建 GitHub Issue 失败时仍可能显示成功。我们用本地模拟复现了问题，并用七种场景验证了修复。[查看复盘](examples/upstream/README.zh-CN.md) · [查看原始证据表](examples/upstream/evidence.zh-CN.tsv) · [打开生成的报告](examples/upstream/report.zh-CN.md)
 
-1. **明确决策。** 写下想弄清的功能或要交付的第一处改动，确认[授权和使用边界](docs/compliance-and-safety.md)。
-2. **填写[证据日志](templates/evidence-log.md)。** 每条结论附来源，C 级结论写明最小验证步骤。
-3. **复核建议。** 找出最可能改变决策的假设。功能提案附验收用例，维护改动附回滚步骤。
+| 等级 | 这次复盘中的例子 |
+| --- | --- |
+| **A 已证实** | 模拟创建 Issue 失败时，脚本现在会返回测试设置的错误码。 |
+| **B 强推断** | 查看失败任务的维护者应该能发现通知异常。 |
+| **C 待验证** | 线上任务是否有权限创建 Issue？需在下次真实更新后核对运行结果和 Issue 链接。 |
 
-使用编程 Agent 时，可以让它先读[竞品分析 Skill](skills/competitor-software-analysis/SKILL.md) 或[项目维护 Skill](skills/project-takeover-maintenance/SKILL.md)，再指定输出语言。团队协作、架构地图、合并检查和工具登记表都在[资料索引](docs/README.md)。
+命令行工具校验证据表格式并生成报告，结论是否成立由评审人判断。
 
-## 参与贡献
+## 配合 AI 或手工使用
 
-第一次贡献可以从一个虚构反例开始。给出输入、证据等级，以及哪一步验证让你改变了判断。真实报告、抓包原文、凭据和第三方资产请留在私有环境。
+| 目标 | 工作流 | Agent Skill | 交付模板 |
+| --- | --- | --- | --- |
+| 接手项目 | [接手指南](playbooks/project-takeover/README.md) | [项目维护](skills/project-takeover-maintenance/SKILL.md) | [接手报告](playbooks/project-takeover/templates/takeover-report.md) |
+| 对比产品行为 | [七步提示词](prompts/README.md) | [竞品分析](skills/competitor-software-analysis/SKILL.md) | [决策报告](templates/case-report.md) |
 
-[贡献指南](CONTRIBUTING.zh-CN.md) · [浏览案例](cases/README.md) · [MIT 许可证](LICENSE)
+也可以先做一道[筛选后导出 CSV 的练习](cases/filtered-export.zh-CN.md)。真实数据留在私有环境，使用前确认[授权和使用边界](docs/compliance-and-safety.md)。
+
+[资料索引](docs/README.md) · [路线图和入门任务](ROADMAP.md) · [更新记录](CHANGELOG.md) · [私下反馈](SECURITY.md)

@@ -6,6 +6,7 @@
 
 | Topic / 主题 | English | 简体中文 |
 | --- | --- | --- |
+| CLI | [Command guide](cli.md) · [Real case](../examples/upstream/README.md) | [命令行指南](cli.zh-CN.md) · [修复实录](../examples/upstream/README.zh-CN.md) |
 | Product analysis | [Seven prompts](../prompts/README.en.md) · [Report](../templates/en/case-report.md) | [分步提示词](../prompts/README.md) · [报告](../templates/case-report.md) |
 | Project takeover | [Guide](../playbooks/project-takeover/README.en.md) · [Report](../playbooks/project-takeover/templates/takeover-report.en.md) | [接手指南](../playbooks/project-takeover/README.md) · [报告](../playbooks/project-takeover/templates/takeover-report.md) |
 | Evidence | [Log](../templates/en/evidence-log.md) · [Responsible use](compliance-and-safety.en.md) | [证据日志](../templates/evidence-log.md) · [合规边界](compliance-and-safety.md) |

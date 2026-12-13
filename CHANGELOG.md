@@ -1,0 +1,12 @@
+# Changelog · 更新记录
+
+## 0.1.0 · 2026-12-14
+
+First local version of the CLI. Install from the checkout with `python -m pip install .`. / 首个命令行版本，可从本地仓库安装。
+
+- Added [salab](docs/cli.md) with four offline commands, UTF-8 output and evidence validation. / 新增[四个离线命令](docs/cli.zh-CN.md)、UTF-8 输出和证据校验。
+- Added bilingual handoffs, a [worked maintenance case](examples/upstream/README.md) and reusable templates. / 新增双语交接指南、[真实维护案例](examples/upstream/README.zh-CN.md)和常用模板。
+- Fixed false successes in weekly notifications and added seven regression scenarios. / 修复每周通知失败仍返回成功的问题，覆盖七种场景。
+- Validate new main-branch commit titles alongside PR titles. / 增加主分支新增提交标题检查，保留 PR 标题检查。
+
+[Roadmap / 路线图](ROADMAP.md) · [License / 许可](LICENSE)

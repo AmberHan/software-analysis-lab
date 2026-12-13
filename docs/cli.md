@@ -1,0 +1,47 @@
+# salab command guide
+
+[简体中文](cli.zh-CN.md) · [Home](../README.md) · [Worked report](../examples/upstream/report.md)
+
+## Run from a checkout
+
+Use Python 3.10 or later. Run from this project's root. No package installation, network connection, AI account or external service is needed for these commands.
+
+```sh
+python -m salab --version
+python -m salab takeover .
+python -m salab architecture .
+python -m salab report . --lang en --evidence examples/upstream/evidence.tsv
+```
+
+For another repository, replace the dot with its path. Quote paths with spaces. The scanner never runs the target's project code.
+
+## Install the command
+
+In a virtual environment, run `python -m pip install .` from this checkout. Pip may download build dependencies. After installation, run `salab --version` from another directory. The installed command has no third-party runtime dependencies. Uninstall with `python -m pip uninstall software-analysis-lab`.
+
+| Command | Result |
+| --- | --- |
+| `salab init` | Create a blank `.salab/evidence.tsv`. An optional directory replaces `.salab`. |
+| `salab takeover .` | Candidate entry points, tests, workflows and first-change checklist |
+| `salab architecture .` | Top-level file counts, source extensions, manifests and likely entry paths |
+| `salab report .` | The combined map and checklist, optionally with a reviewer’s log |
+
+All scan commands accept `--lang en` (default), `--lang zh` and `--out NEW.md`. Standard output is the default. File output uses UTF-8 and refuses to overwrite an existing file. The parent directory must exist.
+
+## Add evidence
+
+Run `salab init`, edit the TSV with a text editor and pass it explicitly with `salab report . --evidence .salab/evidence.tsv --out .salab/report.md`. See the [example log](../examples/upstream/evidence.tsv). Preserve five tab-separated fields per row.
+
+| Field | Meaning |
+| --- | --- |
+| id | Unique letters, numbers, hyphens or underscores in ASCII |
+| grade | A for observed, B for supported inference, C for unverified |
+| claim | One reviewable statement |
+| source | Sanitized reference or observation |
+| next_check | Required for C. For A or B keep the final tab even if the value is empty. |
+
+The CLI validates structure and prints your labels. Review the substance yourself. Language selection affects headings and prompts, leaving supplied evidence unchanged.
+
+## Limits
+
+The map uses file names and extensions. A candidate entry, framework hint or test path needs confirmation. The tool never claims test success or infers a call graph. It shows up to ten paths per candidate list. It counts working-tree files, including untracked files, without consulting Git ignore rules. It skips hidden entries except `.github`, linked descendants, and [common output, dependency and sample directories](../salab/inventory.py). File and directory names may still be private. Inspect reports before sharing.

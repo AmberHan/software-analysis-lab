@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><title>Software Analysis Lab</title><rect width="120" height="120" rx="25" fill="#101e30"/><g fill="none" stroke-linejoin="round" stroke-linecap="round">
+  <path d="M38 19h44M47 19v29L19 91q-7 13 9 13h64q16 0 9-13L73 48V19" stroke="#69ebd0" stroke-width="7"/>
+  <path d="M40 88l14-15 10 7 13-16" stroke="#a8bfff" stroke-width="6"/>
+  <circle cx="40" cy="88" r="5" fill="#a8bfff"/><circle cx="77" cy="64" r="6" fill="#ffcb73"/>
+  <circle cx="57" cy="50" r="4" fill="#69ebd0"/>
+</g></svg>

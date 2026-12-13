@@ -1,52 +1,51 @@
 # Software Analysis Lab
 
-**English** · [简体中文](README.zh-CN.md)　|　[Examples](cases/README.md) · [Library](docs/README.md) · [MIT](LICENSE)
+**English** · [简体中文](README.zh-CN.md) · [CLI](docs/cli.md) · [Examples](cases/README.md) · [Contribute](CONTRIBUTING.md) · [MIT](LICENSE)
 
-**What does this product actually do? What can I safely change in a codebase I just inherited?**
+**Turn an unfamiliar repository into a Markdown handoff.** Find likely entry points, tests and workflows, then record what you observed, what you inferred and what you still need to check.
 
-Two Markdown playbooks for product teams and maintainers. Use the prompts with an AI assistant or fill in the reports yourself. Every recommendation links back to an observation, an inference or a question you can test.
+![Sample salab handoff showing the entry point, test count and next check](assets/demo.svg)
 
-| Your goal | Start here | See a finished example | Take a template |
-| --- | --- | --- | --- |
-| Decide which product behavior to adopt | [Product analysis](prompts/README.en.md) | [Filtered CSV export](cases/filtered-export.md) | [Decision report](templates/en/case-report.md) |
-| Make the first change in an unfamiliar repo | [Project takeover](playbooks/project-takeover/README.en.md) | [This repo's handoff](cases/repo-handoff.md) | [Handoff report](playbooks/project-takeover/templates/takeover-report.en.md) |
+## Try it on this repository
 
-## Try it in a minute
+With Python 3.10+ and Git, run the following in a terminal. The last command works offline from the checkout with no installation or AI account.
 
-A table has three rows. You filter it down to two, click **Export CSV** and get two rows. **Where did the filtering happen?**
-
-Copy this self-contained prompt into your assistant, or [solve it on paper](cases/filtered-export.md). No installation needed.
-
-```text
-E01  The filtered view shows IDs 11 and 13.
-E02  The export contains 11 and 13.
-E03  Clearing the filter exports 11, 12 and 13.
-E04  A setting reads export_scope = current_view.
-
-Review the claim "The server filters the export, so it cannot export all rows."
-Separate A (observed), B (inferred) and C (unverified) claims.
-Cite evidence IDs, identify a contradiction and propose one acceptance test
-for an export button. Use only the evidence above.
+```sh
+git clone https://github.com/AmberHan/software-analysis-lab.git
+cd software-analysis-lab
+python -m salab takeover .
 ```
 
-| Grade | What you can write in the report |
+The scanner reads directory entries and leaves project code untouched. It lists **candidate** paths. Review them before running any project commands.
+
+To use `salab` from another directory, run `python -m pip install .` in a virtual environment. See the [command guide](docs/cli.md) for Windows, language options and file exclusions.
+
+| I want to… | Run in the checkout |
 | --- | --- |
-| **A · Confirmed** | The first file contains exactly the two visible IDs. E01 and E02 agree. |
-| **B · Inferred** | The current view likely sets the default scope. E01–E04 support this. |
-| **C · Unverified** | The server performs the filtering. Check the export handler in an authorized implementation. |
+| Find potential starting points | `python -m salab takeover .` |
+| Map folders and manifests | `python -m salab architecture .` |
+| Start a private evidence log | `python -m salab init` |
+| Save a report with example observations | `python -m salab report . --evidence examples/upstream/evidence.tsv -o review.md` |
 
-E03 disproves the claim that exporting all rows is impossible. That's enough to design a better label and a test, even while the implementation remains unknown.
+## A successful job that lost its notification
 
-## Use it on your own project
+Our weekly job could report success even when creating a GitHub issue failed. We reproduced the failure with local substitutes and tested the fix under seven conditions. [Read the case](examples/upstream/README.md) · [Inspect the input](examples/upstream/evidence.tsv) · [Open the generated report](examples/upstream/report.md)
 
-1. **Choose a decision.** Name the behavior you need to understand or the first change you want to ship. Set [scope and permissions](docs/compliance-and-safety.en.md).
-2. **Keep an [evidence log](templates/en/evidence-log.md).** Cite the source of each claim. For C, write down the smallest check that could settle it.
-3. **Review the decision.** Challenge the strongest assumption. Attach an acceptance test to a feature proposal or a rollback step to a maintenance change.
+| Grade | Example from the review |
+| --- | --- |
+| **A · Confirmed** | In the simulation, a failed issue creation now returns the injected error code. |
+| **B · Inferred** | Maintainers reviewing failed jobs should now see notification errors. |
+| **C · Unverified** | Can the hosted job create an issue? Check the next real update and its issue link. |
 
-Using a coding agent? Point it to the [product analysis skill](skills/competitor-software-analysis/SKILL.md) or [maintenance skill](skills/project-takeover-maintenance/SKILL.md) and specify your output language. The [library](docs/README.md) also indexes advanced Chinese-language material.
+The CLI formats your evidence and checks its structure. You decide whether the evidence supports the claim.
 
-## Contribute
+## Work with an AI assistant or on paper
 
-A good first contribution is a small fictional example where a plausible conclusion turns out to be wrong. Include the input, your evidence grades and the check that changed your mind. Keep real reports, captures, credentials and third-party assets private.
+| Goal | Playbook | Agent skill | Output |
+| --- | --- | --- | --- |
+| Take over a project | [First week](playbooks/project-takeover/README.en.md) | [Maintenance](skills/project-takeover-maintenance/SKILL.md) | [Handoff](playbooks/project-takeover/templates/takeover-report.en.md) |
+| Compare product behavior | [Seven prompts](prompts/README.en.md) | [Product analysis](skills/competitor-software-analysis/SKILL.md) | [Decision report](templates/en/case-report.md) |
 
-[Contribution guide](CONTRIBUTING.md) · [Browse examples](cases/README.md) · [MIT license](LICENSE)
+Prefer a five-minute exercise? [Decide which rows a CSV export should include](cases/filtered-export.md). Keep private data out of the examples and review the [usage boundaries](docs/compliance-and-safety.en.md).
+
+[Library](docs/README.md) · [Roadmap and starter tasks](ROADMAP.md) · [Changes](CHANGELOG.md) · [Report a concern](SECURITY.md)

@@ -46,4 +46,6 @@ python tools/check_title.py --title "docs(cases): explain filtered CSV exports"
 
 For optional local checks, inspect `git config --show-origin --get core.hooksPath` and any existing hooks first. If you already use hooks, integrate the [commit-msg script](.githooks/commit-msg) with them. Otherwise enable it for this clone with `git config --local core.hooksPath .githooks`. Remove that setting with `git config --local --unset core.hooksPath`.
 
-Open a PR with a title in the same format. CI checks the PR title and repository contents. It does not lint every historical commit. Include a before/after example, checks run and any skipped checks. For squash merges, keep the validated title.
+Open a PR with a title in the same format. Include a before/after example, checks run and any skipped checks. CI checks PR titles and validates the new non-merge commits on each push to main. Git-generated reverts are allowed. Squash autosquash commits before merging. Push checks run after the push. To preview the range locally, use `python tools/check_title.py --since BASE_SHA` with the full 40-character base hash.
+
+Run `bash tests/test_upstreams.sh` for notification changes. The seven scenarios are offline. For CLI changes, compare the installed command with `python -m salab` from the checkout. See [starter tasks](ROADMAP.md).

@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="350" viewBox="0 0 1200 350" role="img" aria-labelledby="title">
+<title id="title">项目接手清单节选，快照 1d2ddb9</title>
+<defs>
+  <pattern id="grid" width="28" height="28" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.5" fill="#324558"/></pattern>
+  <linearGradient id="bg"><stop stop-color="#101e30"/><stop offset="1" stop-color="#192e40"/></linearGradient>
+</defs>
+<style>
+  text {font-family: "Segoe UI","Microsoft YaHei",sans-serif}
+  .mono {font-family: Consolas,"Microsoft YaHei",monospace}
+  @media (prefers-reduced-motion: no-preference) {
+    .step {animation: enter .55s ease-out backwards}
+    .two {animation-delay: .45s}
+    .three {animation-delay: .95s}
+    @keyframes enter {from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+  }
+</style>
+<rect width="1200" height="350" rx="24" fill="url(#bg)"/>
+<rect x="8" y="10" width="1182" height="330" fill="url(#grid)"/>
+<g transform="translate(38 27) scale(.88)"><g fill="none" stroke-linejoin="round" stroke-linecap="round">
+  <path d="M38 19h44M47 19v29L19 91q-7 13 9 13h64q16 0 9-13L73 48V19" stroke="#69ebd0" stroke-width="7"/>
+  <path d="M40 88l14-15 10 7 13-16" stroke="#a8bfff" stroke-width="6"/>
+  <circle cx="40" cy="88" r="5" fill="#a8bfff"/><circle cx="77" cy="64" r="6" fill="#ffcb73"/>
+  <circle cx="57" cy="50" r="4" fill="#69ebd0"/>
+</g></g>
+<text x="56" y="175" font-size="40" font-weight="700" fill="#f3f7ff">接手一个项目</text>
+<text x="56" y="228" font-size="40" font-weight="700" fill="#69ebd0">从核对证据开始</text>
+<text x="58" y="292" class="mono" font-size="19" fill="#b5c9dd">离线运行   /   Python   /   Markdown</text>
+<g transform="translate(488 28)">
+  <rect width="680" height="294" rx="16" fill="#09131f" stroke="#42617a"/>
+  <g transform="translate(28 26)"><circle r="6" fill="#69ebd0"/><circle cx="20" r="6" fill="#a8bfff"/><circle cx="40" r="6" fill="#ffcb73"/></g>
+  <text x="652" y="32" text-anchor="end" class="mono" fill="#aabbd1" font-size="18">输出节选  /  1d2ddb9</text>
+  <path d="M0 51H680" stroke="#294056"/>
+  <text x="28" y="95" class="mono" font-size="25" fill="#f3f7ff"><tspan fill="#69ebd0">$ </tspan>salab takeover . --lang zh</text>
+  <text class="step" x="28" y="145" fill="#b8ceff" font-size="23">69 个文件 · 3 个候选测试文件 · 2 个工作流文件</text>
+  <g class="step two" font-size="22">
+    <text x="28" y="191" fill="#b5c9dd">候选入口</text>
+    <text x="28" y="226" class="mono" fill="#f3f7ff">salab/__main__.py</text>
+  </g>
+  <text class="step three" x="28" y="267" font-size="21" fill="#ffcb73">☐  核对测试命令并记录基线。</text>
+</g>
+</svg>

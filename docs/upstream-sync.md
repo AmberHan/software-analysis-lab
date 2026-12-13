@@ -1,5 +1,7 @@
 # 上游开源项目同步策略
 
+通知由 [notify-upstreams.sh](../tools/notify-upstreams.sh) 处理。有已知更新且部分查询失败时，先处理通知，再保留失败状态。查询或创建 Issue 失败同样会导致任务失败。用 `bash tests/test_upstreams.sh` 可运行[离线回归场景](../examples/upstream/README.zh-CN.md)。
+
 本仓库参考了多个开源项目，但**不复制它们的源码**，只登记来源、借鉴思路、沉淀自己的提示词与规范。所以同步分三种情况，处理方式不同：
 
 ## 1. 只借鉴思路（本仓库现状）
