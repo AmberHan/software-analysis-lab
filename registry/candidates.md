@@ -10,5 +10,6 @@
 | REA (Reverse Engineer Anything) | 一个 MCP 覆盖二进制、应用与运行时行为逆向，强调从喜欢的功能追到二进制层 | https://github.com/morluto/rea | MCP | 待评估 |
 | GhidraMCP | 把 Ghidra 静态分析能力暴露给 Agent 的 MCP 服务 | https://github.com/13bm/GhidraMCP | MCP | 待评估 |
 | frida-mcp | Frida 动态分析 MCP：会话、脚本注入、进程与内存观察，跨平台 | https://github.com/fuzzmind/frida-mcp | MCP | 待评估 |
+| Addy Osmani Agent Skills | 26 个生产级工程技能覆盖定义/规划/构建/验证/评审/上线，带验证门与反合理化表，可装进 70+ Agent 工具 | https://github.com/addyosmani/agent-skills | Skill 包 | 待评估（2026-12-13 登记）：MIT。注意与已装的 Matt Pocock 8 个核心技能大面积重叠（spec/plan/tdd/review），不要整包安装；优先评估其独有技能：constraint-driven-development、doubt-driven-development、source-driven-development、deprecation-and-migration、security-and-hardening。先安全审查脚本与 hooks，再小样本试跑 |
 
 评估时重点核对：许可证、最近维护、脚本是否安全、是否要求外传样本、与内网环境的兼容性（离线可用性）。
