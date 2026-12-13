@@ -1,0 +1,14 @@
+# 样本与敏感材料永不入库
+samples/
+*.exe
+*.dll
+*.apk
+*.ipa
+*.msi
+*.dmg
+*.pcap
+*.pcapng
+.env
+*.env
+*secret*
+*credential*
