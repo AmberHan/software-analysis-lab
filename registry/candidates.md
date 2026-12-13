@@ -11,7 +11,7 @@
 | GhidraMCP | 把 Ghidra 静态分析能力暴露给 Agent 的 MCP 服务 | https://github.com/13bm/GhidraMCP | MCP | 待评估 |
 | frida-mcp | Frida 动态分析 MCP：会话、脚本注入、进程与内存观察，跨平台 | https://github.com/fuzzmind/frida-mcp | MCP | 待评估 |
 | Addy Osmani Agent Skills | 26 个生产级工程技能覆盖定义/规划/构建/验证/评审/上线，带验证门与反合理化表，可装进 70+ Agent 工具 | https://github.com/addyosmani/agent-skills | Skill 包 | 待评估（2026-12-13 登记）：MIT。注意与已装的 Matt Pocock 8 个核心技能大面积重叠（spec/plan/tdd/review），不要整包安装；优先评估其独有技能：constraint-driven-development、doubt-driven-development、source-driven-development、deprecation-and-migration、security-and-hardening。先安全审查脚本与 hooks，再小样本试跑 |
-| Cloudflare Security Audit Skill | 把安全审计流程写进代码而非全靠模型发挥，官方称 10 个真实历史漏洞盲测找到 7 个 | https://github.com/cloudflare/security-audit-skill | Skill | 待评估（2026-12-14 登记）：竞品分析与自有项目安全审计都可用，先无害样本试跑 |
+| Cloudflare Security Audit Skill | 把安全审计流程写进代码而非全靠模型发挥，官方称 10 个真实历史漏洞盲测找到 7 个 | https://github.com/cloudflare/security-audit-skill | Skill | 待评估（2026-12-14 登记，P1）：MIT，86,854 星（2026-12-14 核对）。只提取三件套（脚本编排模型只审阅、小单元只读两遍检查、跨单元跟进与机器可读报告）不整包，方案见 `docs/research-cloudflare-security-audit-2026-12-14.md`，与 Claude-BugHunter 一起评估定主线；盲测 7/10 为官方宣称未复现 |
 | Context Mode | 本地插件让工具输出不再塞满上下文，号称上下文用量减少 99% | https://github.com/mksglu/context-mode | 插件 | 待评估：宣称需实测，重点看是否丢关键信息、与现有工具是否冲突 |
 | Archify / GitDiagram | 把想法、计划或代码库变成可交互架构图 | https://github.com/tt-a1i/archify 、 https://github.com/ahmedkhaleel2004/gitdiagram | Skill/工具 | 待评估：项目接手画地图、竞品结构可视化，二选一试 |
 | Orca | 多 Agent 并排编排器，各占一个 git worktree，可比 diff 后合并 | https://github.com/stablyai/orca | 工具 | 待评估：先有验证脚本与并行纪律再考虑，防审查带宽被冲垮 |
