@@ -19,26 +19,4 @@ jobs:
       - name: Check upstreams
         env:
           GH_TOKEN: ${{ github.token }}
-        run: |
-          set +e
-          out=$(./tools/check-upstreams.sh)
-          code=$?
-          echo "$out"
-          if [ "$code" = "1" ]; then
-            existing=$(gh issue list --state open --search "上游开源项目有更新 in:title" --json number --jq 'length')
-            if [ "$existing" = "0" ]; then
-              gh issue create \
-                --title "上游开源项目有更新，待人工确认是否吸收" \
-                --body "每周上游检查发现新提交：
-
-          \`\`\`
-          $out
-          \`\`\`
-
-          处理方式见 docs/upstream-sync.md：人工看上游变更，确认吸收后更新 registry/upstreams.tsv 的提交号与日期，再关闭本 Issue。"
-            else
-              echo "已有未关闭的同名 Issue，跳过创建。"
-            fi
-            exit 0
-          fi
-          exit "$code"
+        run: bash tools/notify-upstreams.sh

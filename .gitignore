@@ -12,6 +12,10 @@ samples/
 *.env
 *secret*
 *credential*
+!docs/**/*secret*.md
+!docs/**/*credential*.md
+!templates/**/*secret*.md
+!templates/**/*credential*.md
 .env.*
 !.env.example
 __pycache__/

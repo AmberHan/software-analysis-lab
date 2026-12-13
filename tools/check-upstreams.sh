@@ -5,6 +5,7 @@
 set -u
 cd "$(dirname "$0")/.." || exit 2
 tsv="registry/upstreams.tsv"
+[[ -s "$tsv" ]] || { echo "Missing upstream registry" >&2; exit 2; }
 changed=0
 failed=0
 while IFS=$'\t' read -r name repo recorded checked note; do

@@ -1,6 +1,6 @@
 # 候选 Skill / MCP（待评估）
 
-> 2026-12-13 首批线索，来自公开搜索，尚未试用、未采用。评估按 `docs/skill-evaluation.md` 执行，先安全审查、再小样本试跑。
+> 候选项目按行记录试用状态，登记或试用不代表已采用。评估按 `docs/skill-evaluation.md` 执行，先安全审查、再小样本试跑。
 
 | 名称 | 中文简介 | 来源 | 类型 | 状态 |
 |---|---|---|---|---|
@@ -11,7 +11,6 @@
 | GhidraMCP | 把 Ghidra 静态分析能力暴露给 Agent 的 MCP 服务 | https://github.com/13bm/GhidraMCP | MCP | 待评估 |
 | frida-mcp | Frida 动态分析 MCP：会话、脚本注入、进程与内存观察，跨平台 | https://github.com/fuzzmind/frida-mcp | MCP | 待评估 |
 | Addy Osmani Agent Skills | 26 个生产级工程技能覆盖定义/规划/构建/验证/评审/上线，带验证门与反合理化表，可装进 70+ Agent 工具 | https://github.com/addyosmani/agent-skills | Skill 包 | 待评估（2026-12-13 登记）：MIT。注意与已装的 Matt Pocock 8 个核心技能大面积重叠（spec/plan/tdd/review），不要整包安装；优先评估其独有技能：constraint-driven-development、doubt-driven-development、source-driven-development、deprecation-and-migration、security-and-hardening。先安全审查脚本与 hooks，再小样本试跑 |
-
 | Cloudflare Security Audit Skill | 把安全审计流程写进代码而非全靠模型发挥，官方称 10 个真实历史漏洞盲测找到 7 个 | https://github.com/cloudflare/security-audit-skill | Skill | 待评估（2026-12-14 登记）：竞品分析与自有项目安全审计都可用，先无害样本试跑 |
 | Context Mode | 本地插件让工具输出不再塞满上下文，号称上下文用量减少 99% | https://github.com/mksglu/context-mode | 插件 | 待评估：宣称需实测，重点看是否丢关键信息、与现有工具是否冲突 |
 | Archify / GitDiagram | 把想法、计划或代码库变成可交互架构图 | https://github.com/tt-a1i/archify 、 https://github.com/ahmedkhaleel2004/gitdiagram | Skill/工具 | 待评估：项目接手画地图、竞品结构可视化，二选一试 |
