@@ -102,3 +102,13 @@ class HandoffTests(unittest.TestCase):
             env={**os.environ, "PYTHONIOENCODING": "ascii"},
         )
         self.assertIn("项目分析报告", result.decode("utf-8"))
+
+    def test_utf8_evidence_error_pipe(self):
+        self.log.write_text("\t".join(FIELDS) + "\nE1\tC\t假设\t观察\t\n", encoding="utf-8")
+        result = subprocess.run(
+            [sys.executable, "-m", "salab", "report", self.project, "--evidence", self.log],
+            cwd=ROOT, env={**os.environ, "PYTHONIOENCODING": "ascii"}, capture_output=True,
+        )
+        self.assertEqual(result.returncode, 2)
+        self.assertEqual(result.stdout, b"")
+        self.assertIn("C 级需验证方法", result.stderr.decode("utf-8"))

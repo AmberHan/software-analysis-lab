@@ -17,8 +17,9 @@ def write_new(path, text):
 
 
 def main(argv=None):
-    if hasattr(sys.stdout, "reconfigure") and not sys.stdout.isatty():
-        sys.stdout.reconfigure(encoding="utf-8")
+    for stream in (sys.stdout, sys.stderr):
+        if hasattr(stream, "reconfigure") and not stream.isatty():
+            stream.reconfigure(encoding="utf-8", errors=stream.errors)
     parser = argparse.ArgumentParser(prog="salab", description=__doc__)
     parser.add_argument("--version", action="version", version=f"salab {__version__}")
     commands = parser.add_subparsers(dest="command", required=True)
