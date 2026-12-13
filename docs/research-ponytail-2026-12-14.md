@@ -1,5 +1,7 @@
 # Ponytail 研究简报与提取方案（2026-12-14，交 Codex 评估）
 
+> **评估结果 · 暂缓 / Deferred**　已有[扩展选型](extension-selection.md)和[验证试验](dstack-pilot.md)覆盖查重和行为验证。[上游基准](https://github.com/DietrichGebert/ponytail/tree/5cc61361772831d090f2f4c37129580d3be692ff/benchmarks)属于维护者自测。下文保留原始提案，暂不新增规则、插件或台账。若有独立对照且本仓任务能减少返工、保持测试覆盖，再复核。
+
 > 角色分工：Muse 做技术研究与候选方案；是否采用、如何集成由 Codex 结合
 > 现有架构判断，Han 最终确认。本文不改动现有 Skill 正式版、架构、代码、
 > 依赖与自动化配置。

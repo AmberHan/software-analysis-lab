@@ -31,6 +31,14 @@ bash tests/test_upstreams.sh
 
 All eight simulated cases passed. If other entries regress, restore the registry, validator and query script together and rerun the checks. No live issues were created.
 
+### M-001 · 2026-12-14
+
+在两个干净的 Git 归档中回放通知测试。旧版 `abd9013` 的七项测试全部通过。只换入 `4280dc6` 的 `tests/test_upstreams.sh`，旧版就因多出一条模拟通知而失败。修复版运行同一套新测试，八项全部通过。保留针对具体故障的验证，暂不扩大 Skill 使用范围。
+
+[Mochi](https://note.com/mochirepo/n/n9239cdce14eb) 和 [karamage](https://zenn.dev/karamage/articles/5c3f8370b2b370) 的案例针对 pstack。[综述](https://chogerlatte.dev/blog/done-needs-evidence/)也指出对照证据有限。本次只比较测试覆盖，未测量引入 dstack 整包后的耗时或收益。
+
+The old suite passed all seven checks on the faulty revision. The updated suite caught one false notification on that same revision and passed all eight checks after the fix. Keep the targeted regression. This replay did not compare agents with and without dstack.
+
 ## 验证模板试跑 · Clean verification
 
 按[示例 Skill](../examples/verify-salab/SKILL.md)在 `8f8fabc` 的干净 Git 归档中执行，Windows、Python 3.13.7、salab 0.1.0。初始化、接手、中文报告均返回 0。第二次写入相同路径被拒绝，退出 2，文件字节未变。每次运行保留独立证据目录。
