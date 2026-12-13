@@ -1,0 +1,33 @@
+name: Validate
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    types: [opened, edited, synchronize, reopened, ready_for_review]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Check pull request title
+        if: github.event_name == 'pull_request'
+        env:
+          PR_TITLE: ${{ github.event.pull_request.title }}
+        run: python3 tools/check_title.py --title="$PR_TITLE"
+      - name: Check documentation and registry
+        run: python3 tools/check_repo.py
+      - name: Test checks
+        run: python3 -m unittest discover -s tests
+      - name: Check shell syntax
+        run: |
+          bash -n tools/check-upstreams.sh
+          bash -n templates/verify.sh
+          sh -n .githooks/commit-msg
