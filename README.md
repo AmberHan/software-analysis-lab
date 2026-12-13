@@ -21,15 +21,17 @@
 5. **接口与协议**：在授权范围内梳理 API、数据格式、同步与更新机制。见 `prompts/04-network-api-analysis.md`。
 6. **对比与借鉴决策**：哪些借鉴、哪些不借、如何用自己的架构实现。见 `prompts/05-comparison-and-adoption.md`。
 7. **报告复核**：逐条核对证据等级，删除无证据结论。见 `prompts/06-report-review.md`。
+8. **Agent 文本审计**：定期审计面向 Agent 的文本，能转代码的转代码。见 `prompts/07-agent-text-audit.md`。
+9. **安全审计**：先机械扫描后模型判断，结论标证据等级。见 `prompts/08-security-audit.md`。
 
 ## 目录
 
 - `prompts/`：分阶段提示词，可直接复制到内网 AI 工具。
 - `skills/competitor-software-analysis/`：自有 Skill，把整套流程固化给 Claude Code / Codex 等 Agent。
-- `templates/`：案例报告、功能矩阵、证据日志模板。
-- `registry/`：第三方逆向 Skill / MCP 候选与已采用清单，含评估标准。
+- `templates/`：案例报告、证据日志、任务规格、架构地图、合并前安检、全局规则、一键验证脚本模板。
+- `registry/`：第三方 Skill / MCP / 工具候选与已采用清单，含评估标准与上游登记。
 - `cases/`：脱敏后的案例索引。样本、密钥、真实数据、友商受版权保护的资产不入库。
-- `docs/`：流程、合规与安全、Skill 持续优化方法、上游同步策略（`docs/upstream-sync.md`）。
+- `docs/`：维护规范、多 Agent 协作、团队 AI 工作流、扩展机制选型、Skill 评估、合规与安全、上游同步策略。
 - `tools/check-upstreams.sh`：只读检查登记的上游开源项目是否有新提交，不克隆、不执行上游代码。
 
 ## 证据等级
