@@ -9,10 +9,20 @@ git() {
   if [[ "$scenario" == failed || ( "$scenario" == mixed && "$2" == */"$first_repo".git ) ]]; then
     return 2
   fi
-  if [[ "$scenario" == unchanged ]]; then
-    awk -F '\t' -v url="$2" '"https://github.com/" $2 ".git" == url { print $3, "HEAD" }' registry/upstreams.tsv
+  if [[ "$scenario" == unchanged || "$scenario" == wrong-ref ]]; then
+    # Simulate the fork changing its default branch independently of promptpaste.
+    if [[ "$2" == */EvilIrving/prompts-can.git ]]; then
+      if [[ "$3" != refs/heads/promptpaste ]]; then
+        echo '1111111111111111111111111111111111111111 HEAD'
+        return
+      elif [[ "$scenario" == wrong-ref ]]; then
+        echo '1111111111111111111111111111111111111111 refs/heads/unrelated'
+        return
+      fi
+    fi
+    awk -F '\t' -v url="$2" '"https://github.com/" $2 ".git" == url { print $3, ($6 ? $6 : "HEAD") }' registry/upstreams.tsv
   else
-    echo '0000000000000000000000000000000000000000 HEAD'
+    echo "0000000000000000000000000000000000000000 $3"
   fi
 }
 gh() {
@@ -39,6 +49,7 @@ check() {
   echo "OK $scenario"
 }
 check unchanged 0 0
+check wrong-ref 2 0
 check updated 0 1
 check existing 0 0
 check failed 2 0

@@ -35,7 +35,15 @@ def check_registry(text):
         if not line or line.startswith("#"):
             continue
         try:
-            name, repo, commit, checked, note = line.split("\t")
+            fields = line.split("\t")
+            if len(fields) == 5:
+                fields.append("HEAD")
+            name, repo, commit, checked, note, ref = fields
+            if ref != "HEAD" and (
+                not ref.startswith("refs/heads/")
+                or subprocess.run(["git", "check-ref-format", ref]).returncode
+            ):
+                raise ValueError("expected HEAD or a full branch ref")
             if not name.strip() or not note.strip() or not re.fullmatch(r"[\w.-]+/[\w.-]+", repo):
                 raise ValueError("invalid name, owner/repo or note")
             if not re.fullmatch(r"[0-9a-f]{40}", commit):

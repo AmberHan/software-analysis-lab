@@ -48,4 +48,4 @@ For optional local checks, inspect `git config --show-origin --get core.hooksPat
 
 Open a PR with a title in the same format. Include a before/after example, checks run and any skipped checks. CI checks PR titles and validates the new non-merge commits on each push to main. Git-generated reverts are allowed. Squash autosquash commits before merging. Push checks run after the push. To preview the range locally, use `python tools/check_title.py --since BASE_SHA` with the full 40-character base hash.
 
-Run `bash tests/test_upstreams.sh` for notification changes. The seven scenarios are offline. For CLI changes, compare the installed command with `python -m salab` from the checkout. See [starter tasks](ROADMAP.md).
+Run `bash tests/test_upstreams.sh` for offline checks of branch selection and notifications. For CLI changes, compare the installed command with `python -m salab` from the checkout. See [starter tasks](ROADMAP.md).

@@ -39,5 +39,9 @@ class RepositoryChecks(unittest.TestCase):
     def test_upstream_records(self):
         row = f"Lab\towner/lab\t{'a' * 40}\t2026-01-31\tReviewed"
         self.assertEqual(list(check_registry("# header\n" + row)), [])
+        for ref in ("HEAD", "refs/heads/review/v1"):
+            self.assertEqual(list(check_registry(row + "\t" + ref)), [])
+        for ref in ("", "main", "refs/tags/v1", "refs/heads/a..b", "refs/heads/*"):
+            self.assertTrue(list(check_registry(row + "\t" + ref)))
         for bad in (row, row.replace("31", "32"), row.replace("aaa", "x"), "too few"):
             self.assertEqual(len(list(check_registry(row + "\n" + bad))), 1)

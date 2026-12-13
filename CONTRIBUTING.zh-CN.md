@@ -48,4 +48,4 @@ python tools/check_title.py --title "docs(cases): 增加筛选导出示例"
 
 PR 标题遵循同一规范。正文附改动前后示例、实际验证结果和跳过项。CI 检查 PR 标题，在推送到 main 后检查新增的非合并提交，允许 Git 自动生成的回退标题。合并前请整理 fixup 和 squash 提交。可提前运行 `python tools/check_title.py --since BASE_SHA`，将 BASE_SHA 替换为完整的 40 位基线提交号。
 
-修改通知逻辑时运行 `bash tests/test_upstreams.sh`，七种场景均可离线验证。修改 CLI 时请对比安装后的命令和源码目录中的 `python -m salab`。新贡献者可以查看[入门任务](ROADMAP.md)。
+修改上游检查时运行 `bash tests/test_upstreams.sh`，离线验证分支选择和通知逻辑。修改 CLI 时请对比安装后的命令和源码目录中的 `python -m salab`。新贡献者可以查看[入门任务](ROADMAP.md)。

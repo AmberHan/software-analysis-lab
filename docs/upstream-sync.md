@@ -16,7 +16,9 @@
 tools/check-upstreams.sh
 ```
 
-脚本用 `git ls-remote` 查上游 HEAD 并与登记值比对，不克隆、不执行上游代码、不花模型 token。有 `UPDATE` 时人工看上游变更（release notes / 提交列表），判断是否值得更新登记、重新评估或升级已装版本；确认吸收后再更新 `upstreams.tsv` 的提交号与日期，并提交说明改了什么。
+脚本用 `git ls-remote` 只读查询[登记表](../registry/upstreams.tsv)第六列 `ref`。默认用 `HEAD`，也支持完整分支名，例如 `refs/heads/promptpaste`。旧五列记录继续使用 `HEAD`。指定分支缺失时报告失败，不退回默认分支。
+
+检查粒度是整个分支。dstack 有更新提醒时，先确认改动是否涉及 `dstack/` 目录，再决定是否需要重新评估。人工复核后更新登记的提交号和日期，并在提交说明中记录决定。仅核对来源不会自动安装或更新工具。
 
 建议节奏：每周一次。仓库已配置 GitHub Actions（`.github/workflows/upstream-check.yml`）每周日 20:30（北京时间）自动运行检查脚本，有更新时自动开 Issue 提醒人工确认，无变化不打扰；也可手动触发。注意 GitHub 规定公开仓库 60 天无活动会停用定时工作流，仓库保持更新即可。
 

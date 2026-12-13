@@ -44,6 +44,8 @@ Record the source, license, version, supported inputs, data handling and mainten
 
 [上游同步策略](upstream-sync.md) · [Candidate list](../registry/candidates.md) · [Adopted list](../registry/adopted.md)
 
+Column six (`ref`) accepts `HEAD` or a full branch name. Older five-column rows use `HEAD`. A missing branch fails the lookup. The dstack entry follows `refs/heads/promptpaste`. Review whether a branch update actually changes the `dstack/` directory.
+
 The [registry](../registry/upstreams.tsv) records the commit last reviewed. A row does not install or pin the project. Run `bash tools/check-upstreams.sh` to query remote heads. This optional command requires network access. Exit 0 means unchanged, 1 indicates updates and 2 indicates a failed lookup. A partial failure can still include updates.
 
 The weekly job can create an issue when updates are present. Review the changes before editing the recorded commit and date. To test the notification logic locally, use `bash tests/test_upstreams.sh`. It simulates both Git and GitHub.
