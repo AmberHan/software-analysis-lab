@@ -21,6 +21,8 @@ Record the branch, revision and environment. Review commands before running them
 
 ## Week one · Make a small change
 
+Use the [change review](../../templates/change-review.md) to identify one assumption you can test. Capture the check using the [verification template](../../templates/verify-skill.md) or follow the [salab example](../../examples/verify-salab/SKILL.md).
+
 [中文](prompts/02-health-check.md)
 
 ```text

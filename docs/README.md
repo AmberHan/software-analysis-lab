@@ -4,6 +4,8 @@
 
 ## 核心工作流 · Core workflows
 
+[按任务选择入口 / Choose a task](tasks.md) · [改前三问 / Change review](../templates/change-review.md) · [验证模板 / Verification template](../templates/verify-skill.md) · [试用结果 / Pilot results](dstack-pilot.md)
+
 | Topic / 主题 | English | 简体中文 |
 | --- | --- | --- |
 | CLI | [Command guide](cli.md) · [Real case](../examples/upstream/README.md) | [命令行指南](cli.zh-CN.md) · [修复实录](../examples/upstream/README.zh-CN.md) |

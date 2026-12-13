@@ -1,6 +1,6 @@
 # Software Analysis Lab
 
-**English** · [简体中文](README.zh-CN.md) · [CLI](docs/cli.md) · [Examples](cases/README.md) · [Contribute](CONTRIBUTING.md) · [MIT](LICENSE)
+**English** · [简体中文](README.zh-CN.md) · [Choose a task](docs/tasks.md) · [CLI](docs/cli.md) · [Examples](cases/README.md) · [Contribute](CONTRIBUTING.md) · [MIT](LICENSE)
 
 **Turn an unfamiliar repository into a Markdown handoff.** Find likely entry points, tests and workflows, then record what you observed, what you inferred and what you still need to check.
 

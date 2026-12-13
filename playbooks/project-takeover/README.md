@@ -18,6 +18,8 @@
 
 ### 第 1 周：能安全改动
 
+第一处改动前填写[改前三问](../../templates/change-review.md)，将最关键的假设写成可重复检验的条件。[验证模板](../../templates/verify-skill.md)和[本仓样例](../../examples/verify-salab/SKILL.md)可供试用。
+
 - 找热点模块：改动频繁、bug 集中、影响面大、无人敢改
 - 梳理核心链路与数据流，标出改 A 必须同步检查 B 的耦合点
 - 建根目录上下文文件（CLAUDE.md / AGENTS.md 二选一）

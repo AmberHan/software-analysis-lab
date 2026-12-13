@@ -11,6 +11,7 @@
 
 ## Review
 
+- [ ] The [change review](../change-review.md) records a reproducible check for the critical assumption and identifies open questions.
 - [ ] The diff meets each acceptance criterion.
 - [ ] A reviewer can explain the change and its failure modes.
 - [ ] The rollback procedure is clear.

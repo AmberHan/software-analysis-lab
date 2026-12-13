@@ -1,3 +1,4 @@
+import re
 import unittest
 from xml.etree import ElementTree
 
@@ -6,6 +7,20 @@ from tools.check_repo import ROOT
 
 
 class PublishedExamples(unittest.TestCase):
+    def test_task_routes(self):
+        guide = (ROOT / "docs/tasks.md").read_text(encoding="utf-8")
+        routes = [line.split("|") for line in guide.splitlines() if line.startswith("| ")][2:]
+        self.assertEqual(len(routes), 5)
+        for column in (2, 3):
+            targets = set()
+            for row in routes:
+                links = re.findall(r"\]\(([^)]+)\)", row[column])
+                self.assertEqual(len(links), 1, row)
+                path = (ROOT / "docs" / links[0]).resolve()
+                self.assertTrue(path.is_file(), path)
+                targets.add(path)
+            self.assertEqual(len(targets), len(routes))
+
     def test_matching_bilingual_evidence(self):
         example = ROOT / "examples" / "upstream"
         grades = []

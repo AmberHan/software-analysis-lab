@@ -1,6 +1,6 @@
 # Software Analysis Lab
 
-[English](README.md) · **简体中文** · [命令行](docs/cli.zh-CN.md) · [案例](cases/README.md) · [参与贡献](CONTRIBUTING.zh-CN.md) · [MIT 许可](LICENSE)
+[English](README.md) · **简体中文** · [按任务选择](docs/tasks.md) · [命令行](docs/cli.zh-CN.md) · [案例](cases/README.md) · [参与贡献](CONTRIBUTING.zh-CN.md) · [MIT 许可](LICENSE)
 
 **接手陌生项目，先生成一份 Markdown 交接清单。** 找到可能的入口、测试和工作流，再把观察结果、推断依据和待验证事项分开记录。
 
