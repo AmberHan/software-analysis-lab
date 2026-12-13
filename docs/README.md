@@ -17,7 +17,7 @@
 | 团队协作 / Team practices | [七步工作流](team-ai-workflow.md) · [多 Agent 协作](multi-agent-operations.md) · [维护规范](maintenance-standards.md) |
 | 工程模板 / Engineering templates | [任务规格](../templates/task-spec.md) · [架构地图](../templates/architecture-map.md) · [全局规则](../templates/global-agent-rules.md) · [合并前安检](../templates/merge-gate.md) · [验证脚本模板](../templates/verify.sh) |
 | 扩展评估 / Extensions | [扩展选型](extension-selection.md) · [Skill 评估](skill-evaluation.md) · [候选](../registry/candidates.md) · [已采用](../registry/adopted.md) |
-| 上游维护 / Upstream tracking | [同步策略](upstream-sync.md) · [上游登记表](../registry/upstreams.tsv) · [检查脚本](../tools/check-upstreams.sh) · [2026-12-14 资讯补充](supplement-2026-12-14.md) |
+| 上游维护 / Upstream tracking | [同步策略](upstream-sync.md) · [上游登记表](../registry/upstreams.tsv) · [检查脚本](../tools/check-upstreams.sh) · [2026-12-14 资讯补充](supplement-2026-12-14.md) · [dstack 研究简报](research-dstack-2026-12-14.md) |
 
 `templates/verify.sh` 供其他项目按需改编。本仓库的离线检查用 `python tools/check_repo.py`。
 
