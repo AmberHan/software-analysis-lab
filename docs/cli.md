@@ -40,6 +40,8 @@ Run `salab init`, edit the TSV with a text editor and pass it explicitly with `s
 | source | Sanitized reference or observation |
 | next_check | Required for C. For A or B keep the final tab even if the value is empty. |
 
+For the [filtered export](../cases/filtered-export.md), use “The first export contained only IDs 11 and 13” for `claim`, “E01 and E02, first export only, pagination untested” for `source`, and “Compare all IDs after filtering across pages” for `next_check`. Grade only the observed result A.
+
 The CLI validates structure and prints your labels. Review the substance yourself. Language selection affects headings and prompts, leaving supplied evidence unchanged.
 
 ## Limits

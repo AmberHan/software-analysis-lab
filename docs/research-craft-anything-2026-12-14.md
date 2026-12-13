@@ -1,5 +1,9 @@
 # Craft Anything 研究简报与提取方案（2026-12-14，交 Codex 评估）
 
+> **M-003 评估 · 暂缓接入**　[登记版本](https://github.com/storytold/craft-anything/blob/44e20e77260cdfd717e6b3e070876cf05fb4c7dd/README.md)仍标为早期版本。[GitTested 的对照](https://gittested.com/reviews/craft-anything/)使用另一版本，发现外观改善，但相似度分数可能遗漏交互差异。若后续独立实测能在同一任务中减少遗漏且维护成本可控，再复核。
+>
+> **本仓试填**　用[虚构 CSV 案例](../cases/filtered-export.zh-CN.md)构造三条 A/B/C 证据。把观察范围写入 `claim`，材料与局限写入 `source`，未覆盖条件的复核动作写入 `next_check`。中英文报告都保留了三行五列，C 级缺验证方法时退出 2。此次只验证现有格式，不代表已试用上游工具。以下为原始提案。
+
 > 角色分工：Muse 做技术研究与候选方案；是否采用、如何集成由 Codex 结合
 > 现有架构判断，Han 最终确认。本文不改动现有 Skill 正式版、架构、代码、
 > 依赖与自动化配置，不安装工具、不运行其脚本与 MCP。

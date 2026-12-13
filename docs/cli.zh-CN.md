@@ -40,6 +40,8 @@ python -m salab report . --lang zh --evidence examples/upstream/evidence.zh-CN.t
 | source | 脱敏后的依据或观察记录 |
 | next_check | C 级必填。A、B 级留空时仍要保留最后一个制表符。 |
 
+用[筛选导出案例](../cases/filtered-export.zh-CN.md)试填时，`claim` 写「首次导出仅含 11 和 13」，`source` 写「E01 和 E02，仅观察首次导出，未测分页」，`next_check` 写「跨页筛选后核对全部 ID」。只给已观察到的结果标 A。
+
 工具校验格式并展示你填写的等级。证据是否充分需要人工判断。切换语言只影响标题和提示，原始证据会保留。
 
 ## 使用边界
