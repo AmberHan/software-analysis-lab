@@ -16,7 +16,7 @@ tools/check-upstreams.sh
 
 脚本用 `git ls-remote` 查上游 HEAD 并与登记值比对，不克隆、不执行上游代码、不花模型 token。有 `UPDATE` 时人工看上游变更（release notes / 提交列表），判断是否值得更新登记、重新评估或升级已装版本；确认吸收后再更新 `upstreams.tsv` 的提交号与日期，并提交说明改了什么。
 
-建议节奏：每周一次，与记忆周整理同一天即可。没有变化就什么都不做，不要为了同步而同步。
+建议节奏：每周一次。仓库已配置 GitHub Actions（`.github/workflows/upstream-check.yml`）每周日 20:30（北京时间）自动运行检查脚本，有更新时自动开 Issue 提醒人工确认，无变化不打扰；也可手动触发。注意 GitHub 规定公开仓库 60 天无活动会停用定时工作流，仓库保持更新即可。
 
 ## 3. 真正引入代码时
 
