@@ -1,0 +1,21 @@
+name: Propose an improvement / 提出改进
+description: Suggest a workflow, example, translation or template / 建议工作流、案例、翻译或模板
+body:
+  - type: textarea
+    id: need
+    attributes:
+      label: Who needs this and why? / 谁遇到了什么问题？
+      description: Use fictional examples and omit private data. / 使用虚构示例，省略私有数据。
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed change / 建议的改动
+      description: Which file or workflow should change? / 希望修改哪个文件或流程？
+    validations:
+      required: true
+  - type: textarea
+    id: outcome
+    attributes:
+      label: How would we verify the improvement? / 如何验证改进有效？

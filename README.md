@@ -49,4 +49,4 @@ Using a coding agent? Point it to the [product analysis skill](skills/competitor
 
 A good first contribution is a small fictional example where a plausible conclusion turns out to be wrong. Include the input, your evidence grades and the check that changed your mind. Keep real reports, captures, credentials and third-party assets private.
 
-[Browse examples](cases/README.md) · [MIT license](LICENSE)
+[Contribution guide](CONTRIBUTING.md) · [Browse examples](cases/README.md) · [MIT license](LICENSE)
