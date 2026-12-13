@@ -1,0 +1,58 @@
+"""Create offline Markdown handoffs and repository maps / 离线生成项目交接材料。"""
+
+import argparse
+import csv
+import sys
+from pathlib import Path
+
+from . import __version__
+from .inventory import scan
+from .render import FIELDS, evidence, render
+
+
+def write_new(path, text):
+    with path.open("x", encoding="utf-8", newline="\n") as stream:
+        stream.write(text)
+    print(path)
+
+
+def main(argv=None):
+    if hasattr(sys.stdout, "reconfigure") and not sys.stdout.isatty():
+        sys.stdout.reconfigure(encoding="utf-8")
+    parser = argparse.ArgumentParser(prog="salab", description=__doc__)
+    parser.add_argument("--version", action="version", version=f"salab {__version__}")
+    commands = parser.add_subparsers(dest="command", required=True)
+    init = commands.add_parser("init", help="Create an evidence log / 新建证据日志")
+    init.add_argument("directory", type=Path, nargs="?", default=Path(".salab"))
+    for name, help_text in [
+        ("takeover", "List handoff checks / 接手清单"),
+        ("architecture", "Map directories / 目录地图"),
+        ("report", "Combine map and evidence / 汇总报告"),
+    ]:
+        command = commands.add_parser(name, help=help_text)
+        command.add_argument("directory", type=Path, nargs="?", default=Path("."))
+        command.add_argument("--lang", choices=("en", "zh"), default="en")
+        command.add_argument("-o", "--out", type=Path, help="Write a new Markdown file / 写入新文件")
+        if name == "report":
+            command.add_argument("--evidence", type=Path, help="UTF-8 TSV / 证据日志")
+    args = parser.parse_args(argv)
+    try:
+        if args.command == "init":
+            args.directory.mkdir(parents=True, exist_ok=True)
+            write_new(args.directory / "evidence.tsv", "\t".join(FIELDS) + "\n")
+            return
+        log = getattr(args, "evidence", None)
+        rows = evidence(log) if log else []
+        text = render(scan(args.directory), args.command, args.lang, rows)
+        if args.out:
+            write_new(args.out, text)
+        else:
+            sys.stdout.write(text)
+    except FileExistsError as exc:
+        parser.error(f"Refusing to overwrite / 文件已存在: {exc.filename}")
+    except (OSError, ValueError, csv.Error) as exc:
+        parser.error(str(exc))
+
+
+if __name__ == "__main__":
+    main()

@@ -20,3 +20,7 @@ samples/
 !.env.example
 __pycache__/
 .venv/
+.salab/
+*.egg-info/
+/build/
+/dist/

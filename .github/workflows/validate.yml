@@ -30,10 +30,30 @@ jobs:
         run: python3 tools/check_title.py --since "$BEFORE"
       - name: Check documentation and registry
         run: python3 tools/check_repo.py
-      - name: Test checks
-        run: python3 -m unittest discover -s tests
       - name: Check shell syntax and notification behavior
         run: |
           for script in tools/*.sh templates/*.sh tests/*.sh; do bash -n "$script"; done
           sh -n .githooks/commit-msg
           bash tests/test_upstreams.sh
+
+  cli:
+    strategy:
+      matrix:
+        include:
+          - os: ubuntu-latest
+            python: "3.10"
+          - os: windows-latest
+            python: "3.13"
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - run: python -m unittest discover -s tests
+      - run: python -m pip install .
+      - name: Exercise the installed command outside the checkout
+        working-directory: ${{ runner.temp }}
+        run: salab report "${{ github.workspace }}" --lang zh --out handoff.md
