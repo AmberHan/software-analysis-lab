@@ -50,4 +50,4 @@ Column six (`ref`) accepts `HEAD` or a full branch name. Older five-column rows 
 
 The [registry](../registry/upstreams.tsv) records the commit last reviewed. A row does not install or pin the project. Run `bash tools/check-upstreams.sh` to query remote heads. This optional command requires network access. Exit 0 means unchanged, 1 indicates updates and 2 indicates a failed lookup. A partial failure can still include updates.
 
-The weekly job can create an issue when updates are present. Review the changes before editing the recorded commit and date. To test the notification logic locally, use `bash tests/test_upstreams.sh`. It simulates both Git and GitHub.
+The weekly job can create an issue when updates are present. Check the [latest run summary](https://github.com/AmberHan/software-analysis-lab/actions/workflows/upstream-check.yml) even if an earlier issue is still open. Review the changes before editing the recorded commit and date. To test the notification logic locally, use `bash tests/test_upstreams.sh`. It simulates both Git and GitHub.

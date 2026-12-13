@@ -2,6 +2,8 @@
 
 通知由 [notify-upstreams.sh](../tools/notify-upstreams.sh) 处理。有已知更新且部分查询失败时，先处理通知，再保留失败状态。查询或创建 Issue 失败同样会导致任务失败。用 `bash tests/test_upstreams.sh` 可运行[离线回归场景](../examples/upstream/README.zh-CN.md)。
 
+每次运行都把当前结果写入 [GitHub Actions 运行摘要](https://github.com/AmberHan/software-analysis-lab/actions/workflows/upstream-check.yml)。同名 Issue 尚未关闭时不会重复创建，复核时以最新一次摘要为准。Muse 通过[交接页](../AGENTS.md)报告与本仓有关的变化，Codex 决定是否需要更新并验证。检查本身不会改写仓库、安装 Skill 或触发自动合并。
+
 本仓库参考了多个开源项目，但**不复制它们的源码**，只登记来源、借鉴思路、沉淀自己的提示词与规范。所以同步分三种情况，处理方式不同：
 
 ## 1. 只借鉴思路（本仓库现状）

@@ -38,10 +38,20 @@ gh() {
   esac
 }
 export -f git gh
+# Never publish simulated data to the CI job summary.
+unset GITHUB_STEP_SUMMARY
 check() {
   export scenario=$1
   local code=0 log
-  log=$(bash tools/notify-upstreams.sh) || code=$?
+  if [[ "$scenario" == existing ]]; then
+    log=$(GITHUB_STEP_SUMMARY=/dev/stderr bash tools/notify-upstreams.sh 2>&1) || code=$?
+    [[ "$log" == *'## 上游检查 / Upstream review'*$'\n'*'UPDATE '* ]] || {
+      echo 'FAIL missing update summary for an existing issue' >&2
+      exit 1
+    }
+  else
+    log=$(bash tools/notify-upstreams.sh) || code=$?
+  fi
   if [[ "$code" != "$2" || $(grep -c '^created$' <<< "$log") != "$3" ]]; then
     echo "FAIL $scenario ($code): $log" >&2
     exit 1
