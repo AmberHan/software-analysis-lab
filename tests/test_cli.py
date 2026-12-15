@@ -10,6 +10,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 
 from salab.__main__ import main
+from salab.evidence import iter_evidence
 from salab.inventory import scan
 from salab.render import FIELDS, evidence
 
@@ -52,6 +53,20 @@ class HandoffTests(unittest.TestCase):
         self.assertEqual(inventory.workflows, [".github/workflows/test.yml"])
         self.assertEqual(inventory.manifests, {"pyproject.toml": "Python"})
 
+    def test_inventory_orders_local_files_before_sorted_subtrees(self):
+        for name in (
+            "z/main.go", "a/b/main.js", "a/main.py", "main.rs", "Build/main.py",
+            "demo.egg-info/main.py", "a/.github", "local.env", "app.pyc",
+        ):
+            path = self.project / name
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.touch()
+        inventory = scan(self.project)
+        self.assertEqual(inventory.modules.total(), 9)
+        self.assertEqual(inventory.entry, [
+            "app.py", "main.rs", "a/main.py", "a/b/main.js", "z/main.go",
+        ])
+
     @unittest.skipIf(os.name == "nt", "symlink creation requires developer mode on Windows")
     def test_skip_symlinked_trees(self):
         (self.project / "loop").symlink_to(self.project, target_is_directory=True)
@@ -91,6 +106,18 @@ class HandoffTests(unittest.TestCase):
         for bad in ("short", row + row, row.replace("A", "C"), row.replace("A", "D")):
             self.log.write_text("\t".join(FIELDS) + "\n" + bad, encoding="utf-8")
             self.assertIn("Row", self.call("report", self.project, "--evidence", self.log, failure=True))
+
+    def test_evidence_stream_detects_late_duplicate(self):
+        self.log.write_text(
+            "\t".join(FIELDS) + '\nE1\tA\t"line 1\nline 2"\tsource\t\n'
+            "E2\tB\tclaim\tsource\t\nE1\tA\tother\tsource\t\n", encoding="utf-8-sig", newline="",
+        )
+        rows = iter_evidence(self.log)
+        self.addCleanup(rows.close)
+        self.assertEqual(next(rows)[2], "line 1\nline 2")
+        self.assertEqual(next(rows)[0], "E2")
+        with self.assertRaisesRegex(ValueError, "Row 5: invalid or duplicate ID"):
+            next(rows)
 
     def test_portable_bundle(self):
         bundle = self.root / "交接 包"
@@ -148,7 +175,7 @@ class HandoffTests(unittest.TestCase):
         bundle = self.root / "out"
         self.call("report", self.project, "--bundle", bundle, "--evidence", ROOT / "examples/upstream/evidence.tsv")
         log = bundle / "evidence.tsv"
-        raw = ("\t".join(FIELDS) + "\nE1\tC\tclaim\tsource\t\n").encode()
+        raw = ("\t".join(FIELDS) + "\nE1\tA\tclaim\tsource\t\nE2\tC\tclaim\tsource\t\n").encode()
         log.write_bytes(raw)
         manifest = bundle / "manifest.json"
         data = json.loads(manifest.read_bytes())

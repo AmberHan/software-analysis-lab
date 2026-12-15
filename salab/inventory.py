@@ -56,34 +56,42 @@ class Inventory:
             self.workflows.append(relative)
 
 
-def linked(path: Path) -> bool:
-    info = path.lstat()
+def _linked(info: os.stat_result) -> bool:
     # Windows junctions can also point outside the requested tree.
     return stat.S_ISLNK(info.st_mode) or bool(
         getattr(info, "st_file_attributes", 0) & stat.FILE_ATTRIBUTE_REPARSE_POINT
     )
 
 
-def unavailable(error):
-    raise error
+def linked(path: Path) -> bool:
+    return _linked(path.lstat())
 
 
 def scan(root: Path) -> Inventory:
     if not root.is_dir():
         raise ValueError(f"Expected a project directory / 需要项目目录: {root}")
     result = Inventory()
-    for current, dirs, files in os.walk(root, onerror=unavailable):
-        base = Path(current)
-        dirs[:] = sorted(
-            d for d in dirs
-            if (not d.startswith(".") or d == ".github")
-            and not d.endswith(".egg-info")
-            and d.casefold() not in SKIP and not linked(base / d)
-        )
+    pending = [Path()]
+    while pending:
+        relative = pending.pop()
+        children = []
+        files = []
+        with os.scandir(root / relative) as entries:
+            for item in entries:
+                name = item.name
+                if name.startswith(".") and name != ".github":
+                    continue
+                # Reuse directory metadata on Windows. Never follow a link to classify it.
+                info = item.stat(follow_symlinks=False)
+                if _linked(info):
+                    continue
+                if stat.S_ISDIR(info.st_mode):
+                    if not name.endswith(".egg-info") and name.casefold() not in SKIP:
+                        children.append(name)
+                elif stat.S_ISREG(info.st_mode) and name != ".github" and not name.endswith((".pyc", ".env")):
+                    files.append(name)
+        # Match the previous walk order: local files first, then subtrees by name.
         for name in sorted(files):
-            path = base / name
-            if name.startswith(".") or name.endswith((".pyc", ".env")) or linked(path):
-                continue
-            if path.is_file():
-                result.record(path.relative_to(root))
+            result.record(relative / name)
+        pending.extend(relative / name for name in sorted(children, reverse=True))
     return result

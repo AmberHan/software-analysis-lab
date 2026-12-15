@@ -1,14 +1,12 @@
 """Portable, offline report bundles. Only fixed file names are opened."""
 
-import csv
 import hashlib
-import io
 import json
 from pathlib import Path
 
 from . import __version__
+from .evidence import encode_evidence, iter_evidence
 from .inventory import linked
-from .render import FIELDS, evidence
 
 REPORT = "report.md"
 LOG = "evidence.tsv"
@@ -34,12 +32,7 @@ def check_file(path: Path, entry):
 def export_bundle(directory: Path, report: str, lang: str, rows):
     files = {REPORT: report.encode("utf-8")}
     if rows is not None:
-        # Use exactly the validated rows rendered in the report, never reopen the input.
-        buffer = io.StringIO(newline="")
-        writer = csv.writer(buffer, delimiter="\t")
-        writer.writerow(FIELDS)
-        writer.writerows(rows)
-        files[LOG] = buffer.getvalue().encode("utf-8")
+        files[LOG] = encode_evidence(rows)
     manifest = {
         "schema": 1,
         "salab": __version__,
@@ -90,5 +83,7 @@ def verify_bundle(directory: Path, expected: str | None = None):
     for name in sorted(names - {MANIFEST}):
         check_file(directory / name, manifest["files"][name])
     if LOG in names:
-        evidence(directory / LOG)
+        # Consume all rows for validation without keeping the report contents.
+        for _ in iter_evidence(directory / LOG):
+            pass
     return digest

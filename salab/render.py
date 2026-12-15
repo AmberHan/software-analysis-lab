@@ -1,36 +1,10 @@
 """Render deterministic Markdown, keeping supplied evidence separate from file names."""
 
-import csv
 import html
 import re
-from pathlib import Path
 
+from .evidence import FIELDS, evidence as evidence  # Preserve the original import path.
 from .inventory import Inventory
-
-FIELDS = ["id", "grade", "claim", "source", "next_check"]
-
-
-def evidence(path: Path):
-    rows = []
-    seen = set()
-    with path.open(encoding="utf-8-sig", newline="") as stream:
-        reader = csv.reader(stream, delimiter="\t", strict=True)
-        if next(reader, []) != FIELDS:
-            raise ValueError("Expected TSV header / 需要表头: " + ", ".join(FIELDS))
-        for row in reader:
-            if not row:
-                continue
-            values = [value.strip() for value in row]
-            if len(values) != 5 or not all(values[:4]):
-                raise ValueError(f"Row {reader.line_num}: expected id, grade, claim, source, next_check")
-            key, grade, _, _, check = values
-            if key in seen or not re.fullmatch(r"[A-Za-z0-9_-]+", key):
-                raise ValueError(f"Row {reader.line_num}: invalid or duplicate ID / 编号重复或无效")
-            if grade not in {"A", "B", "C"} or (grade == "C" and not check):
-                raise ValueError(f"Row {reader.line_num}: use A/B/C. C needs next_check / C 级需验证方法")
-            seen.add(key)
-            rows.append(values)
-    return rows
 
 
 def cell(value):

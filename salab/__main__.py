@@ -7,8 +7,9 @@ from pathlib import Path
 
 from . import __version__, prompt
 from .bundle import export_bundle, verify_bundle
+from .evidence import FIELDS, evidence
 from .inventory import scan
-from .render import FIELDS, evidence, render
+from .render import render
 
 
 def write_new(path, text):
