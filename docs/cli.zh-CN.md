@@ -6,6 +6,8 @@
 
 ## 直接运行
 
+只有安装包时，运行 `python -m salab package "demo.apk" --lang zh` 查看基本信息。支持 APK、AAR、APKS、XAPK、IPA、EXE、MSIX、APPX。见[安装包分析与交接](packages.md)。
+
 需要 Python 3.10 或更高版本。在本仓库根目录执行以下命令，无需安装依赖、联网或配置 AI 账号。
 
 ```sh

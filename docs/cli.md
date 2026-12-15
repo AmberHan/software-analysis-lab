@@ -6,6 +6,8 @@ See [automated analysis](automatic-analysis.md) for `semantic` and `compare`. Bo
 
 ## Run from a checkout
 
+Run `python -m salab package "demo.apk"` to read local app metadata without starting the app. See [package inventory](packages.md) for the eight supported formats and export options.
+
 Use Python 3.10 or later. Run from this project's root. No package installation, network connection, AI account or external service is needed for these commands.
 
 ```sh

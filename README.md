@@ -12,6 +12,7 @@ Give `salab` two product descriptions to see where their features differ and whi
 | --- | --- | --- |
 | [Product comparison](docs/automatic-analysis.md#english-quick-start) | Compare your product with competitors, including planned features and missing information | Feature matrix, excerpts and open questions |
 | [Repository mapping](docs/cli.md) | Locate entry points, configuration and tests in an unfamiliar project | Directory map and files to read first |
+| [Package inventory](docs/packages.md) | Check Android, iOS or Windows releases with `salab package demo.apk` | Available release fields, architecture, file digest and archive totals |
 | [Source analysis](docs/automatic-analysis.md#english-quick-start) | Identify direct and indirect callers before changing a function | Call paths, files and line numbers |
 | [Evidence tracking](templates/en/evidence-log.md) | Separate test results, inferences and unknowns | Sources and follow-up checks for each claim |
 | [Product decisions](templates/en/case-report.md) | Weigh user needs and engineering cost before adopting, adapting or deferring a feature | Priorities, rationale and acceptance criteria |

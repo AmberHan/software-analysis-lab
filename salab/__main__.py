@@ -37,12 +37,14 @@ def main(argv=None):
                          help="First product is the baseline / 第一个产品为基准")
     compare.add_argument("--feature", action="append", metavar="NAME|ALIAS")
     compare.add_argument("--online", action="store_true", help="Allow explicit public HTTPS pages / 允许指定的公开网页")
-    for command in (semantic, compare):
+    package = commands.add_parser("package", help="Read local app metadata / 安装包元数据与内容统计")
+    package.add_argument("file", type=Path, help="APK, AAR, APKS, XAPK, IPA, EXE, MSIX, APPX")
+    for command in (semantic, compare, package):
         command.add_argument("--lang", choices=("en", "zh"), default="en")
         command.add_argument("--json", action="store_true", help="Structured results / 结构化结果")
         output = command.add_mutually_exclusive_group()
         output.add_argument("-o", "--out", type=Path)
-        if command is compare:
+        if command in (compare, package):
             output.add_argument("--bundle", type=Path)
     init = commands.add_parser("init", help="Create an evidence log / 新建证据日志")
     init.add_argument("directory", type=Path, nargs="?", default=Path(".salab"))
@@ -64,19 +66,27 @@ def main(argv=None):
             command.add_argument("--evidence", type=Path, help="UTF-8 TSV / 证据日志")
     args = parser.parse_args(argv)
     try:
-        if args.command in ("semantic", "compare"):
+        if args.command in ("semantic", "compare", "package"):
+            if args.json and getattr(args, "bundle", None):
+                parser.error("--json and --bundle are mutually exclusive")
             if args.command == "semantic":
                 from .semantic import analyze, markdown
                 result = analyze(args.directory, args.focus, args.typescript)
-            else:
+            elif args.command == "compare":
                 from .compare import compare_products, markdown
-                if args.json and args.bundle:
-                    parser.error("--json and --bundle are mutually exclusive")
                 result = compare_products(args.products, args.feature, args.online, args.lang)
-            text = (json.dumps(result, ensure_ascii=False, indent=2) + "\n"
-                    if args.json else markdown(result, args.lang))
+            else:
+                from .packages import inspect, report
+                result = inspect(args.file)
+            if args.json:
+                text = json.dumps(result, ensure_ascii=False, indent=2) + "\n"
+            elif args.command == "package":
+                text, rows = report(result, args.lang)
+            else:
+                text = markdown(result, args.lang)
+                rows = result.get("evidence")
             if getattr(args, "bundle", None):
-                digest = export_bundle(args.bundle, text, args.lang, result["evidence"])
+                digest = export_bundle(args.bundle, text, args.lang, rows)
                 print(f"{args.bundle} · manifest.json SHA-256 {digest}")
             elif args.out:
                 write_new(args.out, text)

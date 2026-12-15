@@ -2,6 +2,8 @@
 
 ## Unreleased · 未发布
 
+- [Package inventory](docs/packages.md) reads local app metadata and exports reports without launching the app. / 新增 `package`，支持 Android、iOS 和 Windows 的八种文件格式。
+
 - [Automated analysis](docs/automatic-analysis.md) adds `semantic` for Python and optional JS/TS source graphs, plus `compare` for evidence-linked product comparisons. / 新增源码调用关系与影响分析，以及从产品资料到决策建议、证据表和交接包的自动对比。
 
 - Split the architecture template into a [code analysis map](templates/en/architecture-map.md) here and a [project handoff map](docs/maintenance.md) in the standards repository. / 本仓保留[代码分析地图](templates/architecture-map.md)，接手地图在规范仓库维护。

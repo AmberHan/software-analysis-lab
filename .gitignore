@@ -3,6 +3,11 @@ samples/
 *.exe
 *.dll
 *.apk
+*.apks
+*.xapk
+*.aar
+*.msix
+*.appx
 *.ipa
 *.msi
 *.dmg

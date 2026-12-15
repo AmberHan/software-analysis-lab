@@ -12,6 +12,7 @@
 | --- | --- | --- |
 | [竞品分析](docs/automatic-analysis.md#一条命令生成竞品分析) | 对比自己的产品与多款竞品，找出谁支持、谁计划做、谁没提到 | 功能对比表、原文摘录、待核实项 |
 | [项目结构](docs/cli.zh-CN.md) | 拿到陌生仓库，快速找到程序入口、配置和测试 | 目录地图、优先阅读的文件 |
+| [安装包分析](docs/packages.md) | 用 `salab package demo.apk --lang zh` 核对 Android、iOS 或 Windows 应用版本 | 包标识、版本、架构、文件摘要和可用的资源分类统计 |
 | [源码分析](docs/automatic-analysis.md#从一处改动追到测试) | 修改一个函数前，找出哪些模块直接或间接调用它 | 调用路径、文件名、行号 |
 | [证据管理](templates/evidence-log.md) | 区分实测结果、资料推断和未知项 | 每条结论的来源和复核方法 |
 | [产品决策](templates/case-report.md) | 结合用户需求和开发成本，决定哪些功能值得借鉴、改进或暂缓 | 优先级、取舍理由、验收条件 |
