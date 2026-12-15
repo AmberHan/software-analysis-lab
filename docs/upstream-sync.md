@@ -4,11 +4,13 @@
 
 每次运行都把当前结果写入 [GitHub Actions 运行摘要](https://github.com/AmberHan/software-analysis-lab/actions/workflows/upstream-check.yml)。同名 Issue 尚未关闭时不会重复创建，复核时以最新一次摘要为准。Muse 通过[交接页](../AGENTS.md)报告与本仓有关的变化，Codex 决定是否需要更新并验证。检查本身不会改写仓库、安装 Skill 或触发自动合并。
 
+通用团队规范由 [Vibe Coding Standards](https://github.com/AmberHan/vibe-coding-standards) 单独维护。[本仓维护流程](../CONTRIBUTING.zh-CN.md#本仓维护流程)记录采用版本。每周检查只提供上游变化线索，规范版本的调整另行评审。
+
 本仓库参考了多个开源项目，但**不复制它们的源码**，只登记来源、借鉴思路、沉淀自己的提示词与规范。所以同步分三种情况，处理方式不同：
 
 ## 1. 只借鉴思路（本仓库现状）
 
-如 Agent 文本审计、全局规则、录制回放验收：内容是我们改编重写的，上游更新不会自动影响我们，也不需要跟随。只需在登记时注明来源与日期，上游有重大变化时人工判断是否吸收。
+以[验证试验](dstack-pilot.md)为例，本仓保留的是适用于 `salab` 的复现命令和示例。上游更新不会自动改写这些内容。只需在登记时注明来源与日期，上游有重大变化时人工判断是否吸收。
 
 ## 2. 登记的候选/已采用工具
 

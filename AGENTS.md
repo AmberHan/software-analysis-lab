@@ -24,6 +24,14 @@ M-编号 | 待评估 | 解决的问题与现有方案差距 | 来源、版本、
 - **M-001 已结项 · 2026-12-14**　保留[验证样例](docs/dstack-pilot.md)，不推广整包。历史回放证实专项回归能抓到误报。外部案例针对 pstack，未证明 dstack 整包的额外收益。
 - **Ponytail · 暂缓**　[研究简报](docs/research-ponytail-2026-12-14.md)中的复用原则与现有规范重叠。仅保留已登记的上游观察。出现独立对照且能减少本仓返工时再评估。新线索先在此回报，等评估后再决定是否建文档、登记上游。
 
+## 本仓维护边界 · Maintenance scope
+
+遵循 [Vibe Coding Standards](https://github.com/AmberHan/vibe-coding-standards)，采用版本和本地检查以[贡献指南](CONTRIBUTING.zh-CN.md#本仓维护流程)为准。本仓只维护分析能力、案例和配套工程。通用规则、接手指南和评审模板的问题交给规范仓库。除非任务明确涉及两个项目，不改另一个仓库。
+
+开始前写清目标、保留行为、改动范围、验收方法和回退条件。修复先复现，重构先记录基线。提交前核对[评审清单](.github/PULL_REQUEST_TEMPLATE.md)，报告实测结果和未测项。规范升级单独评估，禁止自动覆盖本仓约定。
+
+Follow the [local adoption process](CONTRIBUTING.md#maintenance-workflow). Keep shared standards in their own repository. Verify changes against a baseline and record rollback steps.
+
 ## 协作方式 · Working agreement
 
 1. 在干净的 `main` 上运行 `git pull --ff-only origin main`。有未提交修改或分叉时先保留现场，核对双方差异，禁止强推。Windows 使用 PowerShell 7。

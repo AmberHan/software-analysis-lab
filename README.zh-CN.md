@@ -12,6 +12,8 @@ Software Analysis Lab 把这三个问题放进同一份分析报告。你可以�
 | **代码分析** · 哪些文件能帮我弄清实际行为？ | [目录地图](docs/cli.zh-CN.md) · [读代码实例](examples/upstream/README.zh-CN.md) | 候选入口、相关测试和人工核实的依据 |
 | **产品决策** · 这个功能值得做吗？ | [筛选导出练习](cases/filtered-export.zh-CN.md) · [决策模板](templates/case-report.md) | 取舍理由、风险和验收条件 |
 
+> **资料迁移**　项目接手指南、AI 编程规范、评审与回退模板已迁至 [Vibe Coding Standards](https://github.com/AmberHan/vibe-coding-standards/blob/main/README.zh-CN.md)。[按原路径查找](docs/maintenance.md)。`salab takeover` 等分析命令仍在本项目维护。
+
 ## 一个产品问题，两次导出
 
 界面上有三条任务，筛选后只剩两条。点「导出 CSV」，用户会拿到几条？在[这个练习](cases/filtered-export.zh-CN.md)里，第一次导出了两条，清除筛选后导出了三条。两次结果足以说明按钮文案可能有歧义，却还不能证明筛选发生在服务端。
@@ -69,11 +71,12 @@ python -m salab report . --lang zh --evidence examples/upstream/evidence.zh-CN.t
 
 - **把分析交给同事复查**　用[离线交接包](docs/cli.zh-CN.md#离线交接)一起导出报告和证据表。
 - **让 AI 协助对比**　运行 `python -m salab prompt build . --task compare --lang zh`，在本地预览[分析提示词](docs/cli.zh-CN.md#按任务组合提示词)。命令不会把内容发给模型。
-- **接手项目或评审 AI 辅助编写的代码**　请看 [Vibe Coding Standards](https://github.com/AmberHan/vibe-coding-standards/blob/main/README.zh-CN.md)，也可以[按原路径查找模板](docs/maintenance.md)。
 
 分享报告或提示词前，检查文件名和记录里有没有私人信息，并确认[哪些材料可以公开](docs/compliance-and-safety.md)。
 
 ## 参与开源协作
+
+本项目按 [Vibe Coding Standards](https://github.com/AmberHan/vibe-coding-standards) 维护。提交前先明确要保留的行为，使用同一组输入复查结果，并说明如何回退。具体命令见[本仓维护流程](CONTRIBUTING.zh-CN.md#本仓维护流程)。
 
 欢迎补充一个小案例、改进翻译，或为漏掉的测试文件补一条识别规则。可以从[入门任务](ROADMAP.md)挑一项，对照[模块导读](docs/modules.md)找到相关代码，再按[贡献指南](CONTRIBUTING.zh-CN.md)提交。
 

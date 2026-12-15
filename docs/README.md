@@ -7,7 +7,7 @@
 | 我想做什么 | 从这里开始 | 参考材料 |
 | --- | --- | --- |
 | 对比产品功能 | [七步分析提示词](../prompts/README.md) | [竞品分析 Skill](../skills/competitor-software-analysis/SKILL.md) |
-| 找到相关代码与测试 | [命令行指南](cli.zh-CN.md) | [架构地图](../templates/architecture-map.md) · [真实案例](../examples/upstream/README.zh-CN.md) |
+| 找到相关代码与测试 | [命令行指南](cli.zh-CN.md) | [代码分析地图](../templates/architecture-map.md) · [真实案例](../examples/upstream/README.zh-CN.md) |
 | 记录调查结果 | [填写证据表](cli.zh-CN.md#加入证据) | [示例数据](../examples/upstream/evidence.zh-CN.tsv) · [证据日志](../templates/evidence-log.md) |
 | 决定功能取舍 | [筛选导出练习](../cases/filtered-export.zh-CN.md) | [决策报告](../templates/case-report.md) |
 | 交给同事复核 | [导出和校验交接包](cli.zh-CN.md#离线交接) | [报告示例](../examples/upstream/report.zh-CN.md) · [分享前检查](compliance-and-safety.md) |
@@ -17,7 +17,7 @@
 | Goal | Start here | Reference |
 | --- | --- | --- |
 | Compare features | [Step-by-step prompts](../prompts/README.en.md) | [Product analysis skill](../skills/competitor-software-analysis/SKILL.md) |
-| Locate relevant code and tests | [CLI guide](cli.md) | [Architecture map](../templates/en/architecture-map.md) · [Worked example](../examples/upstream/README.md) |
+| Locate relevant code and tests | [CLI guide](cli.md) | [Code analysis map](../templates/en/architecture-map.md) · [Worked example](../examples/upstream/README.md) |
 | Document findings | [Add evidence](cli.md#add-evidence) | [Sample data](../examples/upstream/evidence.tsv) · [Markdown log](../templates/en/evidence-log.md) |
 | Decide what to build | [CSV exercise](../cases/filtered-export.md) | [Decision report](../templates/en/case-report.md) |
 | Share for review | [Export and verify a bundle](cli.md#offline-handoffs) | [Example report](../examples/upstream/report.md) · [Sharing guidelines](compliance-and-safety.en.md) |
@@ -29,6 +29,10 @@
 Use [Vibe Coding Standards](https://github.com/AmberHan/vibe-coding-standards) for project handoffs, AI coding practices, review and rollback. See the [migration guide](maintenance.md) for direct links.
 
 ## 本仓库的维护记录 · Repository records
+
+- [本仓维护流程](../CONTRIBUTING.zh-CN.md#本仓维护流程) · [Maintenance workflow](../CONTRIBUTING.md#maintenance-workflow) · [PR 清单 / Review checklist](../.github/PULL_REQUEST_TEMPLATE.md)
+
+以下研究和上游记录保留当时的判断及历史路径。当前通用规范由新仓库维护。 / Research notes preserve historical decisions and paths. The standards repository maintains current guidance.
 
 - [验证试验](dstack-pilot.md) · [扩展评估](skill-evaluation.md) · [候选清单](../registry/candidates.md) · [已采用清单](../registry/adopted.md)
 - [上游同步](upstream-sync.md) · [上游登记表](../registry/upstreams.tsv) · [检查脚本](../tools/check-upstreams.sh)

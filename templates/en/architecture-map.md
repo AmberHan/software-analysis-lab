@@ -1,33 +1,30 @@
-# Architecture map — [project]
+# Code analysis map
 
-[简体中文](../architecture-map.md) · [Repository map](../../docs/cli.md)
+[简体中文](../architecture-map.md) · [CLI guide](../../docs/cli.md) · [Evidence log](evidence-log.md)
 
-Start with `salab architecture .`. Confirm each inferred responsibility with a source reference or a maintainer.
+Start with a question you can test. Use `python -m salab architecture .` to locate candidate modules, then check the code, tests and actual output. Directory names are only clues.
 
-## Purpose and operating environment
+## Scope
 
-Who uses the system, what does it do and where is it deployed?
+- Product, version, environment and authorized scope
+- User action and expected outcome
+- Behavior outside this investigation
 
-## Boundaries
+## Modules and evidence
 
-| Module | Responsibility | Entry point | Inputs | Outputs | Stored state | Evidence |
+| Module | Responsibility | Entry point | Inputs | Outputs | Stored changes | Evidence ID |
 | --- | --- | --- | --- | --- | --- | --- |
+| | | | | | | |
 
-## Key journey
+## Trace one user journey
 
-- Trigger and user-visible outcome
-- Modules involved and order of execution
-- Where state changes and what happens on failure
-- How to reproduce a normal run and a recovery
+1. Follow the action to its entry point. Record the call order and external dependencies.
+2. Compare a normal input with a counterexample. Record outputs, failure handling and visible state changes.
+3. Separate observations, inferences and open questions. Give each unverified claim a check that could disprove it.
 
-## Dependencies
+For example, a two-row export confirms the file contents. To learn where filtering happened, trace the call path or inspect a relevant test. [Try the exercise](../../cases/filtered-export.md).
 
-| Service | Purpose | Interface | Configuration location | Impact of failure |
-| --- | --- | --- | --- | --- |
+## Decision
 
-## Maintenance risks
-
-- Frequently changed areas and test gaps
-- Compatibility commitments and surprising constraints
-- Coupled changes to verify together
-- Open questions and owners
+- What behavior is worth adopting? Which conditions does it depend on and when could it fail?
+- What evidence could change the decision? Record the outcome and acceptance criteria in the [decision report](case-report.md).

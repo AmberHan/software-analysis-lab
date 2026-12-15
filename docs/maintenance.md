@@ -6,6 +6,19 @@
 
 Project handoff, AI coding practices, review and rollback now live in [Vibe Coding Standards](https://github.com/AmberHan/vibe-coding-standards). Update bookmarked files and links using the table below. Existing `salab` commands and profiles still work.
 
+## 去哪里提问题？ · Where to file an issue
+
+| 具体问题 / Example | 维护仓库 / Owner |
+| --- | --- |
+| `salab takeover` 漏掉测试文件、报告证据有误、竞品分析案例或产品取舍需要改进 / Scanner, evidence, comparison or decision issue | [Software Analysis Lab](https://github.com/AmberHan/software-analysis-lab/issues) |
+| 接手清单缺少回退步骤、通用评审模板需要补充 / Missing recovery steps or a reusable checklist change | [Vibe Coding Standards](https://github.com/AmberHan/vibe-coding-standards/issues) |
+
+例如，分析结果里的目录统计有误，在这里修复扫描器。团队接手项目时应该记录哪些风险，在规范仓库讨论。原来的架构地图已分为[代码分析地图](../templates/architecture-map.md)和[项目接手地图](https://github.com/AmberHan/vibe-coding-standards/blob/main/templates/architecture-map.md)。
+
+For an incorrect directory count, report the scanner issue here. For missing handoff questions, update the standards. The original template is now two separate maps for [code analysis](../templates/en/architecture-map.md) and [project handoffs](https://github.com/AmberHan/vibe-coding-standards/blob/main/templates/en/architecture-map.md).
+
+[本仓如何采用规范](../CONTRIBUTING.zh-CN.md#本仓维护流程) · [How we apply the standards](../CONTRIBUTING.md#maintenance-workflow)
+
 ## 新旧路径对照 · Where to find each file
 
 | 原路径 / Previous path | 新仓库 / New location |

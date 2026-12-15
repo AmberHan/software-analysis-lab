@@ -4,7 +4,20 @@
 
 You can write an issue, commit or pull request in English or Chinese.
 
-Muse and Codex use a shared [handoff page](AGENTS.md) for research requests and review decisions. Other contributors should use their own Git identities.
+Use your own Git identity. For research tasks, include the task ID on the [handoff page](AGENTS.md) and review the [adoption criteria](docs/skill-evaluation.md).
+
+## Maintenance workflow
+
+We follow [Vibe Coding Standards at 84a7575](https://github.com/AmberHan/vibe-coding-standards/tree/84a7575115d3990ad6b141003ef9c167ba627d4a). Propose reusable practices and handoff templates in the [standards repository](https://github.com/AmberHan/vibe-coding-standards/issues). Keep analysis tools, cases, evidence formats and local checks here. See the [migration table](docs/maintenance.md) for moved files.
+
+1. **Plan.** Use the [task brief](https://github.com/AmberHan/vibe-coding-standards/blob/84a7575115d3990ad6b141003ef9c167ba627d4a/templates/en/task-spec.md) to state the problem, behavior to preserve, exclusions, acceptance input and rollback trigger. For cross-module changes, identify files and callers on the [module map](docs/modules.md).
+2. **Edit.** Reproduce a bug and add a regression test. Before a refactor, capture output, exit codes and file effects for the same input. Update affected documentation in both languages.
+3. **Review.** Check the [merge criteria](https://github.com/AmberHan/vibe-coding-standards/blob/84a7575115d3990ad6b141003ef9c167ba627d4a/templates/en/merge-gate.md) and [local PR template](.github/PULL_REQUEST_TEMPLATE.md). Record the diff, counterexample, results and reasons for skips. Reviewers assess gaps and mark open questions.
+4. **After merging.** Check [Validate](.github/workflows/validate.yml). If compatibility breaks, revert the isolated change and replay the original case. Preserve originals and check that old data remains readable when formats change.
+
+For example, generate a report with the sample evidence, then try writing another report to the same path. The first run should write the report. The second should exit with code 2 and leave the existing file byte-for-byte intact. The [smoke check](tools/verify_salab.py) exercises this case.
+
+**Updating the standards.** Review the [changes since adoption](https://github.com/AmberHan/vibe-coding-standards/compare/84a7575115d3990ad6b141003ef9c167ba627d4a...main). Apply relevant updates in a separate change, revising both contributor guides and local checks together. Upstream edits do not change this repository or its offline behavior automatically.
 
 ## Pick a small change
 
@@ -22,9 +35,12 @@ From the repository root, use Git and Python 3.10+ with the standard library. Us
 ```sh
 python tools/check_repo.py
 python -m unittest discover -s tests
+python tools/verify_salab.py
 git diff --cached --check
 git diff --cached
 ```
+
+These commands and CI replace `scripts/verify.sh` in the generic templates. The smoke check exercises initialization, inventory, Chinese report output and overwrite protection. It writes to the ignored `.salab/` directory.
 
 The checker covers inline local Markdown paths, skill names and descriptions, and the upstream table. Preview both language paths yourself. External sites and heading anchors are outside the check. For shell changes, run the syntax commands in [Validate](.github/workflows/validate.yml) with Bash or Git Bash.
 

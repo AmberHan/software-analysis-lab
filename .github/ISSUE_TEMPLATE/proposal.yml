@@ -1,6 +1,11 @@
 name: Propose an improvement / 提出改进
-description: Suggest a workflow, example, translation or template / 建议工作流、案例、翻译或模板
+description: Improve analysis, reports, examples or CLI behavior / 改进分析、报告、案例或命令行行为
 body:
+  - type: markdown
+    attributes:
+      value: |
+        For reusable team rules and handoff templates, visit [Vibe Coding Standards](https://github.com/AmberHan/vibe-coding-standards/issues).
+        通用协作规范和接手模板请在规范仓库反馈。
   - type: textarea
     id: need
     attributes:

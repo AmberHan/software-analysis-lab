@@ -2,6 +2,9 @@
 
 ## Unreleased · 未发布
 
+- Split the architecture template into a [code analysis map](templates/en/architecture-map.md) here and a [project handoff map](docs/maintenance.md) in the standards repository. / 本仓保留[代码分析地图](templates/architecture-map.md)，接手地图在规范仓库维护。
+- Documented [how we apply Vibe Coding Standards](CONTRIBUTING.md#maintenance-workflow) and added the CLI smoke check to CI. / 明确[本仓维护流程](CONTRIBUTING.zh-CN.md#本仓维护流程)，持续集成增加命令行冒烟验证。
+
 - Project maintenance guides and templates moved to [Vibe Coding Standards](https://github.com/AmberHan/vibe-coding-standards). Existing CLI commands and profiles still work. / 项目维护与协作规范已迁至独立仓库，原命令和配置保持兼容。见[迁移说明](docs/maintenance.md)。
 
 - Export [offline handoffs](docs/cli.md#offline-handoffs) with `report --bundle` and check received files with `verify`. / 增加[离线交接包](docs/cli.zh-CN.md#离线交接)导出和接收校验。

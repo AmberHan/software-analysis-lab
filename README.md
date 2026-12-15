@@ -12,6 +12,8 @@ Software Analysis Lab connects product comparisons, code analysis and product de
 | **Code analysis** · Where should I look for the behavior? | [Map the repository](docs/cli.md) · [Worked investigation](examples/upstream/README.md) | Likely entry points, tests and findings you can verify |
 | **Product decisions** · Is the idea worth building? | [CSV exercise](cases/filtered-export.md) · [Decision template](templates/en/case-report.md) | Trade-offs, risks and acceptance criteria |
 
+> **Moved** — Project handoff guides, AI coding practices, review and rollback templates now live in [Vibe Coding Standards](https://github.com/AmberHan/vibe-coding-standards). [Find a moved file](docs/maintenance.md). Analysis commands such as `salab takeover` stay here.
+
 ## One question, two exports
 
 A filter reduces three tasks to two. How many rows should **Export CSV** write? In the [exercise](cases/filtered-export.md), the first export contains two rows. Clearing the filter brings back the third. The label leaves room for confusion, and the files alone cannot tell us whether the server applied the filter.
@@ -69,11 +71,12 @@ You write the claims and assign the grades. `salab` checks the table format and 
 
 - **Share your findings.** Send your report and evidence together in an [offline bundle](docs/cli.md#offline-handoffs).
 - **Compare products with AI.** Run `python -m salab prompt build . --task compare` to preview a [comparison prompt](docs/cli.md#compose-a-task-prompt). Nothing is sent to a model.
-- **Taking over a project or reviewing AI-assisted changes?** Start with [Vibe Coding Standards](https://github.com/AmberHan/vibe-coding-standards) or [find a moved template](docs/maintenance.md).
 
 Check paths and notes for private information before sharing reports or prompts. Follow the [responsible use guide](docs/compliance-and-safety.en.md).
 
 ## Contribute
+
+We follow [Vibe Coding Standards](https://github.com/AmberHan/vibe-coding-standards). Identify the behavior to preserve, replay the same input and describe how to roll back. See [our maintenance workflow](CONTRIBUTING.md#maintenance-workflow) for the checks we run here.
 
 Add a small example, improve a translation or teach the scanner to recognize a test file it missed. Pick a [starter task](ROADMAP.md), [find the relevant module](docs/modules.md#english-guide-for-contributors) and follow the [contribution guide](CONTRIBUTING.md).
 
