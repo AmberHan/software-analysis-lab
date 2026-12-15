@@ -2,9 +2,19 @@
 
 **English** · [简体中文](README.zh-CN.md)　|　[Quick start](#quick-start) · [CLI guide](docs/cli.md) · [Documentation](docs/README.md)
 
-**What do competing products offer that yours doesn’t? Which ideas from an open-source project are worth adopting?**
+**Software Analysis Lab is a local toolkit for product and engineering teams.** Compare products, explore source code and link recommendations to the original claims, app versions and lines of code.
 
-Software Analysis Lab helps you compare products side by side, check which version of an app you have, or find the code behind a feature. Keep the sources with your findings so your team can review them and decide what to build next.
+## What the project is for
+
+Suppose your team is deciding **whether to build an offline mode**. A product manager has three product guides. An engineer has the team's codebase. Each can investigate a different part of the same decision.
+
+| Question | How to investigate | What to share |
+| --- | --- | --- |
+| Competitive analysis · Who claims to support offline use? | Compare help pages, check app versions and flag contradictions. | A feature matrix with citations and claims to test. |
+| Code analysis · What might change? | Pick a relevant function in source you can review. Trace its callers and possible tests. | An impact report with files and line numbers. |
+| Product decisions · What deserves investment? | Weigh user needs and implementation costs against observations, inferences and open questions. | A recommendation with supporting evidence and a specific user task to test next. |
+
+Start with any question. The CLI organizes evidence and the team sets priorities. See the [module guide](docs/modules.md) for command details and the [roadmap](ROADMAP.md) for planned improvements.
 
 ## What can I do with it?
 
@@ -74,13 +84,15 @@ For more guidance, copy the [step-by-step prompts](prompts/README.en.md). If you
 
 ### Run a comparison on your computer
 
-You’ll need Git and Python 3.10 or later. The last command compares two sample documents and prints the results in your terminal. After cloning, you can run it offline without an AI account.
+You’ll need Git and Python 3.10 or later. The last command compares three fictional product guides. After cloning, you can run it offline without an AI account.
 
 ```sh
 git clone https://github.com/AmberHan/software-analysis-lab.git
 cd software-analysis-lab
-python -m salab compare Atlas=examples/compare/atlas.md Birch=examples/compare/birch.md
+python -m salab compare Atlas=examples/compare/atlas.md Birch=examples/compare/birch.md Cedar=examples/compare/cedar.html
 ```
+
+Find E015 in the matrix. The sample keeps the original Chinese label “离线使用” for offline use. Atlas has no mention, Birch claims support and Cedar contradicts itself. The evidence log shows both passages. A useful next test is to save a session, disconnect and try to open it again in each app.
 
 To use your own materials, put your product first and replace each input with `Name=path`. Use plain text, Markdown or HTML. Transcribe screenshots first. Append `-o comparison.md` to save the results.
 

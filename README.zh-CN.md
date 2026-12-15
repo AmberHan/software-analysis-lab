@@ -2,9 +2,19 @@
 
 [English](README.md) · **简体中文**　｜　[快速开始](#快速开始) · [命令行指南](docs/cli.zh-CN.md) · [全部文档](docs/README.md)
 
-**竞品有哪些功能值得跟进？一个开源项目里，哪些设计值得借鉴？**
+**Software Analysis Lab 是给产品和研发团队用的本地分析工具箱。** 你可以用它比较竞品、读懂源码，把产品建议和支持它的原文、版本信息、代码位置放在一起。
 
-Software Analysis Lab 帮你把几款产品放在一起比较，查清手里的安装包是什么版本，或找到实现某个功能的关键代码。把发现和依据一起交给团队，大家就能对照原文和代码讨论下一步做什么。
+## 项目整体定位
+
+假设团队在讨论**要不要做离线模式**。产品经理拿来三份产品说明，研发手上有自己的代码仓库。双方可以围绕同一个问题分头验证。
+
+| 要回答的问题 | 用什么方法 | 留给团队的结果 |
+| --- | --- | --- |
+| 竞品分析 · 谁说自己支持离线？ | 对照帮助文档，核对安装包版本，找出相互矛盾的描述。 | 带出处的功能表，注明哪些说法还需要实测。 |
+| 代码分析 · 改动会影响哪里？ | 在有权查看的源码中选定相关函数，反查调用方和候选测试。 | 一份可以按文件和行号复查的影响清单。 |
+| 产品决策 · 下一步值得投入什么？ | 结合用户需求和实现成本，区分已验证的事实、推断和未知项。 | 一项有依据的取舍，以及下一次验证要完成的用户任务。 |
+
+可以只做其中一项。命令行负责整理可复核的材料，团队决定产品优先级。[模块导读](docs/modules.md)介绍各命令的分工，[路线图](ROADMAP.md)列出后续改进方向。
 
 ## 能帮我做什么？
 
@@ -74,13 +84,15 @@ flowchart TD
 
 ### 在自己的电脑上跑一次
 
-准备好 Git 和 Python 3.10 或更高版本。下面的命令用仓库自带的两份产品说明生成对比表，结果直接显示在终端。下载后可以离线运行，无需 AI 账号。
+准备好 Git 和 Python 3.10 或更高版本。下面的命令用仓库自带的三份虚构产品说明生成对比表。下载后可以离线运行，无需 AI 账号。
 
 ```sh
 git clone https://github.com/AmberHan/software-analysis-lab.git
 cd software-analysis-lab
-python -m salab compare Atlas=examples/compare/atlas.md Birch=examples/compare/birch.md --lang zh
+python -m salab compare Atlas=examples/compare/atlas.md Birch=examples/compare/birch.md Cedar=examples/compare/cedar.html --lang zh
 ```
+
+看看结果里的“离线模式”一行。Atlas 的资料没提到，Birch 声称支持，Cedar 的资料前后矛盾。追到证据 E015 就能看到两段相反的原文。下一步可以选一个具体任务，例如“断网后能否打开已收藏的日程”，在相同条件下复测三款产品。
 
 要分析自己的资料，按 `产品名=文件路径` 逐个替换输入，把自己的产品放在第一位。支持纯文本、Markdown 和 HTML。截图请先整理成文字。想保存结果，在命令末尾加上 `-o comparison.md`。
 
