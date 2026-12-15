@@ -1,0 +1,8 @@
+{
+  "id": "python-handoff",
+  "version": "1.0.0",
+  "tasks": ["takeover", "fix"],
+  "tools": ["Python"],
+  "en": "Compare the installed command with the source checkout on identical input. Record the interpreter version, exit code and output differences.",
+  "zh": "用相同输入对比安装后的命令和源码入口，记录解释器版本、退出码和输出差异。"
+}

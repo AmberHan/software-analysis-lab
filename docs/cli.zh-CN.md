@@ -59,6 +59,24 @@ python -m salab verify .handoff
 
 校验通过返回 0。文件缺失、多余、链接、摘要不符或证据格式无效时返回 2。保留上一份通过校验的目录，失败时请发送方换新目录重新导出。`--bundle` 与 `-o` 互斥，父目录须已存在，目标目录须不存在。只需要 Markdown 时沿用 `-o`。
 
+## 按任务组合提示词
+
+运行 `python -m salab prompt build . --task fix --lang zh` 预览 Markdown。可选任务有项目接手 `takeover`（默认）、竞品对比 `compare`、缺陷修复 `fix`、重构 `refactor` 和材料合规复核 `review`。生成器根据清单类型、候选测试和工作流选择检查项，保留授权范围和 A/B/C 证据要求。它不会向模型发送内容或运行目标代码。
+
+以下示例在本仓根目录运行。先审阅 `examples/python-handoff.json`，为试用选择新的本地配置文件。
+
+```sh
+python -m salab prompt enable examples/python-handoff.json --profile .salab/prompts.json
+python -m salab prompt status . --lang zh --profile .salab/prompts.json
+python -m salab prompt build . --lang zh --profile .salab/prompts.json
+python -m salab prompt disable python-handoff --profile .salab/prompts.json
+python -m salab prompt rollback --profile .salab/prompts.json
+```
+
+`status` 展示模块、扩展版本、生效或跳过原因、扩展配置摘要和回退状态。示例最后一步撤销停用。仅保留上次变更前的快照，重复启用相同内容不会覆盖该快照。省略 `--profile` 时只用内置模块。请将配置放在自己管理的目录，避免并发修改。
+
+自定义扩展可复制示例。用小写字母开头的 `id` 标识模块，`version` 为三段数字。任务必须匹配 `tasks` 中至少一项，`tools` 留空数组表示不限，否则需匹配至少一个[工具标签](../salab/inventory.py)。`zh` 和 `en` 各填 1 至 4096 个字符。扩展只提供文本，启用时保存副本，更新同一编号需再次启用。SHA-256 帮助发现意外改动，扩展内容的可信度仍需人工判断。
+
 ## 使用边界
 
 地图依据文件名和后缀生成。候选入口、工具线索和测试路径都需要确认。工具不推断调用关系或测试成败。每类候选列表最多列出十条路径。统计基于工作目录，包含未跟踪文件，不读取 Git 忽略规则。会跳过除 `.github` 外的隐藏项、目录树内的链接和[常见构建、依赖及样本目录](../salab/inventory.py)。文件和目录名称可能含有私有信息，分享前请检查。

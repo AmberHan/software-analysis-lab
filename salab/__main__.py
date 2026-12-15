@@ -5,7 +5,7 @@ import csv
 import sys
 from pathlib import Path
 
-from . import __version__
+from . import __version__, prompt
 from .bundle import export_bundle, verify_bundle
 from .inventory import scan
 from .render import FIELDS, evidence, render
@@ -24,6 +24,7 @@ def main(argv=None):
     parser = argparse.ArgumentParser(prog="salab", description=__doc__)
     parser.add_argument("--version", action="version", version=f"salab {__version__}")
     commands = parser.add_subparsers(dest="command", required=True)
+    prompt.add_commands(commands)
     init = commands.add_parser("init", help="Create an evidence log / 新建证据日志")
     init.add_argument("directory", type=Path, nargs="?", default=Path(".salab"))
     verify = commands.add_parser("verify", help="Check an offline handoff / 校验离线交接包")
@@ -44,6 +45,9 @@ def main(argv=None):
             command.add_argument("--evidence", type=Path, help="UTF-8 TSV / 证据日志")
     args = parser.parse_args(argv)
     try:
+        if args.command == "prompt":
+            prompt.run(args)
+            return
         if args.command == "init":
             args.directory.mkdir(parents=True, exist_ok=True)
             write_new(args.directory / "evidence.tsv", "\t".join(FIELDS) + "\n")

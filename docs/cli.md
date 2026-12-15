@@ -59,6 +59,24 @@ Schema 1 records the salab version, report language, byte counts and SHA-256 has
 
 Success returns 0. Missing, additional or linked files, checksum failures and malformed evidence return 2. Keep the last verified copy and request a fresh export if verification fails. The parent must exist and the destination must be new. Use `-o` alone for a single Markdown file.
 
+## Compose a task prompt
+
+Run `python -m salab prompt build . --task fix` to preview Markdown. Choose `takeover` (default), `compare`, `fix`, `refactor` or `review` (permissions and redaction). Manifest hints, test candidates and workflows determine the checks. Scope and A/B/C evidence requirements stay in every prompt. The command runs no target code and contacts no model.
+
+Review `examples/python-handoff.json` and choose a fresh local profile for this example. Run from the checkout.
+
+```sh
+python -m salab prompt enable examples/python-handoff.json --profile .salab/prompts.json
+python -m salab prompt status . --profile .salab/prompts.json
+python -m salab prompt build . --profile .salab/prompts.json
+python -m salab prompt disable python-handoff --profile .salab/prompts.json
+python -m salab prompt rollback --profile .salab/prompts.json
+```
+
+`status` shows built-ins, extension versions, matches, skip reasons, extension digest and rollback availability. The last command restores the disabled plugin. One previous snapshot is kept. Enabling identical content preserves it. Omit `--profile` to use built-ins alone. Keep profiles in a trusted directory and use one writer at a time.
+
+Copy the example to create a text extension. Use an `id` starting with a lowercase letter and a three-part numeric `version`. The task must match an entry in `tasks`. An empty `tools` array matches any project, otherwise at least one [tool label](../salab/inventory.py) must match. Supply 1–4096 characters each in `en` and `zh`. Enabling stores a copy. Enable the same ID again to update. The SHA-256 digest helps detect accidental changes. Review the text before trusting it.
+
 ## Limits
 
 The map uses file names and extensions. A candidate entry, framework hint or test path needs confirmation. The tool never claims test success or infers a call graph. It shows up to ten paths per candidate list. It counts working-tree files, including untracked files, without consulting Git ignore rules. It skips hidden entries except `.github`, linked descendants, and [common output, dependency and sample directories](../salab/inventory.py). File and directory names may still be private. Inspect reports before sharing.
