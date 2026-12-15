@@ -44,6 +44,21 @@ For the [filtered export](../cases/filtered-export.md), use “The first export 
 
 The CLI validates structure and prints your labels. Review the substance yourself. Language selection affects headings and prompts, leaving supplied evidence unchanged.
 
+## Offline handoffs
+
+Create a new directory with `--bundle`. The recipient needs only the directory and a version of salab with `verify`. Try the public example from the checkout.
+
+```sh
+python -m salab report . --evidence examples/upstream/evidence.tsv --bundle .handoff
+python -m salab verify .handoff
+```
+
+The directory contains `report.md` and `manifest.json`. Only an explicit `--evidence` adds `evidence.tsv`. It uses the same validated five fields as the report and may normalize whitespace and quoting. The exporter collects no source code or local configuration. Inspect paths and evidence for private details before sharing. Transfer the whole `.handoff` directory. Some file managers hide folders whose names start with a dot.
+
+Schema 1 records the salab version, report language, byte counts and SHA-256 hashes. Export prints the manifest's own SHA-256. If you get that digest through a separate trusted channel, run `python -m salab verify .handoff --sha256 EXPECTED_64_HEX_DIGITS`. Ordinary verification cannot detect replacement of both the files and their manifest or establish the truth of claims.
+
+Success returns 0. Missing, additional or linked files, checksum failures and malformed evidence return 2. Keep the last verified copy and request a fresh export if verification fails. The parent must exist and the destination must be new. Use `-o` alone for a single Markdown file.
+
 ## Limits
 
 The map uses file names and extensions. A candidate entry, framework hint or test path needs confirmation. The tool never claims test success or infers a call graph. It shows up to ten paths per candidate list. It counts working-tree files, including untracked files, without consulting Git ignore rules. It skips hidden entries except `.github`, linked descendants, and [common output, dependency and sample directories](../salab/inventory.py). File and directory names may still be private. Inspect reports before sharing.

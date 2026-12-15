@@ -21,6 +21,7 @@ samples/
 __pycache__/
 .venv/
 .salab/
+.handoff/
 *.egg-info/
 /build/
 /dist/

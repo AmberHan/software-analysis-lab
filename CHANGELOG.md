@@ -1,5 +1,9 @@
 # Changelog · 更新记录
 
+## Unreleased · 未发布
+
+- Export [offline handoffs](docs/cli.md#offline-handoffs) with `report --bundle` and check received files with `verify`. / 增加[离线交接包](docs/cli.zh-CN.md#离线交接)导出和接收校验。
+
 ## 0.1.0 · 2026-12-14
 
 First local version of the CLI. Install from the checkout with `python -m pip install .`. / 首个命令行版本，可从本地仓库安装。

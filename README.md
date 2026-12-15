@@ -26,6 +26,8 @@ To use `salab` from another directory, run `python -m pip install .` in a virtua
 | Map folders and manifests | `python -m salab architecture .` |
 | Start a private evidence log | `python -m salab init` |
 | Save a report with example observations | `python -m salab report . --evidence examples/upstream/evidence.tsv -o review.md` |
+| [Prepare an offline handoff](docs/cli.md#offline-handoffs) | `python -m salab report . --evidence examples/upstream/evidence.tsv --bundle .handoff` |
+| Check the received files | `python -m salab verify .handoff` |
 
 ## A successful job that lost its notification
 

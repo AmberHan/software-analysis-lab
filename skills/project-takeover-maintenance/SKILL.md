@@ -14,6 +14,8 @@ Respond in the user's language. Start with a read-only review. Cite files, commi
 3. Choose a reversible first change. Establish a regression or characterization test before modifying a fragile area. Keep refactoring separate from behavior changes.
 4. Measure one improvement at a time against a baseline. Deliver a handoff report with verification commands, recovery steps, a 30/60/90-day plan and open questions.
 
+For an [offline handoff](../../docs/cli.md#offline-handoffs) with salab, review paths and evidence for private details, export with `report --bundle` and run `verify` on the received copy. Record the result separately from project test results.
+
 ## 原则
 
 先能跑、能改、能验证、能回滚，再优化。所有判断标证据：实际运行结果、代码位置、日志或文档；推测单独标注并给出验证方法。
@@ -45,3 +47,5 @@ Respond in the user's language. Start with a read-only review. Cite files, commi
 ## 输出
 
 接手报告包含：基线、项目地图、热点与风险、验证方式、30/60/90 天计划、待确认问题。未知项不填猜测，写清向谁确认或如何验证。
+
+用 salab 做[离线交接](../../docs/cli.zh-CN.md#离线交接)时，检查路径和证据是否已脱敏，用 `report --bundle` 导出，在接收端运行 `verify`。文件校验结果与项目测试结果分开记录。

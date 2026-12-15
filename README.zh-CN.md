@@ -26,6 +26,8 @@ python -m salab takeover . --lang zh
 | 查看目录和依赖清单分布 | `python -m salab architecture . --lang zh` |
 | 新建本地证据日志 | `python -m salab init` |
 | 用示例证据生成报告 | `python -m salab report . --lang zh --evidence examples/upstream/evidence.zh-CN.tsv -o review.md` |
+| [打包离线交接材料](docs/cli.zh-CN.md#离线交接) | `python -m salab report . --lang zh --evidence examples/upstream/evidence.zh-CN.tsv --bundle .handoff` |
+| 在接收端核对文件 | `python -m salab verify .handoff` |
 
 ## 真实案例：任务显示成功，通知去哪儿了？
 

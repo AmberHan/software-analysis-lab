@@ -44,6 +44,21 @@ python -m salab report . --lang zh --evidence examples/upstream/evidence.zh-CN.t
 
 工具校验格式并展示你填写的等级。证据是否充分需要人工判断。切换语言只影响标题和提示，原始证据会保留。
 
+## 离线交接
+
+发送方用 `--bundle` 新建一个目录，接收方只需这份目录和支持 `verify` 的 salab，无需原项目。以下示例使用公开证据。
+
+```sh
+python -m salab report . --lang zh --evidence examples/upstream/evidence.zh-CN.tsv --bundle .handoff
+python -m salab verify .handoff
+```
+
+目录内有 `report.md` 和 `manifest.json`。只有显式提供 `--evidence` 才会写入 `evidence.tsv`，内容来自生成报告时校验过的五列数据，空白和引号可能被规范化。工具不会打包源码、自动收集本地配置或自动脱敏。分享前检查路径和证据内容。`.handoff` 是隐藏目录，传输时请包含整个目录。
+
+清单格式版本 1 记录 salab 版本、报告语言和各文件的字节数与 SHA-256。导出时会打印清单本身的 SHA-256。若通过独立可信渠道拿到该值，运行 `python -m salab verify .handoff --sha256 预期的64位摘要`。普通校验无法识别文件和清单被一起替换，也无法判断结论真假。
+
+校验通过返回 0。文件缺失、多余、链接、摘要不符或证据格式无效时返回 2。保留上一份通过校验的目录，失败时请发送方换新目录重新导出。`--bundle` 与 `-o` 互斥，父目录须已存在，目标目录须不存在。只需要 Markdown 时沿用 `-o`。
+
 ## 使用边界
 
 地图依据文件名和后缀生成。候选入口、工具线索和测试路径都需要确认。工具不推断调用关系或测试成败。每类候选列表最多列出十条路径。统计基于工作目录，包含未跟踪文件，不读取 Git 忽略规则。会跳过除 `.github` 外的隐藏项、目录树内的链接和[常见构建、依赖及样本目录](../salab/inventory.py)。文件和目录名称可能含有私有信息，分享前请检查。

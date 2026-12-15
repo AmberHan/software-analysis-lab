@@ -6,3 +6,7 @@
 | project-takeover-maintenance | 自有 Skill：快速接手、优化与维护陌生/大型项目 | 本仓库 `skills/` | 2026-12-13 | 待首个真实接手案例验证 | 随本仓库迭代，案例复盘后更新 |
 
 第三方 Skill 通过评估后登记到这里，并同步到 agent-skill-registry 清单与 bundles。
+
+## 自研命令行功能
+
+2026-12-15 · [离线交接包](../docs/cli.zh-CN.md#离线交接)（格式 1）。参考离线迁移样例的版本清单和交付后自检思路，独立实现文件摘要比对与证据复核。未引入外部插件、配置或依赖。维护范围为 [salab/bundle.py](../salab/bundle.py) 和命令入口，用 [CLI 回归测试](../tests/test_cli.py) 验证同大小改动、文件缺失和错误摘要。回退时继续使用 `report -o`，五列证据格式不变。

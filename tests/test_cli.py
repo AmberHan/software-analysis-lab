@@ -1,4 +1,6 @@
+import hashlib
 import io
+import json
 import os
 import subprocess
 import sys
@@ -89,6 +91,79 @@ class HandoffTests(unittest.TestCase):
         for bad in ("short", row + row, row.replace("A", "C"), row.replace("A", "D")):
             self.log.write_text("\t".join(FIELDS) + "\n" + bad, encoding="utf-8")
             self.assertIn("Row", self.call("report", self.project, "--evidence", self.log, failure=True))
+
+    def test_portable_bundle(self):
+        bundle = self.root / "交接 包"
+        self.log.write_text("\t".join(FIELDS) + '\nE1\tC\t"a\tb"\t<ref>\t复核\n', encoding="utf-8-sig")
+        args = ("report", self.project, "--lang", "zh", "--evidence", self.log)
+        report = self.call(*args)
+        digest = self.call(*args, "--bundle", bundle).split()[-1]
+        self.assertEqual({p.name for p in bundle.iterdir()}, {"manifest.json", "report.md", "evidence.tsv"})
+        self.assertEqual(evidence(bundle / "evidence.tsv"), evidence(self.log))
+        self.assertEqual((bundle / "report.md").read_bytes(), report.encode())
+        raw = (bundle / "manifest.json").read_bytes()
+        self.assertEqual(hashlib.sha256(raw).hexdigest(), digest)
+        self.assertNotIn(str(self.root), raw.decode())
+        self.assertIn("overwrite", self.call(*args, "--bundle", bundle, failure=True))
+        moved = bundle.rename(self.root / "received")
+        self.log.unlink()
+        self.project.rename(self.root / "elsewhere")
+        self.assertIn("Verified", self.call("verify", moved, "--sha256", digest))
+        self.assertIn("清单摘要不符", self.call("verify", moved, "--sha256", "0" * 64, failure=True))
+
+    def test_bundle_is_opt_in_and_exclusive(self):
+        bundle = self.root / "out"
+        self.call("init", self.project / ".salab")
+        args = ("report", self.project, "--bundle", bundle)
+        self.call(*args, "-o", self.log, failure=True)
+        self.assertFalse(self.log.exists())
+        self.log.write_text("bad", encoding="utf-8")
+        self.call(*args, "--evidence", self.log, failure=True)
+        self.assertFalse(bundle.exists())
+        self.call(*args)
+        self.assertEqual({p.name for p in bundle.iterdir()}, {"report.md", "manifest.json"})
+        self.assertIn("Verified", self.call("verify", bundle))
+        (bundle / "extra").touch()
+        self.assertIn("unexpected", self.call("verify", bundle, failure=True))
+
+    def test_bundle_detects_changed_and_missing_files(self):
+        bundle = self.root / "out"
+        self.call("report", self.project, "--bundle", bundle, "--evidence", ROOT / "examples/upstream/evidence.tsv")
+        for name in ("report.md", "evidence.tsv"):
+            path = bundle / name
+            original = path.read_bytes()
+            path.write_bytes(b"!" + original[1:])
+            self.assertIn(name, self.call("verify", bundle, failure=True))
+            path.unlink()
+            self.call("verify", bundle, failure=True)
+            path.write_bytes(original)
+        manifest = bundle / "manifest.json"
+        data = json.loads(manifest.read_bytes())
+        data["files"]["../other"] = {}
+        for invalid in ("{", "null", '{"schema": 2}', json.dumps(data)):
+            manifest.write_text(invalid, encoding="utf-8")
+            self.assertIn("清单", self.call("verify", bundle, failure=True))
+
+    def test_bundle_rechecks_evidence_even_when_hashes_match(self):
+        bundle = self.root / "out"
+        self.call("report", self.project, "--bundle", bundle, "--evidence", ROOT / "examples/upstream/evidence.tsv")
+        log = bundle / "evidence.tsv"
+        raw = ("\t".join(FIELDS) + "\nE1\tC\tclaim\tsource\t\n").encode()
+        log.write_bytes(raw)
+        manifest = bundle / "manifest.json"
+        data = json.loads(manifest.read_bytes())
+        data["files"][log.name] = {"bytes": len(raw), "sha256": hashlib.sha256(raw).hexdigest()}
+        manifest.write_text(json.dumps(data), encoding="utf-8")
+        self.assertIn("C 级需验证方法", self.call("verify", bundle, failure=True))
+
+    @unittest.skipIf(os.name == "nt", "symlink creation requires developer mode on Windows")
+    def test_bundle_rejects_links(self):
+        bundle = self.root / "out"
+        self.call("report", self.project, "--bundle", bundle)
+        report = bundle / "report.md"
+        report.rename(self.root / "outside")
+        report.symlink_to(self.root / "outside")
+        self.assertIn("regular file", self.call("verify", bundle, failure=True))
 
     def test_empty_and_missing(self):
         self.assertIn("directory", self.call("report", self.log, failure=True))
