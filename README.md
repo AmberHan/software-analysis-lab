@@ -18,6 +18,8 @@ Give `salab` two product descriptions to see where their features differ and whi
 | [AI assistance](prompts/README.en.md) | Ask an assistant to map user journeys and find gaps in your research | Reusable prompts and review questions |
 | [Reports and handoffs](docs/cli.md#offline-handoffs) | Share findings with a teammate who can check the files offline | Markdown report, evidence table and file manifest |
 
+> **Moved** — Project handoff guides, team collaboration practices and maintenance templates moved to **[Vibe Coding Standards](https://github.com/AmberHan/vibe-coding-standards)**. [Find files by their former paths](docs/maintenance.md).
+
 ## How do competing photo apps group faces?
 
 **What can users do when the same person appears in two albums?** Both apps advertise automatic face grouping. A feature list alone can hide a useful difference in how users correct mistakes.
@@ -70,6 +72,6 @@ Record your recommendation in the [decision template](templates/en/case-report.m
 
 ---
 
-Project handoff, AI coding and review guides moved to [Vibe Coding Standards](https://github.com/AmberHan/vibe-coding-standards). [Find moved files](docs/maintenance.md) · [Maintenance workflow](CONTRIBUTING.md#maintenance-workflow)
+We follow Vibe Coding Standards. See our [maintenance workflow](CONTRIBUTING.md#maintenance-workflow) for local checks and review criteria.
 
 [Module guide](docs/modules.md) · [Design notes](docs/analysis-sources.md) · [Roadmap](ROADMAP.md) · [Contributing](CONTRIBUTING.md) · [Changelog](CHANGELOG.md) · [Report a concern](SECURITY.md) · [MIT license](LICENSE)

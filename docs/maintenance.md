@@ -2,9 +2,9 @@
 
 [中文首页](../README.zh-CN.md) · [English home](../README.md)
 
-项目接手、团队 AI 编程、评审和回退规范已迁至 [Vibe Coding Standards 中文版](https://github.com/AmberHan/vibe-coding-standards/blob/main/README.zh-CN.md)。如果你在其他项目里引用了这些文件，请把链接更新到新仓库。原有 `salab` 命令和配置仍可使用。
+项目接手、团队协作和维护模板已迁至 **[Vibe Coding Standards](https://github.com/AmberHan/vibe-coding-standards/blob/main/README.zh-CN.md)**，包括 AI 编程规范、评审清单和回退流程。请按下表更新书签和项目引用。原有 `salab` 命令和配置仍可使用。
 
-Project handoff, AI coding practices, review and rollback now live in [Vibe Coding Standards](https://github.com/AmberHan/vibe-coding-standards). Update bookmarked files and links using the table below. Existing `salab` commands and profiles still work.
+Project handoff guides, team collaboration practices and maintenance templates moved to **[Vibe Coding Standards](https://github.com/AmberHan/vibe-coding-standards)**, including AI coding guidelines, review checklists and rollback procedures. Update bookmarks and links using the table below. Existing `salab` commands and profiles still work.
 
 ## 去哪里提问题？ · Where to file an issue
 

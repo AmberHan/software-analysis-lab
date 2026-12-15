@@ -18,6 +18,8 @@
 | [AI 辅助分析](prompts/README.md) | 用现成的提示词让 AI 整理操作流程、找出遗漏 | 可复用的分析指令和评审问题 |
 | [报告与交接](docs/cli.zh-CN.md#离线交接) | 把报告和证据打包给同事，校验收到的文件 | Markdown 报告、证据表、校验清单 |
 
+> **资料迁移**　项目接手、团队协作和维护模板已迁至 **[Vibe Coding Standards](https://github.com/AmberHan/vibe-coding-standards/blob/main/README.zh-CN.md)**，今后在该项目中独立更新。[按原路径查找资料](docs/maintenance.md)
+
 ## 友商相册怎么做人脸分类？
 
 **同一个人被分成了两个相册，用户怎么把照片归到一起？** 两款产品都写着“支持人脸自动分组”，但只有一家说明了怎么把两组照片合并。
@@ -70,6 +72,6 @@ python -m salab semantic . --focus salab.inventory.scan --lang zh
 
 ---
 
-项目接手、AI 编程与评审规范已迁至 [Vibe Coding Standards](https://github.com/AmberHan/vibe-coding-standards/blob/main/README.zh-CN.md)。[查找迁移文件](docs/maintenance.md) · [本仓维护流程](CONTRIBUTING.zh-CN.md#本仓维护流程)
+本项目遵循 Vibe Coding Standards，具体检查与评审要求见[本仓维护流程](CONTRIBUTING.zh-CN.md#本仓维护流程)。
 
 [模块导读](docs/modules.md) · [开源参考](docs/analysis-sources.md) · [路线图](ROADMAP.md) · [贡献指南](CONTRIBUTING.zh-CN.md) · [更新记录](CHANGELOG.md) · [私下反馈](SECURITY.md) · [MIT 许可](LICENSE)

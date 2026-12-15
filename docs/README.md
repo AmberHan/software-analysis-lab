@@ -26,9 +26,9 @@
 
 ## 项目维护与协作 · Maintenance and collaboration
 
-项目接手、AI 编程规范、评审模板和回退流程已迁至 [Vibe Coding Standards](https://github.com/AmberHan/vibe-coding-standards)。[查看新旧入口对照](maintenance.md)。
+项目接手、团队协作和维护模板已迁至 **[Vibe Coding Standards](https://github.com/AmberHan/vibe-coding-standards/blob/main/README.zh-CN.md)**。[查看新旧入口对照](maintenance.md)。
 
-Use [Vibe Coding Standards](https://github.com/AmberHan/vibe-coding-standards) for project handoffs, AI coding practices, review and rollback. See the [migration guide](maintenance.md) for direct links.
+Project handoff guides, team collaboration practices and maintenance templates moved to **[Vibe Coding Standards](https://github.com/AmberHan/vibe-coding-standards)**. See the [migration guide](maintenance.md) for direct links.
 
 ## 本仓库的维护记录 · Repository records
 
