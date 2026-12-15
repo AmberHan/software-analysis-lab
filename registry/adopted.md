@@ -4,7 +4,7 @@
 |---|---|---|---|---|---|
 | competitor-software-analysis | 自有 Skill：竞品功能盘点、静态/动态分析、借鉴决策与证据分级 | 本仓库 `skills/` | 2026-12-13 | 待首个真实案例验证 | 随本仓库迭代，案例复盘后更新 |
 
-第三方 Skill 通过评估后登记到这里，并同步到 agent-skill-registry 清单与 bundles。
+用户可以通过[本地更新](../docs/cli.zh-CN.md#本地更新)同步自有 Skill。可选订阅由[来源清单](../salab/skill_sources.py)单独管理。订阅规范仓库的接手 Skill 不改变本仓采用的规范版本。REA 只跟踪版本。新增默认 Skill 需先评估并登记。
 
 ## 自研命令行功能
 

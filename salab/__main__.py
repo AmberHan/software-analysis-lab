@@ -6,7 +6,7 @@ import json
 import sys
 from pathlib import Path
 
-from . import __version__, prompt
+from . import __version__, prompt, update
 from .bundle import export_bundle, verify_bundle
 from .evidence import FIELDS, evidence
 from .inventory import scan
@@ -27,6 +27,7 @@ def main(argv=None):
     parser.add_argument("--version", action="version", version=f"salab {__version__}")
     commands = parser.add_subparsers(dest="command", required=True)
     prompt.add_commands(commands)
+    update.add_commands(commands)
     semantic = commands.add_parser("semantic", help="Read source and map calls / 源码语义与调用分析")
     semantic.add_argument("directory", type=Path, nargs="?", default=Path("."))
     semantic.add_argument("--focus", help="Qualified symbol for impact analysis / 指定符号分析影响")
@@ -92,6 +93,9 @@ def main(argv=None):
                 write_new(args.out, text)
             else:
                 sys.stdout.write(text)
+            return
+        if args.command == "update":
+            update.run(args)
             return
         if args.command == "prompt":
             prompt.run(args)

@@ -2,6 +2,8 @@
 
 ## Unreleased · 未发布
 
+- [Local updates](docs/cli.md#local-updates) add Skill previews, opt-in sync and offline rollback. / 新增[本地更新](docs/cli.zh-CN.md#本地更新)，可检查、订阅、同步和回退 Skill，也可同时快进项目源码。
+
 - [Package inventory](docs/packages.md) reads local app metadata and exports reports without launching the app. / 新增 `package`，支持 Android、iOS 和 Windows 的八种文件格式。
 
 - [Automated analysis](docs/automatic-analysis.md) adds `semantic` for Python and optional JS/TS source graphs, plus `compare` for evidence-linked product comparisons. / 新增源码调用关系与影响分析，以及从产品资料到决策建议、证据表和交接包的自动对比。

@@ -2,7 +2,7 @@
 
 [English](cli.md) · [首页](../README.zh-CN.md) · [报告示例](../examples/upstream/report.zh-CN.md)
 
-[自动分析指南](automatic-analysis.md)介绍 `semantic` 源码分析和 `compare` 竞品对比。两者均支持 `--json`。只有明确使用 `compare --online` 才会请求指定网页。
+[自动分析指南](automatic-analysis.md)介绍 `semantic` 源码分析和 `compare` 竞品对比。两者均支持 `--json`。对比网页需明确使用 `compare --online`。[本地更新](#本地更新)单独访问 GitHub，分析命令不会自动检查更新。
 
 ## 直接运行
 
@@ -31,6 +31,37 @@ python -m salab report . --lang zh --evidence examples/upstream/evidence.zh-CN.t
 | `salab report . --lang zh` | 汇总目录地图、接手清单，可附评审人提供的证据 |
 
 三个盘点命令都接受 `--lang en`（默认）、`--lang zh` 和 `--out 新文件.md`。默认打印到终端。写入文件时使用 UTF-8，拒绝覆盖已有文件，父目录需已存在。
+
+## 本地更新
+
+第一次使用旧版源码时，在干净的 `main` 上先执行 `git pull --ff-only origin main`。以下示例在仓库目录运行。已安装新版命令的用户可以在其他目录把 `python -m salab` 换成 `salab`。
+
+```sh
+python -m salab update                 # 联网预览，不改文件
+python -m salab update --apply         # 首次安装，以后同步已选来源
+python -m salab update --status        # 离线查看版本、保存目录并校验文件
+python -m salab prompt build . --task compare --lang zh --skill competitor-software-analysis
+```
+
+默认只下载本项目的竞品分析 Skill。用 `--include` 选入其他来源，`--apply` 后记住选择。以后只需 `update --apply`。要预览全部来源可用 `update --all`。所有更新命令都支持 `--json`，可查看本地和上游的完整提交号及文件路径。
+
+| 可选来源 | 同步范围 |
+| --- | --- |
+| `project-takeover-maintenance` | [Vibe Coding Standards](https://github.com/AmberHan/vibe-coding-standards) 独立维护的接手 Skill 文本与许可证。不会改写规范仓库或本项目采用的规范版本。 |
+| `rea-version` | 仅保存 REA 版本信息，供对照。不下载 Skill 正文或工具。 |
+
+```sh
+python -m salab update --include project-takeover-maintenance --apply
+python -m salab prompt status . --task takeover --lang zh --skill project-takeover-maintenance
+python -m salab update --remove project-takeover-maintenance --apply
+python -m salab update --rollback       # 离线恢复上次变更前的文件与订阅
+```
+
+文件在 `~/.salab/updates/current/`。文本来源只保存 `skills/<名称>/SKILL.md` 与 `LICENSE`，正文中的相对指南链接指向对应提交。已有个人 Skill 目录保持原样。用 `--home 路径` 另选更新目录时，`prompt build/status` 也要传同一路径。只有指定 `--skill` 才会把文本放进提示词，请先审阅。命令不执行上游脚本，也不会自动启用个人扩展。
+
+更新会校验下载内容和本地摘要。网络异常、校验失败或受管文件有改动时，保留当前 Skill。先备份个人修改，或用新的 `--home` 重试。无内容变化时保留回退点。首次安装前没有快照，历史副本保存在 `history/`。
+
+**同时更新项目源码**　在官方仓库干净的 `main` 上运行 `python -m salab update --project --apply`，只允许快进。去掉 `--apply` 可预览提交号。Git 更新与 Skill 切换分开完成，`--rollback` 只恢复 Skill。通过 pip 安装的命令需要在更新后的仓库中重新运行 `python -m pip install .`。
 
 ## 加入证据
 

@@ -113,6 +113,21 @@ python -m salab report . --lang zh -o report.md
 
 </details>
 
+<details>
+<summary><strong>更新本地 Skill 和项目源码</strong></summary>
+
+GitHub Actions 每周检查上游。要把更新用到自己的电脑上，在仓库目录运行以下命令。
+
+```sh
+python -m salab update           # 联网预览
+python -m salab update --apply   # 首次安装竞品分析 Skill，以后同步已选来源
+python -m salab update --status  # 离线检查本地版本
+```
+
+想同时更新源码，在干净的 `main` 上运行 `python -m salab update --project --apply`。订阅其他项目的 Skill、生成提示词和回退的方法见[本地更新指南](docs/cli.zh-CN.md#本地更新)。
+
+</details>
+
 > **资料迁移**　项目接手、团队协作和维护模板已迁至 **[Vibe Coding Standards](https://github.com/AmberHan/vibe-coding-standards/blob/main/README.zh-CN.md)**，今后在该项目中独立更新。[按原路径查找资料](docs/maintenance.md)
 
 [分享前检查](docs/compliance-and-safety.md) · [模块导读](docs/modules.md) · [开源参考](docs/analysis-sources.md) · [路线图](ROADMAP.md) · [贡献与维护](CONTRIBUTING.zh-CN.md#本仓维护流程) · [更新记录](CHANGELOG.md) · [私下反馈](SECURITY.md) · [MIT 许可](LICENSE)

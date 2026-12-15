@@ -113,6 +113,21 @@ Python source analysis works out of the box. [JavaScript and TypeScript require 
 
 </details>
 
+<details>
+<summary><strong>Update local Skills and project source</strong></summary>
+
+GitHub Actions checks upstreams weekly. To update your own copy, run these commands in the checkout.
+
+```sh
+python -m salab update           # Preview changes on GitHub
+python -m salab update --apply   # Install the analysis Skill or sync your selections
+python -m salab update --status  # Verify installed versions offline
+```
+
+To update the checkout too, run `python -m salab update --project --apply` on a clean `main`. See [local updates](docs/cli.md#local-updates) for optional sources, prompt usage and rollback.
+
+</details>
+
 > **Moved** — Project handoff guides, team collaboration practices and maintenance templates moved to **[Vibe Coding Standards](https://github.com/AmberHan/vibe-coding-standards)**. [Find files by their former paths](docs/maintenance.md).
 
 [Before sharing](docs/compliance-and-safety.en.md) · [Module guide](docs/modules.md) · [Design notes](docs/analysis-sources.md) · [Roadmap](ROADMAP.md) · [Contributing and maintenance](CONTRIBUTING.md#maintenance-workflow) · [Changelog](CHANGELOG.md) · [Report a concern](SECURITY.md) · [MIT license](LICENSE)

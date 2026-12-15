@@ -12,6 +12,7 @@ flowchart TD
     I --> R["清单与报告 · render"]
     I --> Q["提示词 · prompt"]
     C["可选扩展 · prompt_profile"] --> Q
+    U["本地更新 · update"] -->|--skill| Q
     T["人工记录 · TSV"] --> E["格式校验 · evidence"]
     E --> R
     R --> M["Markdown"]
@@ -40,6 +41,7 @@ See [automated analysis](automatic-analysis.md) for the source graph, product ev
 | [报告排版](../salab/render.py) | `takeover` 输出接手清单，`architecture` 展示目录分布，`report` 合并两者并附上可选记录。 | 修改中英文标题、表格、候选路径展示或待办项。 |
 | [提示词组合](../salab/prompt.py) | `build` 按任务、工具线索、测试和工作流数量生成文本。`status` 解释哪些模块生效。 | 改变某条提示在什么情况下出现。命令本身不调用模型。 |
 | [任务与扩展配置](../salab/prompt_profile.py) | 保存五种任务的基础提示，校验可选文本扩展。指定配置文件后可启用、停用或回退一次。 | 调整任务定义、扩展字段或回退逻辑。 |
+| [本地更新](../salab/update.py) | 预览并同步订阅，离线校验或回退。提示词通过 `--skill` 选用本地文本。 | [来源和版本](../salab/skill_sources.py)与[快照管理](../salab/skill_store.py)。 |
 | [离线交接](../salab/bundle.py) | 导出报告、可选证据表和文件清单。`verify` 核对文件列表、大小、SHA-256 和证据格式。 | 改交接包格式或接收端检查。校验通过只说明文件符合检查条件。 |
 
 ## 哪些判断仍要自己做
@@ -64,6 +66,7 @@ Start at [`main()`](../salab/__main__.py). Follow the command you want to change
 | `init`, `report` | [Evidence](../salab/evidence.py) defines the TSV columns and validates each row. The reviewer supplies the grades. [Rendering](../salab/render.py) combines those rows with the inventory. |
 | `prompt build`, `prompt status` | [Prompt composition](../salab/prompt.py) selects text using the task, tool labels and counts. It never contacts a model. |
 | `prompt enable`, `disable`, `rollback` | [Profiles](../salab/prompt_profile.py) define task text, validate optional extensions and keep one undo snapshot. |
+| `update` | [Local updates](../salab/update.py) check and sync selected sources. [Snapshots](../salab/skill_store.py) support offline verification and rollback. Use `prompt build --skill` to include text. |
 | `report --bundle`, `verify` | [Bundles](../salab/bundle.py) pair Markdown and optional evidence with a manifest. Verification checks the files and TSV structure. Review claims separately and use a [trusted digest](cli.md#offline-handoffs) to check the manifest itself. |
 
 The [analysis prompts and templates](README.md#from-observation-to-decision) also work on their own. [CI](../.github/workflows/validate.yml) checks the repository and installed CLI. The separate [upstream workflow](../.github/workflows/upstream-check.yml) uses the network to report updates for human review. Local scans do not trigger it.

@@ -2,7 +2,7 @@
 
 [简体中文](cli.zh-CN.md) · [Home](../README.md) · [Worked report](../examples/upstream/report.md)
 
-See [automated analysis](automatic-analysis.md) for `semantic` and `compare`. Both support `--json`. Only `compare --online` requests explicit web pages.
+See [automated analysis](automatic-analysis.md) for `semantic` and `compare`. Both support `--json`. Web comparisons require `compare --online`. [Local updates](#local-updates) contact GitHub separately. Analysis never triggers an update.
 
 ## Run from a checkout
 
@@ -31,6 +31,37 @@ In a virtual environment, run `python -m pip install .` from this checkout. Pip 
 | `salab report .` | The combined map and checklist, optionally with a reviewer’s log |
 
 All scan commands accept `--lang en` (default), `--lang zh` and `--out NEW.md`. Standard output is the default. File output uses UTF-8 and refuses to overwrite an existing file. The parent directory must exist.
+
+## Local updates
+
+For an older checkout, first run `git pull --ff-only origin main` on a clean `main`. Run these examples from the repository, or replace `python -m salab` with an up-to-date installed `salab` command elsewhere.
+
+```sh
+python -m salab update                 # Preview online without writing files
+python -m salab update --apply         # Install or sync selected sources
+python -m salab update --status        # Verify local files and show versions offline
+python -m salab prompt build . --task compare --skill competitor-software-analysis
+```
+
+The first install selects only this project's analysis Skill. Add optional sources with `--include`. Once applied, `update --apply` remembers the selection. Preview all sources with `update --all`. Add `--json` for full revision IDs and paths.
+
+| Optional source | Contents |
+| --- | --- |
+| `project-takeover-maintenance` | Handoff Skill text and license maintained separately by [Vibe Coding Standards](https://github.com/AmberHan/vibe-coding-standards). This leaves that repository and our adopted standards revision untouched. |
+| `rea-version` | REA revision metadata only. No Skill text or tools are downloaded. |
+
+```sh
+python -m salab update --include project-takeover-maintenance --apply
+python -m salab prompt status . --task takeover --skill project-takeover-maintenance
+python -m salab update --remove project-takeover-maintenance --apply
+python -m salab update --rollback       # Restore previous files and subscriptions offline
+```
+
+The updater stores each text Skill as `skills/<name>/SKILL.md` and `LICENSE` under `~/.salab/updates/current/`. Relative guide links point to the corresponding commit. Personal Skill directories stay untouched. If you set `--home PATH`, pass the same path to `prompt build/status`. Review the text before including it with `--skill`. The updater never runs upstream scripts or activates profile extensions.
+
+Download errors, checksum failures or local edits leave the active Skills in place. Back up edits or retry with a new `--home`. Unchanged content preserves the rollback point. The first install has no previous version. Older copies are kept in `history/`.
+
+**Update the checkout too** by running `python -m salab update --project --apply` on a clean `main` with the official origin. Omit `--apply` to preview revisions. Git fast-forward and Skill activation are separate operations. Rollback covers Skills only. For a pip installation, rerun `python -m pip install .` in the updated checkout.
 
 ## Add evidence
 

@@ -1,5 +1,13 @@
 # 上游开源项目同步策略
 
+## 用户如何更新
+
+[本地更新指南](cli.zh-CN.md#本地更新)覆盖首次安装、添加或取消订阅、源码更新和离线回退。`salab update` 直接查询 GitHub，`salab update --apply` 才写入用户目录。无需等待每周检查或下载 Actions 产物。
+
+工作流使用相同的[来源清单](../salab/skill_sources.py)和 `salab update --check --all --json` 生成 `salab-skill-versions`，保留 30 天。运行环境没有本地订阅，查看 `upstream` 字段即可核对版本。`rea-skill-version` 仍单独对照登记基线。候选观察表 `upstreams.tsv` 不会变成安装清单。
+
+## 维护者如何跟进
+
 通知由 [notify-upstreams.sh](../tools/notify-upstreams.sh) 处理。有已知更新且部分查询失败时，先处理通知，再保留失败状态。查询或创建 Issue 失败同样会导致任务失败。用 `bash tests/test_upstreams.sh` 可运行[离线回归场景](../examples/upstream/README.zh-CN.md)。
 
 每次运行都把当前结果写入 [GitHub Actions 运行摘要](https://github.com/AmberHan/software-analysis-lab/actions/workflows/upstream-check.yml)。同名 Issue 尚未关闭时不会重复创建，复核时以最新一次摘要为准。Muse 通过[交接页](../AGENTS.md)报告与本仓有关的变化，Codex 决定是否需要更新并验证。检查本身不会改写仓库、安装 Skill 或触发自动合并。

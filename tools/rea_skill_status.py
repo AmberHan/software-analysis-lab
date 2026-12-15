@@ -3,40 +3,21 @@
 import argparse
 import json
 import os
-import re
 import sys
 from pathlib import Path
-from urllib.request import urlopen
 
-BASELINE = Path(__file__).resolve().parents[1] / "registry" / "rea-skill.json"
-REPO = "morluto/rea"
-DIRECTORY = ".agents/skills/reverse-engineer-anything"
+ROOT = Path(__file__).resolve().parents[1]
+if __name__ == "__main__":
+    sys.path.insert(0, str(ROOT))
 
+from salab.skill_sources import REA, SOURCES, query, revision, sha
 
-def sha(value):
-    if not isinstance(value, str) or not re.fullmatch("[0-9a-f]{40}", value):
-        raise ValueError("Invalid Git object ID")
-    return value
+BASELINE = ROOT / "registry" / "rea-skill.json"
+REPO, DIRECTORY = SOURCES[REA]
 
 
-def query(route):
-    with urlopen(f"https://api.github.com/repos/{REPO}/{route}", timeout=25) as response:
-        return json.load(response)
-
-
-def current(fetch=query):
-    commit = sha(fetch("git/ref/heads/main")["object"]["sha"])
-    data = fetch(f"git/trees/{commit}?recursive=1")
-    if data.get("truncated") is not False:
-        raise ValueError("Incomplete upstream tree")
-    objects = {item["path"]: item for item in data["tree"]}
-    folder = objects.get(DIRECTORY, {})
-    entry = objects.get(DIRECTORY + "/SKILL.md", {})
-    if (folder.get("type") != "tree" or entry.get("type") != "blob"
-            or entry.get("mode") not in ("100644", "100755")):
-        raise ValueError("Skill path missing or changed type. Review manually.")
-    return {"repository": REPO, "commit": commit, "path": DIRECTORY,
-            "tree": sha(folder["sha"]), "entry": sha(entry["sha"])}
+def current(fetch=None):
+    return revision(REA, query if fetch is None else lambda repo, route: fetch(route))
 
 
 def status(old, new):

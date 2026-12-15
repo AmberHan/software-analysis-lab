@@ -68,6 +68,7 @@ jobs:
           salab semantic "${{ github.workspace }}" --focus salab.inventory.scan --json -o semantic.json
           salab compare "Atlas=${{ github.workspace }}/examples/compare/atlas.md" "Birch=${{ github.workspace }}/examples/compare/birch.md" --bundle comparison
           salab verify comparison
+          salab update --status --home test-updates --json
       - name: Check packaged JS bridge
         if: runner.os == 'Linux'
         working-directory: ${{ runner.temp }}

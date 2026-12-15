@@ -8,6 +8,10 @@ on:
     paths:
       - .github/workflows/upstream-check.yml
       - tools/rea_skill_status.py
+      - salab/skill_sources.py
+      - salab/skill_store.py
+      - salab/update.py
+      - skills/**
       - registry/rea-skill.json
   schedule:
     - cron: "30 12 * * 0"
@@ -18,6 +22,22 @@ permissions:
   issues: write
 
 jobs:
+  local-skill-versions:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Check the same sources as local users
+        run: python3 -m salab update --check --all --json --home .salab/ci > salab-skill-versions.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: salab-skill-versions
+          path: salab-skill-versions.json
+          if-no-files-found: error
+          retention-days: 30
   skill-version:
     runs-on: ubuntu-latest
     permissions:

@@ -4,6 +4,8 @@ from pathlib import Path
 
 from .inventory import scan
 from .prompt_profile import TASKS, change, load, unpack
+from .skill_sources import REA, SOURCES
+from .skill_store import installed
 
 
 def compose(args):
@@ -55,6 +57,11 @@ def compose(args):
             state = t("active", "已生效")
             modules[f"plugin/{label}"] = plugin[args.lang]
         status.append(f"{label} · {state}")
+    if getattr(args, "skill", None):
+        commit, text = installed(args.home, args.skill)
+        label = f"skill/{args.skill}@{commit[:12]}"
+        modules[label] = text.strip()
+        status.append(label)
     if args.action == "status":
         return "\n".join(status)
     modules["evidence"] = t(
@@ -81,6 +88,9 @@ def add_commands(parent):
         if inspect:
             sub.add_argument("directory", type=Path, nargs="?", default=Path("."))
             sub.add_argument("--task", choices=TASKS, default="takeover")
+            sub.add_argument("--skill", choices=[name for name in SOURCES if name != REA],
+                             help="Include a verified local text / 附加已校验的本地 Skill 文本")
+            sub.add_argument("--home", type=Path, help="Skill storage / 同 update --home")
             sub.add_argument("--lang", choices=("en", "zh"), default="en")
         elif name == "enable":
             sub.add_argument("plugin", type=Path)
