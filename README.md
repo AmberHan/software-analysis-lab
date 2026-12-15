@@ -1,90 +1,118 @@
 # Software Analysis Lab
 
-**English** · [简体中文](README.zh-CN.md)　|　[CLI guide](docs/cli.md) · [Package inventory](docs/packages.md#english-quick-start) · [Documentation](docs/README.md)
+**English** · [简体中文](README.zh-CN.md)　|　[Quick start](#quick-start) · [CLI guide](docs/cli.md) · [Documentation](docs/README.md)
 
-**An open-source toolkit for comparing products, checking app versions, tracing code and deciding which features to adopt.**
+**What do competing products offer that yours doesn’t? Which ideas from an open-source project are worth adopting?**
 
-Start with product documents to compare features, an app package to check a particular release, or a source directory to trace an implementation. Each workflow works independently.
+Software Analysis Lab helps you compare products side by side, check which version of an app you have, or find the code behind a feature. Keep the sources with your findings so your team can review them and decide what to build next.
 
-## Modules
+## What can I do with it?
 
-### Product research and decisions
-
-| Capability | What you can do | How |
-| --- | --- | --- |
-| **Product comparison** | Compare claims in documents or specified public pages. Distinguish support, lack of support, plans, mentions, missing information and conflicting claims. | [Automated comparison](docs/automatic-analysis.md#english-quick-start) |
-| **Feature aliases** | Group aliases under a feature you choose and combine multiple sources for a single product. | [Define features](docs/automatic-analysis.md#english-quick-start) |
-| **Source tracing** | Follow evidence IDs to matching passages and locations. When a description is missing, see which sources were checked. | [Review evidence](docs/cli.md#add-evidence) |
-| **User journey analysis** | Use screenshot notes and observations to compare entry points, steps, prerequisites, plan limits and failure states. | [AI-assisted inventory](skills/competitor-software-analysis/SKILL.md) |
-| **Feature prioritization** | Get suggested follow-up checks for feature gaps. Weigh demand, cost and risk to set priorities and acceptance criteria. | [Decision template](templates/en/case-report.md) |
-
-### Source code, architecture and change impact
-
-| Capability | What you can do | How |
-| --- | --- | --- |
-| **Entry points** | Locate likely entry points, configuration files, tests and automated workflows. | [Inventory](docs/cli.md) · `takeover` |
-| **Project structure** | See top-level directory counts, source types, build manifests and tooling clues. | [Repository map](docs/cli.md) · `architecture` |
-| **Definitions and calls** | Locate functions, classes, methods, imports and call sites by file and line. | [Source analysis](docs/automatic-analysis.md#english-quick-start) · `semantic` |
-| **Key functions** | Rank definitions by number of callers. Inspect parameters and counts of branches, loops, returns and exceptions. | [Code structure](docs/automatic-analysis.md#english-quick-start) |
-| **Change impact** | Trace direct and indirect callers back to entry points and tests. See how many calls remain unresolved. | [Impact analysis](docs/automatic-analysis.md#english-quick-start) · `--focus` |
-
-`takeover` and `architecture` inspect paths only. `semantic` reads Python source and optionally [JavaScript and TypeScript](docs/automatic-analysis.md#english-quick-start). Static analysis does not run the project and can miss dynamic calls.
-
-### App package analysis
-
-Inspect a [local package](docs/packages.md#english-quick-start) without installing or launching the app. Available fields depend on the package format and host platform.
-
-| Platform | Formats | Available information |
-| --- | --- | --- |
-| Android | APK, AAR, APKS, XAPK | Package ID, version, build, SDK requirements, native architectures or split package details |
-| iOS | IPA | App name, bundle ID, version, build and minimum OS version |
-| Windows | EXE, MSIX, APPX | CPU architecture, product name, version and publisher where available |
-
-All formats include file size and SHA-256. Archives also provide counts and sizes by category, such as media, resources and program files. Check product documentation or test the app to confirm whether users can access a feature.
-
-### AI assistance, reports and collaboration
-
-| Capability | What you can do |
+| What you have | What you get |
 | --- | --- |
-| [Generate AI prompts](docs/cli.md#compose-a-task-prompt) | Build prompts for handoffs, product comparisons, fixes, refactors and material reviews. Inspect, enable, disable and roll back custom prompt extensions. |
-| [Review conclusions](prompts/README.en.md) | Use guided prompts to spot omissions, overclaims and missing evidence. Mark findings as confirmed, inferred or unverified. |
-| [Generate reports](docs/cli.md#add-evidence) | Start an evidence table with `init` and combine it with a project map using `report`. Product, source and package analyses also export JSON. |
-| [Share and verify offline](docs/cli.md#offline-handoffs) | Package reports, optional evidence and a manifest with `--bundle`. Check file integrity and evidence format with `verify`. |
-| [Track upstream changes](docs/upstream-sync.md) | The weekly workflow checks registered upstream projects and alerts maintainers to changes for review. It also supports manual runs. |
+| **Product descriptions, help articles or public web pages** | A [feature comparison](docs/automatic-analysis.md#english-quick-start) showing what vendors say they support, what’s planned and where sources disagree. Follow each finding back to the source. |
+| **An Android, iOS or Windows app package** | An [app summary](docs/packages.md#english-quick-start) with available details such as name, version, system requirements and file size. Some formats also show how much space media takes up. No installation required. |
+| **An unfamiliar open-source project** | A [reading list](docs/cli.md) with likely starting points, key directories and existing tests so you can decide which files to open first. |
+| **A function you’re about to change** | An [impact report](docs/automatic-analysis.md#english-quick-start) showing which modules and tests may depend on that function, down to the file and line. |
 
-> **Moved** — Project handoff guides, team collaboration practices and maintenance templates moved to **[Vibe Coding Standards](https://github.com/AmberHan/vibe-coding-standards)**. [Find files by their former paths](docs/maintenance.md).
+## From inputs to a report
+
+Start with any one of the three inputs. Solid arrows show the path to a decision. Dotted arrows show where prompts, skills and upstream updates can help.
+
+```mermaid
+flowchart TD
+    A[What you have] --> B[Product information]
+    A --> C[App package]
+    A --> D[Project source code]
+
+    B --> E[Compare features]
+    C --> F[Inspect the package]
+    D --> G[Map the code]
+
+    E --> H[Review evidence]
+    F --> H
+    G --> H
+
+    H --> I[Decide what to build]
+    I --> J[Share the report]
+
+    K[AI prompts and skills] -.-> E
+    K -.-> G
+    K -.-> I
+
+    L[Track open-source updates] -.-> K
+
+    classDef input fill:#e8f1ff,stroke:#5684be,color:#193d68
+    classDef outcome fill:#def7ec,stroke:#37917b,color:#105847
+    class B,C,D input
+    class I,J outcome
+```
+
+## How can I use the results?
+
+**Decide which gaps matter.** Group different names for the same feature, then use the [decision template](templates/en/case-report.md) to explain who benefits, what it might cost and how to judge the result. “Not found” means the documents didn’t answer the question. Check the product itself before ruling a feature out.
+
+**Show teammates how you reached a conclusion.** Separate what you tested, what you inferred and what you still need to check. [Share the report and evidence together](docs/cli.md#offline-handoffs) so others can review them offline and confirm the files arrived intact.
+
+**Keep up with projects you use.** This repository checks [selected open-source projects](registry/upstreams.tsv) weekly. Maintainers review changes before updating analysis methods or prompts.
 
 ## Quick start
 
-**Work with an AI assistant.** Give an assistant that can read this repository the [product analysis skill](skills/competitor-software-analysis/SKILL.md), authorized and sanitized material, and the decision you need to make. You can also copy the [step-by-step prompts](prompts/README.en.md). Local commands never call a language model.
+### Ask an AI assistant
 
-**Run locally.** Use Git and Python 3.10+. Once cloned, the following commands work offline without a model account.
+Share the relevant product information with your assistant after removing private details. You can use this prompt without installing anything.
+
+```text
+Treat the first product as ours. Compare the others against it feature by feature.
+Group equivalent features in the same row and keep each vendor’s original name.
+Pick up to three differences that matter most and explain which users they affect.
+Cite the source for each finding. If the documents leave a question open, say what to test.
+Recommend what to build now and what to defer, and explain why.
+```
+
+For more guidance, copy the [step-by-step prompts](prompts/README.en.md). If your assistant can read this repository, ask it to use the [product analysis skill](skills/competitor-software-analysis/SKILL.md) to organize sources, compare features and review findings.
+
+### Run a comparison on your computer
+
+You’ll need Git and Python 3.10 or later. The last command compares two sample documents and prints the results in your terminal. After cloning, you can run it offline without an AI account.
 
 ```sh
 git clone https://github.com/AmberHan/software-analysis-lab.git
 cd software-analysis-lab
-python -m salab --help
+python -m salab compare Atlas=examples/compare/atlas.md Birch=examples/compare/birch.md
 ```
 
-Choose a command below. Replace `.` with your own project directory when needed.
+To use your own materials, put your product first and replace each input with `Name=path`. Use plain text, Markdown or HTML. Transcribe screenshots first. Append `-o comparison.md` to save the results.
+
+<details>
+<summary><strong>Inspect an app, explore code or export a report</strong></summary>
+
+Run the commands you need from the repository root. Replace the package path with your own file. The dot refers to the current project. You can use a different directory instead.
 
 ```sh
-# Compare product documents using the first product as the baseline
-python -m salab compare Atlas=examples/compare/atlas.md Birch=examples/compare/birch.md
+# Check an app version and resource sizes
+python -m salab package "demo.apk"
 
-# Locate entry points and test candidates
+# Find entry points and tests, then map the repository
 python -m salab takeover .
+python -m salab architecture .
 
-# Find callers of a particular function
+# List definitions or trace callers of one function
+python -m salab semantic .
 python -m salab semantic . --focus salab.inventory.scan
+
+# Save the project overview
+python -m salab report . -o report.md
 ```
 
-For your own comparison, supply `Name=path` for each plain text, Markdown or HTML document. Transcribe screenshots first. To inspect an app package, run `python -m salab package "path-to-file"`. Results print to the terminal. Append `-o result.md` to save a new file.
+[Supported packages](docs/packages.md#english-quick-start) include APK, AAR, APKS and XAPK for Android, IPA for iOS, and EXE, MSIX and APPX for Windows. Available details vary by format and platform.
 
-[Commands and options](docs/cli.md) · [Web sources and code analysis](docs/automatic-analysis.md#english-quick-start) · [Before sharing](docs/compliance-and-safety.en.md)
+Python source analysis works out of the box. [JavaScript and TypeScript require additional setup](docs/automatic-analysis.md#english-quick-start). The analyzer does not run the application and can miss calls determined at runtime.
 
----
+[Compare public pages](docs/automatic-analysis.md#english-quick-start) · [Add evidence](docs/cli.md#add-evidence) · [Customize AI prompts](docs/cli.md#compose-a-task-prompt)
 
-We follow Vibe Coding Standards. See our [maintenance workflow](CONTRIBUTING.md#maintenance-workflow) for local checks and review criteria.
+</details>
 
-[Module guide](docs/modules.md) · [Design notes](docs/analysis-sources.md) · [Roadmap](ROADMAP.md) · [Contributing](CONTRIBUTING.md) · [Changelog](CHANGELOG.md) · [Report a concern](SECURITY.md) · [MIT license](LICENSE)
+> **Moved** — Project handoff guides, team collaboration practices and maintenance templates moved to **[Vibe Coding Standards](https://github.com/AmberHan/vibe-coding-standards)**. [Find files by their former paths](docs/maintenance.md).
+
+[Before sharing](docs/compliance-and-safety.en.md) · [Module guide](docs/modules.md) · [Design notes](docs/analysis-sources.md) · [Roadmap](ROADMAP.md) · [Contributing and maintenance](CONTRIBUTING.md#maintenance-workflow) · [Changelog](CHANGELOG.md) · [Report a concern](SECURITY.md) · [MIT license](LICENSE)
