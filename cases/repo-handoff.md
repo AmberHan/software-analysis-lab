@@ -6,7 +6,7 @@
 
 ## Baseline
 
-Run these commands from a clean checkout. Record the revision and actual output in a [handoff report](../playbooks/project-takeover/templates/takeover-report.en.md).
+Run these commands from a clean checkout. Record the revision and actual output in a [Markdown log](../templates/en/evidence-log.md).
 
 ```sh
 git rev-parse --short HEAD

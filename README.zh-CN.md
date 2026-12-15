@@ -2,13 +2,25 @@
 
 [English](README.md) · **简体中文**　｜　[看一份完整报告](examples/upstream/report.zh-CN.md) · [命令行指南](docs/cli.zh-CN.md) · [更多案例](cases/README.md)
 
-**刚接手一个陌生的代码仓库，先看哪些文件？**
+**竞品怎么做？代码里有什么依据？我们的产品该怎么选？**
 
-`salab` 是一个离线运行的 Python 命令行工具。给它一个项目目录，它会把可能的启动入口、测试文件和自动化任务列成一份 Markdown 清单。你还可以把调查结果整理成报告，让同事知道你查过什么、发现了什么、下一步该验证什么。
+Software Analysis Lab 把这三个问题放进同一份分析报告。你可以只用文档和示例做产品对比，也可以用离线工具 `salab` 找到值得阅读的代码，再记录哪些结论已经证实，哪些还需要验证。
+
+| 想解决的问题 | 从这里开始 | 最后得到什么 |
+| --- | --- | --- |
+| **竞品分析** · 用户在什么条件下能完成操作？ | [七步提示词](prompts/README.md) · [分析 Skill](skills/competitor-software-analysis/SKILL.md) | 可复查的功能对比表 |
+| **代码分析** · 哪些文件能帮我弄清实际行为？ | [目录地图](docs/cli.zh-CN.md) · [读代码实例](examples/upstream/README.zh-CN.md) | 候选入口、相关测试和人工核实的依据 |
+| **产品决策** · 这个功能值得做吗？ | [筛选导出练习](cases/filtered-export.zh-CN.md) · [决策模板](templates/case-report.md) | 取舍理由、风险和验收条件 |
+
+## 一个产品问题，两次导出
+
+界面上有三条任务，筛选后只剩两条。点「导出 CSV」，用户会拿到几条？在[这个练习](cases/filtered-export.zh-CN.md)里，第一次导出了两条，清除筛选后导出了三条。两次结果足以说明按钮文案可能有歧义，却还不能证明筛选发生在服务端。
+
+我们的建议是分开显示「导出筛选结果（2 条）」和「导出全部（3 条）」。验收时核对文件里的任务编号，分页场景另测。只读案例就能完成这一步。
+
+## 从项目目录找到值得读的代码
 
 ![早期版本的清单节选，列出了可能的启动入口 salab/\_\_main\_\_.py，并提醒读者核对测试命令。](assets/demo.zh-CN.svg)
-
-## 用这个仓库试一次
 
 准备好 Git 和 Python 3.10 或更高版本。下载后可以离线运行，无需安装额外的包，也不用注册 AI 账号。
 
@@ -55,9 +67,9 @@ python -m salab report . --lang zh --evidence examples/upstream/evidence.zh-CN.t
 
 ## 接下来想做什么？
 
-- **交接自己的项目**　按[第一周指南](playbooks/project-takeover/README.md)记录启动方法和已知问题，用[离线交接包](docs/cli.zh-CN.md#离线交接)把报告和记录一起交给同事。
-- **和 AI 一起修复问题**　运行 `python -m salab prompt build . --task fix --lang zh`，先在本地预览[针对这个项目的提示词](docs/cli.zh-CN.md#按任务组合提示词)。命令不会把内容发给模型。
-- **分析一项产品功能**　试试[筛选后，CSV 里有哪些行？](cases/filtered-export.zh-CN.md) 只看三条数据，练习判断哪些结论有依据。无需安装工具。
+- **把分析交给同事复查**　用[离线交接包](docs/cli.zh-CN.md#离线交接)一起导出报告和证据表。
+- **让 AI 协助对比**　运行 `python -m salab prompt build . --task compare --lang zh`，在本地预览[分析提示词](docs/cli.zh-CN.md#按任务组合提示词)。命令不会把内容发给模型。
+- **接手项目或评审 AI 辅助编写的代码**　请看 [Vibe Coding Standards](https://github.com/AmberHan/vibe-coding-standards/blob/main/README.zh-CN.md)，也可以[按原路径查找模板](docs/maintenance.md)。
 
 分享报告或提示词前，检查文件名和记录里有没有私人信息，并确认[哪些材料可以公开](docs/compliance-and-safety.md)。
 

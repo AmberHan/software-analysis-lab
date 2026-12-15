@@ -20,7 +20,7 @@ Pick one row. Reproduce it with synthetic data, document the expected output and
 
 ## Before 1.0 · 稳定版目标
 
-- Measure both skills on independent, authorized examples. Track unsupported claims, missed features and review time. / 用独立授权案例评测两套 Skill，记录无依据结论、遗漏和复核耗时。
+- Evaluate the product analysis skill on authorized examples. Track unsupported claims, missed features and review time. / 用独立授权案例评测竞品分析 Skill，记录无依据结论、遗漏和复核耗时。
 - Define compatibility for the TSV schema and CLI output before adding automated consumers. / 明确证据表与命令输出的兼容规则。
 - Verify installation and a real handoff on Windows, Linux and macOS. / 三个平台均验证安装和实际交接流程。
 

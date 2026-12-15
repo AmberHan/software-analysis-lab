@@ -14,4 +14,4 @@
 | [05 对比与借鉴](05-comparison-and-adoption.md) | 借鉴、换方式实现、暂缓还是放弃？ | 决策矩阵 |
 | [06 报告复核](06-report-review.md) | 哪些推断影响决策但仍缺证据？ | [分析报告](../templates/case-report.md)修订清单 |
 
-另有两个独立的团队维护工具，可按需使用：[07 Agent 文本审计](07-agent-text-audit.md) · [08 安全审计](08-security-audit.md)。
+团队编程与维护规范见[迁移说明](../docs/maintenance.md)。

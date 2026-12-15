@@ -2,6 +2,8 @@
 
 ## Unreleased · 未发布
 
+- Project maintenance guides and templates moved to [Vibe Coding Standards](https://github.com/AmberHan/vibe-coding-standards). Existing CLI commands and profiles still work. / 项目维护与协作规范已迁至独立仓库，原命令和配置保持兼容。见[迁移说明](docs/maintenance.md)。
+
 - Export [offline handoffs](docs/cli.md#offline-handoffs) with `report --bundle` and check received files with `verify`. / 增加[离线交接包](docs/cli.zh-CN.md#离线交接)导出和接收校验。
 
 ## 0.1.0 · 2026-12-14

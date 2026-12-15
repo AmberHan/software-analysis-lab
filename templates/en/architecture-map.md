@@ -1,6 +1,6 @@
 # Architecture map — [project]
 
-[简体中文](../architecture-map.md) · [Handoff guide](../../playbooks/project-takeover/README.en.md)
+[简体中文](../architecture-map.md) · [Repository map](../../docs/cli.md)
 
 Start with `salab architecture .`. Confirm each inferred responsibility with a source reference or a maintainer.
 

@@ -6,7 +6,7 @@
 
 ## 基线
 
-在干净的仓库根目录运行以下命令，把提交号和实际结果写进[接手报告](../playbooks/project-takeover/templates/takeover-report.md)。
+在干净的仓库根目录运行以下命令，把提交号和实际结果写进[证据日志](../templates/evidence-log.md)。
 
 ```sh
 git rev-parse --short HEAD

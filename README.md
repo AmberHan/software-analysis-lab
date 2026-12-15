@@ -2,13 +2,25 @@
 
 **English** · [简体中文](README.zh-CN.md)　|　[Sample report](examples/upstream/report.md) · [CLI guide](docs/cli.md) · [More examples](cases/README.md)
 
-**New to a repository? Find the first few files worth opening.**
+**How does another product work? What can the code confirm? What should we build?**
 
-`salab` is an offline Python command-line tool. Point it at a local project to get a Markdown checklist of likely entry points, tests and automated jobs. Turn your notes into a report that tells the next person what you found, how you know and what still needs checking.
+Software Analysis Lab connects product comparisons, code analysis and product decisions. Work from the examples and templates alone, or use the offline `salab` CLI to find files worth reading and record the evidence behind a decision.
+
+| Question | Start here | Outcome |
+| --- | --- | --- |
+| **Product comparison** · When can users complete this task? | [Seven prompts](prompts/README.en.md) · [Analysis skill](skills/competitor-software-analysis/SKILL.md) | A feature comparison with sources |
+| **Code analysis** · Where should I look for the behavior? | [Map the repository](docs/cli.md) · [Worked investigation](examples/upstream/README.md) | Likely entry points, tests and findings you can verify |
+| **Product decisions** · Is the idea worth building? | [CSV exercise](cases/filtered-export.md) · [Decision template](templates/en/case-report.md) | Trade-offs, risks and acceptance criteria |
+
+## One question, two exports
+
+A filter reduces three tasks to two. How many rows should **Export CSV** write? In the [exercise](cases/filtered-export.md), the first export contains two rows. Clearing the filter brings back the third. The label leaves room for confusion, and the files alone cannot tell us whether the server applied the filter.
+
+Our proposal is to label the actions “Export 2 filtered rows” and “Export all 3 rows”. Check the actual IDs in each file and test pagination separately. You can work through the exercise in your browser.
+
+## Find the code worth reading
 
 ![An early handoff showing salab/\_\_main\_\_.py as a possible entry point and a reminder to check the test command.](assets/demo.svg)
-
-## Try it on this repository
 
 You'll need Git and Python 3.10 or later. After cloning, you can work offline without installing packages or signing up for an AI service.
 
@@ -55,9 +67,9 @@ You write the claims and assign the grades. `salab` checks the table format and 
 
 ## Where to go next
 
-- **Hand off your project.** Use the [first-week guide](playbooks/project-takeover/README.en.md) to document startup steps and known issues. Send the report and notes together as an [offline bundle](docs/cli.md#offline-handoffs).
-- **Work on a bug with AI.** Run `python -m salab prompt build . --task fix` to preview a [project-specific prompt](docs/cli.md#compose-a-task-prompt). The command sends nothing to a model.
-- **Compare product behavior.** Try [Which rows get exported?](cases/filtered-export.md) Use three rows of data to decide what you can conclude from a CSV file. No installation required.
+- **Share your findings.** Send your report and evidence together in an [offline bundle](docs/cli.md#offline-handoffs).
+- **Compare products with AI.** Run `python -m salab prompt build . --task compare` to preview a [comparison prompt](docs/cli.md#compose-a-task-prompt). Nothing is sent to a model.
+- **Taking over a project or reviewing AI-assisted changes?** Start with [Vibe Coding Standards](https://github.com/AmberHan/vibe-coding-standards) or [find a moved template](docs/maintenance.md).
 
 Check paths and notes for private information before sharing reports or prompts. Follow the [responsible use guide](docs/compliance-and-safety.en.md).
 

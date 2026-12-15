@@ -2,9 +2,9 @@
 
 [中文首页](../README.zh-CN.md) · [English home](../README.md) · [命令行指南](cli.zh-CN.md) · [CLI guide](cli.md)
 
-接手一个项目时，先用 `takeover` 找到值得打开的文件。读过代码、跑过测试后，把观察结果写进证据表，再用 `report` 生成报告。需要别人复查时，把报告和证据一起打包。整个过程都可以在本地完成。
+分析一个代码仓库时，先用 `takeover` 找到值得打开的文件。读过代码、跑过测试后，把观察结果写进证据表，再用 `report` 生成报告。需要别人复查时，把报告和证据一起打包。整个过程都可以在本地完成。
 
-Use `takeover` to find files worth reading. Record what you actually checked, then use `report` to combine those notes with the project map. A recipient can verify the exported files without the original checkout.
+For code analysis, use `takeover` to find files worth reading. Record what you actually checked, then use `report` to combine those notes with the project map. A recipient can verify the exported files without the original checkout.
 
 ```mermaid
 flowchart TD
@@ -41,7 +41,7 @@ flowchart TD
 
 ## 命令行之外还有什么
 
-- **工作方法**　[接手指南](../playbooks/project-takeover/README.md)讲第一周怎么推进。[产品分析提示词](../prompts/README.md)与[模板](../templates/case-report.md)帮助整理产品对比。两份 Agent Skill 分别用于[项目维护](../skills/project-takeover-maintenance/SKILL.md)和[竞品分析](../skills/competitor-software-analysis/SKILL.md)。这些材料可以单独使用。
+- **产品分析**　[分步提示词](../prompts/README.md)和[竞品分析 Skill](../skills/competitor-software-analysis/SKILL.md)用于整理观察。用[决策模板](../templates/case-report.md)说明用户价值、取舍和验收条件。项目维护规范见[迁移说明](maintenance.md)。
 - **示例与回归**　[案例](../cases/README.md)展示交付结果。[验证脚本](../tools/verify_salab.py)在 `.salab` 下保留一次本地试跑的输出。[自动检查](../.github/workflows/validate.yml)负责文档、提交标题、测试及安装验证。
 - **上游跟踪**　[每周任务](../.github/workflows/upstream-check.yml)按[登记表](../registry/upstreams.tsv)查询公开仓库，发现更新时尝试创建提醒。它支持手动触发，需要联网，和本地扫描分开运行。是否采用更新由维护者[另行评估](skill-evaluation.md)。
 
@@ -57,4 +57,4 @@ Start at [`main()`](../salab/__main__.py). Follow the command you want to change
 | `prompt enable`, `disable`, `rollback` | [Profiles](../salab/prompt_profile.py) define task text, validate optional extensions and keep one undo snapshot. |
 | `report --bundle`, `verify` | [Bundles](../salab/bundle.py) pair Markdown and optional evidence with a manifest. Verification checks the files and TSV structure. Review claims separately and use a [trusted digest](cli.md#offline-handoffs) to check the manifest itself. |
 
-The [playbooks and templates](README.md#getting-started) also work on their own. [CI](../.github/workflows/validate.yml) checks the repository and installed CLI. The separate [upstream workflow](../.github/workflows/upstream-check.yml) uses the network to report updates for human review. Local scans do not trigger it.
+The [analysis prompts and templates](README.md#from-observation-to-decision) also work on their own. [CI](../.github/workflows/validate.yml) checks the repository and installed CLI. The separate [upstream workflow](../.github/workflows/upstream-check.yml) uses the network to report updates for human review. Local scans do not trigger it.

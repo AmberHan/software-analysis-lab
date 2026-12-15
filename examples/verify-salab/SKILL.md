@@ -5,7 +5,7 @@ description: Verify the salab CLI from a clean checkout after a report, inventor
 
 # Verify salab · 本仓验证试用版
 
-[Template / 模板](../../templates/verify-skill.md) · [CLI](../../docs/cli.md) · [中文指南](../../docs/cli.zh-CN.md)
+[Template / 模板](https://github.com/AmberHan/vibe-coding-standards/blob/main/templates/verify-skill.md) · [CLI](../../docs/cli.md) · [中文指南](../../docs/cli.zh-CN.md)
 
 ## 预检 / Preflight
 

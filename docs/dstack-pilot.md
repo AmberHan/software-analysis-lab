@@ -1,6 +1,6 @@
 # dstack 试用记录 · Pilot review
 
-[原始简报 / Research brief](research-dstack-2026-12-14.md) · [改前三问 / Review form](../templates/change-review.md) · [任务入口 / Task guide](tasks.md)
+[原始简报 / Research brief](research-dstack-2026-12-14.md) · [改前三问 / Review form](https://github.com/AmberHan/software-analysis-lab/blob/c1cf754fbd79ed750b2491454797e7455ae01344/templates/change-review.md) · [任务入口 / Task guide](tasks.md)
 
 **范围 / Scope**　参考 Muse 登记的 [dstack 快照](https://github.com/EvilIrving/prompts-can/tree/ebe4b062c25a86cbc4a93f478ba66033c8b0fbc7/dstack)（简报标注 Lauren Tan、MIT）。本仓独立编写模板和验证脚本，沿用 A/B/C。正式 Skill 保持原样，Addy 候选继续只评估独有能力。
 
@@ -49,9 +49,9 @@ In a clean archive, `python tools/verify_salab.py` passed all four checks. The r
 
 | 研究项 / Research ideas | 本仓已有规范与本次差异 / Existing practice and delta |
 | --- | --- |
-| laziness-protocol · subtract-before-you-add | [扩展选型](extension-selection.md)已有先查重原则，保留现有技能，仅试用模板。 / Reuse the current skills. |
-| prove-it-works · test-behavior-not-implementation | [维护规范](maintenance-standards.md)已有行为验收，新增同一输入下的通知数量和退出码对照。 / Compare observable exit codes and alerts. |
-| sequence-verifiable-units · fix-root-causes | [团队流程](team-ai-workflow.md)已有小步交付，分支声明、校验和查询作为一次可回退变更。 / Keep the branch contract in one reversible change. |
-| encode-lessons-in-structure · guard-the-context-window | [文本复核](../prompts/07-agent-text-audit.md)已有按需加载思路，新增一个任务索引和可重复运行的验证样例。 / Use one task index and a repeatable trial. |
+| laziness-protocol · subtract-before-you-add | [扩展选型](https://github.com/AmberHan/software-analysis-lab/blob/c1cf754fbd79ed750b2491454797e7455ae01344/docs/extension-selection.md)已有先查重原则，保留现有技能，仅试用模板。 / Reuse the current skills. |
+| prove-it-works · test-behavior-not-implementation | [维护规范](https://github.com/AmberHan/software-analysis-lab/blob/c1cf754fbd79ed750b2491454797e7455ae01344/docs/maintenance-standards.md)已有行为验收，新增同一输入下的通知数量和退出码对照。 / Compare observable exit codes and alerts. |
+| sequence-verifiable-units · fix-root-causes | [团队流程](https://github.com/AmberHan/software-analysis-lab/blob/c1cf754fbd79ed750b2491454797e7455ae01344/docs/team-ai-workflow.md)已有小步交付，分支声明、校验和查询作为一次可回退变更。 / Keep the branch contract in one reversible change. |
+| encode-lessons-in-structure · guard-the-context-window | [文本复核](https://github.com/AmberHan/software-analysis-lab/blob/c1cf754fbd79ed750b2491454797e7455ae01344/prompts/07-agent-text-audit.md)已有按需加载思路，新增一个任务索引和可重复运行的验证样例。 / Use one task index and a repeatable trial. |
 
 长任务暂停与恢复机制保留观察，待真实交接案例后复评。 / Revisit pause and resume workflows after a longer handoff trial.

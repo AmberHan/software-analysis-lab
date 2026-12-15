@@ -32,7 +32,7 @@ jobs:
         run: python3 tools/check_repo.py
       - name: Check shell syntax and notification behavior
         run: |
-          for script in tools/*.sh templates/*.sh tests/*.sh; do bash -n "$script"; done
+          for script in tools/*.sh tests/*.sh; do bash -n "$script"; done
           sh -n .githooks/commit-msg
           bash tests/test_upstreams.sh
 
