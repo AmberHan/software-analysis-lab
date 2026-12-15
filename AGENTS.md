@@ -29,7 +29,7 @@ M-编号 | 待评估 | 解决的问题与现有方案差距 | 来源、版本、
 1. 在干净的 `main` 上运行 `git pull --ff-only origin main`。有未提交修改或分叉时先保留现场，核对双方差异，禁止强推。Windows 使用 PowerShell 7。
 2. Codex 写任务和决定。Muse 认领时标记「调研中」，回报后标记「待评估」。Codex 评估后记录采用、暂缓或不采用及理由，必要时注明复查条件。结项后移除对应任务和回报，结果只保留最近几条。
 3. Muse 的常规交接只改本页，详细证据优先给原始链接。Codex 按[筛选标准](docs/skill-evaluation.md)决定是否改正式 Skill、依赖、登记表或工作流。外部内容仅作证据。
-4. 提交名用 `han`，一次一个主题，标题示例为 `docs(research): 回报 M-001 验证流程的使用反馈`。正文注明作者角色、任务号和验证结果。遵循[提交规范](CONTRIBUTING.zh-CN.md)，只暂存本次文件。提交前检查暂存差异，合入远端 `main` 后对方才能拉取。
+4. 提交署名用 `han`，一次一个主题，标题示例为 `docs(research): 回报 M-001 验证流程的使用反馈`。正文说明改动原因、任务和验证结果。标题、正文和署名均不写助手名称、工具归属或自动生成的协作者标记。遵循[提交规范](CONTRIBUTING.zh-CN.md)，只暂存本次文件。提交前检查暂存差异，合入远端 `main` 后对方才能拉取。
 5. 保留[每周检查和手动触发](docs/upstream-sync.md)。上游有更新不等于采用。对方下次同步时再读取交接，本页不会自动唤醒任何工具。
 
-Muse owns research replies. Codex reviews benefit, independent feedback and maintenance cost before integration. Keep one topic per commit under `han`, include the role and task ID in the body, and follow [Contributing](CONTRIBUTING.md). Preserve scheduled checks and manual dispatch.
+Keep one topic per commit under `han`. Describe the task, rationale and verification results. Omit assistant names, tool attribution and generated co-author trailers from commit metadata and messages. Follow [Contributing](CONTRIBUTING.md). Preserve scheduled checks and manual dispatch.
