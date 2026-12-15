@@ -22,7 +22,15 @@ tools/check-upstreams.sh
 
 脚本用 `git ls-remote` 只读查询[登记表](../registry/upstreams.tsv)第六列 `ref`。默认用 `HEAD`，也支持完整分支名，例如 `refs/heads/promptpaste`。旧五列记录继续使用 `HEAD`。指定分支缺失时报告失败，不退回默认分支。
 
-检查粒度是整个分支。dstack 有更新提醒时，先确认改动是否涉及 `dstack/` 目录，再决定是否需要重新评估。人工复核后更新登记的提交号和日期，并在提交说明中记录决定。仅核对来源不会自动安装或更新工具。
+登记表的检查粒度是整个分支。dstack 有更新提醒时，先确认改动是否涉及 `dstack/` 目录，再决定是否需要重新评估。人工复核后更新登记的提交号和日期，并在提交说明中记录决定。仅核对来源不会自动安装或更新工具。
+
+### REA Skill 的版本清单 · Skill version manifest
+
+[上游检查](../.github/workflows/upstream-check.yml)中独立的 `skill-version` 任务按周、手动触发或相关配置推送时运行。它读取公开 Git 对象编号，分别对照[记录版本](../registry/rea-skill.json)的入口文档和整个 Skill 目录，区分入口变化、配套文件变化、内容无变化。未找到入口、查询失败或目录树不完整时任务失败。
+
+在运行页的 Artifacts 下下载 `rea-skill-version`，其中的 `rea-skill.latest.json` 是本次生成的版本清单，保留 30 天。工作流不复制、安装、执行上游指令，也不会覆盖人工核对的版本。上游仓库其他提交仍由原通知任务跟踪。配置推送只触发版本检查，不发送 Issue。
+
+本地复核可执行 `python tools/rea_skill_status.py --out rea-skill.latest.json`，需要联网并指定新的输出文件名。安装包分析本身离线运行，不依赖此任务。
 
 建议节奏：每周一次。仓库已配置 GitHub Actions（`.github/workflows/upstream-check.yml`）每周日 20:30（北京时间）自动运行检查脚本，有更新时自动开 Issue 提醒人工确认，无变化不打扰；也可手动触发。注意 GitHub 规定公开仓库 60 天无活动会停用定时工作流，仓库保持更新即可。
 

@@ -3,6 +3,12 @@ name: upstream-check
 # 每周日 20:30（北京时间）= 12:30 UTC 检查登记的上游开源项目是否有新提交。
 # 只读检查，不克隆、不执行上游代码。有更新时自动开 Issue（已有未关闭的同名 Issue 则不重复开）。
 on:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/upstream-check.yml
+      - tools/rea_skill_status.py
+      - registry/rea-skill.json
   schedule:
     - cron: "30 12 * * 0"
   workflow_dispatch:
@@ -12,7 +18,24 @@ permissions:
   issues: write
 
 jobs:
+  skill-version:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Refresh REA Skill metadata
+        run: python3 tools/rea_skill_status.py --out rea-skill.latest.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rea-skill-version
+          path: rea-skill.latest.json
+          if-no-files-found: error
+          retention-days: 30
   check:
+    if: github.event_name != 'push'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
