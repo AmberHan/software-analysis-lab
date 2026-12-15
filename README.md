@@ -2,28 +2,19 @@
 
 **English** · [简体中文](README.zh-CN.md)　|　[Quick start](#quick-start) · [CLI guide](docs/cli.md) · [Documentation](docs/README.md)
 
-**Software Analysis Lab is a local toolkit for product and engineering teams.** Compare products, explore source code and link recommendations to the original claims, app versions and lines of code.
+**Software Analysis Lab helps product and engineering teams with three things: competitive analysis, code reverse engineering and product planning.** See what competitors actually claim to support, reverse-engineer unfamiliar code and app packages, then turn the evidence into a decision about what to build and what to test first. It runs locally and offline, and every finding traces back to a source passage or a line of code.
 
-## What the project is for
+## Three directions
 
-Suppose your team is deciding **whether to build an offline mode**. A product manager has three product guides. An engineer has the team's codebase. Each can investigate a different part of the same decision.
-
-| Question | How to investigate | What to share |
+| Direction | What you have | What you get |
 | --- | --- | --- |
-| Competitive analysis · Who claims to support offline use? | Compare help pages, check app versions and flag contradictions. | A feature matrix with citations and claims to test. |
-| Code analysis · What might change? | Pick a relevant function in source you can review. Trace its callers and possible tests. | An impact report with files and line numbers. |
-| Product decisions · What deserves investment? | Weigh user needs and implementation costs against observations, inferences and open questions. | A recommendation with supporting evidence and a specific user task to test next. |
+| **Competitive analysis** | Product descriptions, help articles, public web pages or app packages | A [comparison with citations](docs/automatic-analysis.md#english-quick-start): who claims support, who doesn't mention it, and whose sources contradict themselves, each finding traceable to the original text. App packages can be [inspected without installing](docs/packages.md#english-quick-start) for name, version, system requirements and resource use. |
+| **Code reverse engineering** | An unfamiliar open-source project, a function you're about to change, or an Android / iOS / Windows app package | A [reading list](docs/cli.md) (likely entry points, key directories, existing tests), an [impact report](docs/automatic-analysis.md#english-quick-start) (pick a function, trace its callers and candidate tests down to file and line), and an app package summary. |
+| **Product planning** | Evidence from the two directions above, plus your user needs and implementation costs | A grounded trade-off: use the [decision template](templates/en/case-report.md) to state who benefits, what it might cost, how to judge success, and which user task to test next. |
 
-Start with any question. The CLI organizes evidence and the team sets priorities. See the [module guide](docs/modules.md) for command details and the [roadmap](ROADMAP.md) for planned improvements.
+Use any one direction on its own, or chain them: competitive analysis finds the gap, reverse engineering estimates the change impact, product planning sets the investment order.
 
-## What can I do with it?
-
-| What you have | What you get |
-| --- | --- |
-| **Product descriptions, help articles or public web pages** | A [feature comparison](docs/automatic-analysis.md#english-quick-start) showing what vendors say they support, what’s planned and where sources disagree. Follow each finding back to the source. |
-| **An Android, iOS or Windows app package** | An [app summary](docs/packages.md#english-quick-start) with available details such as name, version, system requirements and file size. Some formats also show how much space media takes up. No installation required. |
-| **An unfamiliar open-source project** | A [reading list](docs/cli.md) with likely starting points, key directories and existing tests so you can decide which files to open first. |
-| **A function you’re about to change** | An [impact report](docs/automatic-analysis.md#english-quick-start) showing which modules and tests may depend on that function, down to the file and line. |
+> **Current capability and plans**　Reverse engineering currently covers source-level caller tracing, repository inventory and app package inspection; **decompilation is planned**, see the [roadmap](ROADMAP.md). Competitive analysis needs materials you provide; it does not discover competitors or operate apps. “Not found” means the documents didn't answer the question, not that the product lacks the feature.
 
 ## From inputs to a report
 
@@ -58,13 +49,19 @@ flowchart TD
     class I,J outcome
 ```
 
-## How can I use the results?
+## Core features
 
-**Decide which gaps matter.** Group different names for the same feature, then use the [decision template](templates/en/case-report.md) to explain who benefits, what it might cost and how to judge the result. “Not found” means the documents didn’t answer the question. Check the product itself before ruling a feature out.
+| Feature | What it does |
+| --- | --- |
+| Product comparison `compare` | Compares product documents or public web pages into a matrix with evidence IDs, marking claimed support, planned, not found and conflicting sources. |
+| Package inspection `package` | Reads name, version, system requirements, size and resource use from APK, AAR, APKS, XAPK, IPA, EXE, MSIX and APPX files without installing them. |
+| Repository inventory `takeover` / `architecture` | Lists likely entry points, key directories, existing tests and workflows so you know which files to read first. |
+| Source semantics `semantic` | Shows function definitions and traces callers and candidate tests for a chosen function; Python works out of the box, JavaScript / TypeScript need extra setup. |
+| Evidence and handoff `init` / `report` / `verify` | Grades evidence A (directly observed), B (supported inference) or C (to verify); bundles report and evidence for offline handoff with integrity checks. |
+| Prompt composition `prompt` | Composes reviewable AI prompts offline from the task and project clues, optionally attaching local Skill text. |
+| Skill updates `update` | Previews and syncs selected Skills and project source, checks versions offline and supports rollback without overwriting local changes. |
 
-**Show teammates how you reached a conclusion.** Separate what you tested, what you inferred and what you still need to check. [Share the report and evidence together](docs/cli.md#offline-handoffs) so others can review them offline and confirm the files arrived intact.
-
-**Keep up with projects you use.** This repository checks [selected open-source projects](registry/upstreams.tsv) weekly. Maintainers review changes before updating analysis methods or prompts.
+This repository also checks [selected open-source projects](registry/upstreams.tsv) weekly; maintainers review changes before updating analysis methods or prompts. See the [module guide](docs/modules.md) for how the commands divide the work.
 
 ## Quick start
 
@@ -92,7 +89,7 @@ cd software-analysis-lab
 python -m salab compare Atlas=examples/compare/atlas.md Birch=examples/compare/birch.md Cedar=examples/compare/cedar.html
 ```
 
-Find E015 in the matrix. The sample keeps the original Chinese label “离线使用” for offline use. Atlas has no mention, Birch claims support and Cedar contradicts itself. The evidence log shows both passages. A useful next test is to save a session, disconnect and try to open it again in each app.
+Find the CSV export row in the matrix. Atlas explicitly does not support it, while Birch and Cedar both claim support. Follow E004 to see the original passage in Atlas’s guide. A useful next test is to export the same data from Birch and Cedar and compare fields and format.
 
 To use your own materials, put your product first and replace each input with `Name=path`. Use plain text, Markdown or HTML. Transcribe screenshots first. Append `-o comparison.md` to save the results.
 
