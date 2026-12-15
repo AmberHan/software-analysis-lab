@@ -1,89 +1,75 @@
 # Software Analysis Lab
 
-**English** · [简体中文](README.zh-CN.md)　|　[CLI guide](docs/cli.md) · [Sample report](examples/upstream/report.md) · [Documentation](docs/README.md)
+**English** · [简体中文](README.zh-CN.md)　|　[CLI guide](docs/cli.md) · [Automated analysis](docs/automatic-analysis.md#english-quick-start) · [Documentation](docs/README.md)
 
-**Compare product features, trace how the code works and decide what to build.**
+**Compare product features, trace calls in source code and decide what to build next.**
 
-Software Analysis Lab is an open-source toolkit for product research and code analysis. Product teams can start with screenshots and help articles. Developers can use the local `salab` CLI to find the relevant code. Both can record their findings in a shared evidence log for review.
+Give `salab` two product descriptions to see where their features differ and which passages support each finding. Point it at a codebase to find definitions, call sites and modules a change could affect.
 
 ## Modules
 
-| Module | What you can do | What you get |
+| Feature | What you can do | What you get |
 | --- | --- | --- |
-| [Product comparison](prompts/README.en.md) | Compare the steps, prerequisites and limits of the same task across products | A feature matrix with sources and open questions |
-| [Repository mapping](docs/cli.md) | Find a starting point in an unfamiliar project using paths, configuration and test files | A directory map, likely entry points and test candidates |
-| [Source analysis](templates/en/architecture-map.md) | Trace definitions and calls to estimate the impact of a change | File and line references, possible callers and paths to verify |
-| [Evidence tracking](templates/en/evidence-log.md) | Separate observations from inferences and open questions | A record of sources and next checks |
-| [Product decisions](templates/en/case-report.md) | Weigh user value, cost and risk before adopting, adapting, deferring or dropping a feature | Priorities, rationale and acceptance criteria |
-| [AI assistance](docs/cli.md#compose-a-task-prompt) | Generate prompts from the task and project structure for review before sharing with an assistant | Editable instructions and review questions |
-| [Reports and handoffs](docs/cli.md#offline-handoffs) | Package a project map and evidence for offline review | A Markdown report, evidence table and file manifest |
+| [Product comparison](docs/automatic-analysis.md#english-quick-start) | Compare your product with competitors, including planned features and missing information | Feature matrix, excerpts and open questions |
+| [Repository mapping](docs/cli.md) | Locate entry points, configuration and tests in an unfamiliar project | Directory map and files to read first |
+| [Source analysis](docs/automatic-analysis.md#english-quick-start) | Identify direct and indirect callers before changing a function | Call paths, files and line numbers |
+| [Evidence tracking](templates/en/evidence-log.md) | Separate test results, inferences and unknowns | Sources and follow-up checks for each claim |
+| [Product decisions](templates/en/case-report.md) | Weigh user needs and engineering cost before adopting, adapting or deferring a feature | Priorities, rationale and acceptance criteria |
+| [AI assistance](prompts/README.en.md) | Ask an assistant to map user journeys and find gaps in your research | Reusable prompts and review questions |
+| [Reports and handoffs](docs/cli.md#offline-handoffs) | Share findings with a teammate who can check the files offline | Markdown report, evidence table and file manifest |
 
-## Start with your task
+## How do competing photo apps group faces?
 
-### Compare products without installing anything
+**What can users do when the same person appears in two albums?** Both apps advertise automatic face grouping. A feature list alone can hide a useful difference in how users correct mistakes.
 
-Pick a user goal, such as “How do I get a reminder after bookmarking a session?” Compare each product under the same conditions. Saving a session and getting a reminder are separate capabilities.
+Try the fictional help notes for [our app](examples/albums/ours.txt) and [a rival app](examples/albums/peer.txt). This comparison uses text alone. You can leave photos on your device.
 
-1. Use steps 00 and 01 of the [analysis prompts](prompts/README.en.md) to define scope and record actions and outcomes.
-2. Add each observation and its source to the [evidence log](templates/en/evidence-log.md). With only screenshots or public documentation, skip to steps 05 and 06 for decisions and review.
-3. Use the [decision template](templates/en/case-report.md) to explain your recommendation and how to test it. You can also use the [analysis skill](skills/competitor-software-analysis/SKILL.md) with a compatible assistant.
+```mermaid
+flowchart LR
+    A["Our help notes"] --> C["salab compare<br/>Match features"]
+    B["Rival help notes"] --> C
+    C --> D["Both apps<br/>Group faces and remove<br/>misplaced photos"]
+    C --> E["Rival app only<br/>Select two groups → Merge"]
+    E -.-> F["Still to test<br/>Can users undo a merge?"]
+    classDef gap fill:#fff1d6,stroke:#b7791f,color:#713f12
+    classDef action fill:#d9f5ec,stroke:#16866a,color:#134e4a
+    class E gap
+    class D action
+```
 
-### Analyze code and documents locally
-
-Use Git and Python 3.10 or later. Run the commands below from the repository root after cloning. They work on local files without a model account.
+**Run the comparison.** You need Git and Python 3.10+. If you already have the repository, run just the last line from its root.
 
 ```sh
 git clone https://github.com/AmberHan/software-analysis-lab.git
 cd software-analysis-lab
-python -m salab --help
-python -m salab takeover .
+python -m salab compare Ours=examples/albums/ours.txt Rival=examples/albums/peer.txt
 ```
 
-The dot means the current project. Substitute your own path, for example `python -m salab architecture "../my-app"`. Both `takeover` and `architecture` inspect paths only. Read the relevant code or run tests to confirm behavior.
+**Read the result.** Find “merging people” and look up `E005` and `E006` in the evidence table. Our app explicitly rules out merging. The rival describes how to do it. Neither document mentions undoing a merge. Test that separately.
 
-### Automated product comparison and source analysis
+**Use your own materials.** Put your product first, then add each competitor as `Name=path`. Use plain text, Markdown or HTML. Transcribe any relevant screenshot text first. Append `--feature "Merging people"` to focus on one feature or `-o comparison.md` to save the report.
 
-**Compare product documents.** Put your baseline product first. This example uses two fictional product descriptions from the repository and produces a feature matrix, evidence IDs and follow-up checks.
+## Where does a feature live in the code?
+
+Run these commands from the repository root. The first lists definitions and calls. The second traces callers of `scan`, the function that inventories a directory.
 
 ```sh
-python -m salab compare Atlas=examples/compare/atlas.md Birch=examples/compare/birch.md
+python -m salab semantic .
+python -m salab semantic . --focus salab.inventory.scan
 ```
 
-Substitute your own files using `Name=path`. The report distinguishes claimed support, planned features, explicit lack of support and missing information. If a source is silent about a feature, check it separately.
+One caller is `salab.prompt.compose`, which builds prompts. When you change the scanning rules, check whether the generated prompts change too.
 
-**Trace the impact of a code change.** Inspect this project's Python source for definitions, call sites and unresolved calls. The second command traces potential callers of `render.cell`.
+Replace `.` with your source directory, then replace `salab.inventory.scan` with a qualified name from the first report. Python works out of the box. [JavaScript and TypeScript](docs/automatic-analysis.md#english-quick-start) require extra setup. Static analysis does not run the application and may miss dynamic calls.
 
-```sh
-python -m salab semantic salab
-python -m salab semantic salab --focus render.cell
-```
+## Turn a finding into a development task
 
-Static analysis leaves the target application and its tests untouched. It can miss dynamic calls. JavaScript and TypeScript analysis also require Node.js and a trusted `typescript.js` file supplied via `--typescript`.
+Record your recommendation in the [decision template](templates/en/case-report.md). For the photo app, first find out how often people see duplicate albums. If you decide to build merging, check that every photo survives the merge and that users can restore both original groups.
 
-[Three-product walkthrough, HTTPS input and JS/TS setup](docs/automatic-analysis.md) · [Design notes and sources](docs/analysis-sources.md)
+[Analysis skill](skills/competitor-software-analysis/SKILL.md) · [Export a report with evidence](docs/cli.md#offline-handoffs) · [Before sharing](docs/compliance-and-safety.en.md)
 
-### Share findings with your team
+---
 
-Run `python -m salab init` to create an empty evidence table. Mark each finding **A confirmed**, **B inferred** or **C unverified**. Include a next check for every C claim. The tool validates the format. Reviewers judge the evidence.
+Project handoff, AI coding and review guides moved to [Vibe Coding Standards](https://github.com/AmberHan/vibe-coding-standards). [Find moved files](docs/maintenance.md) · [Maintenance workflow](CONTRIBUTING.md#maintenance-workflow)
 
-Generate a report with the [sample observations](examples/upstream/evidence.tsv), then substitute your completed `.salab/evidence.tsv`.
-
-```sh
-python -m salab report . --evidence examples/upstream/evidence.tsv -o review.md
-```
-
-Open `review.md` to see the result. Use a fresh output name each time to preserve earlier reports. Check [permissions and private details](docs/compliance-and-safety.en.md) before sharing.
-
-## Worked examples
-
-- [Product decision · Which rows belong in a filtered export?](cases/filtered-export.md) Turn two observations into clearer labels and acceptance criteria.
-- [Code analysis · A successful job and a missing notification](examples/upstream/README.md) Trace a failure to a regression test and identify what remains unverified in production.
-- [More cases and exercises](cases/README.md)
-
-## Maintenance and contributions
-
-Project handoff guides, AI coding practices, review and rollback templates moved to [Vibe Coding Standards](https://github.com/AmberHan/vibe-coding-standards). [Find a moved file](docs/maintenance.md). This repository maintains the analysis tools and cases using [our local maintenance workflow](CONTRIBUTING.md#maintenance-workflow).
-
-Explore the [module guide](docs/modules.md#english-guide-for-contributors) and pick a [starter task](ROADMAP.md). Maintainers review changes flagged by the [weekly upstream check](docs/upstream-sync.md) before adopting them.
-
-[Contributing](CONTRIBUTING.md) · [Changelog](CHANGELOG.md) · [Report a concern](SECURITY.md) · [MIT license](LICENSE)
+[Module guide](docs/modules.md) · [Design notes](docs/analysis-sources.md) · [Roadmap](ROADMAP.md) · [Contributing](CONTRIBUTING.md) · [Changelog](CHANGELOG.md) · [Report a concern](SECURITY.md) · [MIT license](LICENSE)

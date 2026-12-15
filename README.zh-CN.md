@@ -1,89 +1,75 @@
 # Software Analysis Lab
 
-[English](README.md) · **简体中文**　｜　[命令行指南](docs/cli.zh-CN.md) · [报告示例](examples/upstream/report.zh-CN.md) · [文档索引](docs/README.md)
+[English](README.md) · **简体中文**　｜　[命令行指南](docs/cli.zh-CN.md) · [自动分析](docs/automatic-analysis.md) · [全部文档](docs/README.md)
 
-**用产品资料比较功能，沿着源码查找实现依据，再决定哪些功能值得做。**
+**对比竞品功能，追踪源码调用，决定下一版做什么。**
 
-Software Analysis Lab 是一套开源的竞品分析、代码分析和产品决策工具。产品经理可以拿着截图和帮助文档做功能对比，开发者可以在本地用 `salab` 查找相关代码。两边的发现都能写进同一份证据表，方便团队复核。
+给 `salab` 两份产品说明，它会列出功能差异，标明每条判断的出处。给它一个代码目录，它能找到函数定义、调用位置，以及修改一处代码可能影响的其他模块。
 
 ## 功能模块
 
-| 模块 | 能帮你做什么 | 你会得到什么 |
+| 功能 | 你可以用它做什么 | 得到什么 |
 | --- | --- | --- |
-| [竞品分析](prompts/README.md) | 比较多个产品完成同一任务的条件、步骤和限制 | 功能对比表、资料出处、待核实的差异 |
-| [项目结构](docs/cli.zh-CN.md) | 盘点陌生仓库，从目录、配置和测试文件找到阅读起点 | 目录地图、候选入口和测试清单 |
-| [源码分析](templates/architecture-map.md) | 追踪函数定义与调用，评估修改可能影响哪些模块 | 文件与行号、候选调用关系、待验证的路径 |
-| [证据管理](templates/evidence-log.md) | 把观察、推断和未知项分开，给结论附上依据 | 可追溯的证据表和下一步验证方法 |
-| [产品决策](templates/case-report.md) | 结合用户价值、开发成本和风险，决定借鉴、改进、暂缓或放弃 | 功能优先级、取舍理由和验收条件 |
-| [AI 辅助分析](docs/cli.zh-CN.md#按任务组合提示词) | 按任务和项目特征生成提示词，供你审阅后交给 AI | 可编辑的分析指令和复核问题 |
-| [报告与交接](docs/cli.zh-CN.md#离线交接) | 汇总项目地图和证据，交给同事离线复查 | Markdown 报告、证据表和文件校验清单 |
+| [竞品分析](docs/automatic-analysis.md#一条命令生成竞品分析) | 对比自己的产品与多款竞品，找出谁支持、谁计划做、谁没提到 | 功能对比表、原文摘录、待核实项 |
+| [项目结构](docs/cli.zh-CN.md) | 拿到陌生仓库，快速找到程序入口、配置和测试 | 目录地图、优先阅读的文件 |
+| [源码分析](docs/automatic-analysis.md#从一处改动追到测试) | 修改一个函数前，找出哪些模块直接或间接调用它 | 调用路径、文件名、行号 |
+| [证据管理](templates/evidence-log.md) | 区分实测结果、资料推断和未知项 | 每条结论的来源和复核方法 |
+| [产品决策](templates/case-report.md) | 结合用户需求和开发成本，决定哪些功能值得借鉴、改进或暂缓 | 优先级、取舍理由、验收条件 |
+| [AI 辅助分析](prompts/README.md) | 用现成的提示词让 AI 整理操作流程、找出遗漏 | 可复用的分析指令和评审问题 |
+| [报告与交接](docs/cli.zh-CN.md#离线交接) | 把报告和证据打包给同事，校验收到的文件 | Markdown 报告、证据表、校验清单 |
 
-## 从你的任务开始
+## 友商相册怎么做人脸分类？
 
-### 我想对比几款产品
+**同一个人被分成了两个相册，用户怎么把照片归到一起？** 两款产品都写着“支持人脸自动分组”，但只有一家说明了怎么把两组照片合并。
 
-**只有截图和说明文档，也能直接开始。** 先选一个用户任务，例如“收藏日程后，用户怎样收到提醒？”。用相同条件逐个对比产品，避免把“可以收藏”和“会主动提醒”当成同一项能力。
+用[我们的相册说明](examples/albums/ours.zh-CN.txt)和[友商的相册说明](examples/albums/peer.zh-CN.txt)试一下。两份资料都是虚构的，只用文字就能完成对比，无需上传照片。
 
-1. 打开[七步分析提示词](prompts/README.md)，用 00、01 确定范围，记录每款产品的操作和结果。
-2. 把每条观察和出处写进[证据日志](templates/evidence-log.md)。只有公开资料时，可直接进入 05、06 做取舍和复核。
-3. 用[决策模板](templates/case-report.md)写下建议、理由和验证方法。也可以把[竞品分析 Skill](skills/competitor-software-analysis/SKILL.md)交给支持它的 AI 助手。
+```mermaid
+flowchart LR
+    A["我们的相册说明"] --> C["salab compare<br/>逐项对比功能"]
+    B["友商的相册说明"] --> C
+    C --> D["两份说明都有<br/>自动分组、移出误分照片"]
+    C --> E["只有友商提供合并入口<br/>选中两组 → 合并"]
+    E -.-> F["还需实测<br/>合错了能撤销吗？"]
+    classDef gap fill:#fff1d6,stroke:#b7791f,color:#713f12
+    classDef action fill:#d9f5ec,stroke:#16866a,color:#134e4a
+    class E gap
+    class D action
+```
 
-### 我想在本地分析代码和资料
-
-准备 Git 和 Python 3.10 或更高版本。以下命令在仓库根目录运行，默认使用本地文件，无需配置模型账号。
+**先跑一次。** 准备好 Git 和 Python 3.10+，在终端执行以下命令。已经下载项目的读者直接在仓库根目录运行最后一行。
 
 ```sh
 git clone https://github.com/AmberHan/software-analysis-lab.git
 cd software-analysis-lab
-python -m salab --help
-python -m salab takeover . --lang zh
+python -m salab compare 我们=examples/albums/ours.zh-CN.txt 友商=examples/albums/peer.zh-CN.txt --lang zh
 ```
 
-`.` 代表当前项目。换成自己的项目路径即可，例如 `python -m salab architecture "../my-app" --lang zh`。`takeover` 和 `architecture` 只盘点路径。要确认程序实际怎样运行，还需要阅读代码或运行相关测试。
+**怎么看结果？** 在报告中找到“合并人物相册”，按编号 `E003` 和 `E004` 查原文。我们的说明明确写了暂不支持，友商写了操作步骤。两边都没提到能否撤销合并，这一点需要实测。
 
-### 自动对比产品资料与源码语义分析
+**换成自己的产品。** 把第一份资料留给自己的产品，其余按 `产品名=文件路径` 添加。支持纯文本、Markdown 和 HTML。截图里的操作说明先转成文字。想只看某个功能，加上 `--feature "合并人物相册"`。想保存报告，加上 `-o comparison.md`。
 
-**自动对比产品资料**　把自己的产品放在第一位，作为对比基准。下面用两份随仓库提供的虚构产品说明生成对比表、证据编号和复核建议。
+## 有源码，怎么找到功能的实现？
+
+在项目根目录运行下面的命令。第一条列出本项目的定义和调用关系，第二条追踪哪些地方用到了目录扫描函数 `scan`。
 
 ```sh
-python -m salab compare Atlas=examples/compare/atlas.md Birch=examples/compare/birch.md --lang zh
+python -m salab semantic . --lang zh
+python -m salab semantic . --focus salab.inventory.scan --lang zh
 ```
 
-换成自己的资料时，保留 `产品名=文件路径` 的格式。报告会区分“声称支持”“计划中”“明确不支持”和“未找到”等情况。资料中没写的功能需要另行确认。
+例如，报告会指向生成提示词的 `salab.prompt.compose`。如果你准备调整目录扫描规则，就知道还要检查生成的提示词有没有变化。
 
-**分析源码与变更影响**　下面的命令读取本仓库的 Python 源码，列出函数定义、调用位置和未解析的调用。第二条从 `render.cell` 反查可能受影响的调用方。
+把 `.` 换成自己的代码目录，再用报告中的函数全名替换 `salab.inventory.scan`。Python 源码可以直接分析，[JavaScript 和 TypeScript](docs/automatic-analysis.md#可选的-javascript-与-typescript) 需要额外配置。静态分析不会运行目标程序，动态调用可能遗漏。
 
-```sh
-python -m salab semantic salab --lang zh
-python -m salab semantic salab --focus render.cell --lang zh
-```
+## 把分析结果变成开发任务
 
-静态分析不会运行目标项目，动态调用可能遗漏。分析 JavaScript 或 TypeScript 还需要 Node.js，并用 `--typescript` 指定可信的 `typescript.js` 文件路径。
+将值得做的差异写进[决策模板](templates/case-report.md)。比如，先验证用户是否经常遇到重复人物相册，再决定是否开发合并功能。验收时核对合并前后照片有没有丢失，以及误合并后能否恢复。
 
-[查看三款产品的完整示例、网页输入和 JS/TS 用法](docs/automatic-analysis.md) · [开源参考与设计取舍](docs/analysis-sources.md)
+[使用 AI 协助分析](skills/competitor-software-analysis/SKILL.md) · [导出报告与证据](docs/cli.zh-CN.md#离线交接) · [分享前检查](docs/compliance-and-safety.md)
 
-### 我想把结论交给团队
+---
 
-用 `python -m salab init` 创建空白证据表。每条结论标为 **A 已证实**、**B 有依据的推断** 或 **C 待验证**。C 级需要写明下一步怎么验证。工具检查格式，证据是否充分由评审人判断。
+项目接手、AI 编程与评审规范已迁至 [Vibe Coding Standards](https://github.com/AmberHan/vibe-coding-standards/blob/main/README.zh-CN.md)。[查找迁移文件](docs/maintenance.md) · [本仓维护流程](CONTRIBUTING.zh-CN.md#本仓维护流程)
 
-先用[示例数据](examples/upstream/evidence.zh-CN.tsv)生成一份报告，再把输入换成自己填好的 `.salab/evidence.tsv`。
-
-```sh
-python -m salab report . --lang zh --evidence examples/upstream/evidence.zh-CN.tsv -o review.md
-```
-
-打开 `review.md` 查看结果。再次运行时请换一个新文件名，工具会保留已有文件。分享前请核对[资料授权与脱敏要求](docs/compliance-and-safety.md)。
-
-## 分析案例
-
-- [产品决策 · 筛选后的 CSV 应该导出哪些行？](cases/filtered-export.zh-CN.md)　从两次实际观察提炼按钮文案和验收条件。
-- [代码分析 · 工作流成功，通知却没有送达](examples/upstream/README.zh-CN.md)　从候选文件追到回归测试，区分模拟结果与线上行为。
-- [更多案例与练习](cases/README.md)
-
-## 项目维护与贡献
-
-项目接手指南、AI 编程规范、评审和回退模板已迁至 [Vibe Coding Standards](https://github.com/AmberHan/vibe-coding-standards/blob/main/README.zh-CN.md)。[按旧路径查找资料](docs/maintenance.md)。本仓继续维护分析工具和案例，并按[本仓维护流程](CONTRIBUTING.zh-CN.md#本仓维护流程)采用这些规范。
-
-想参与开发，可以先读[模块导读](docs/modules.md)，从[路线图](ROADMAP.md)挑一项任务。维护者通过[每周上游检查](docs/upstream-sync.md)跟踪参考项目的变化，评估后再决定是否采用。
-
-[贡献指南](CONTRIBUTING.zh-CN.md) · [更新记录](CHANGELOG.md) · [私下反馈](SECURITY.md) · [MIT 许可](LICENSE)
+[模块导读](docs/modules.md) · [开源参考](docs/analysis-sources.md) · [路线图](ROADMAP.md) · [贡献指南](CONTRIBUTING.zh-CN.md) · [更新记录](CHANGELOG.md) · [私下反馈](SECURITY.md) · [MIT 许可](LICENSE)

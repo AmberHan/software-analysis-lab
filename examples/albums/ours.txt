@@ -1,0 +1,10 @@
+Our photo app · fictional product notes
+
+Supports automatic face grouping.
+Open People to see photos of the same person.
+
+Merging people is not supported.
+The same person may appear in multiple albums.
+
+Supports removing misplaced photos.
+The originals stay in the library.

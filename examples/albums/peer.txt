@@ -1,0 +1,10 @@
+Rival photo app · fictional product notes
+
+Supports automatic face grouping.
+Open People to see the groups.
+
+Supports merging people.
+Select two profiles, tap Merge and confirm.
+
+Supports removing misplaced photos.
+Select a photo and tap “Not this person”.
