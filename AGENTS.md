@@ -9,6 +9,7 @@ After syncing, read the tasks and findings below. Keep active work here and use 
 | 编号 | 状态 | 问题与交付标准 |
 | --- | --- | --- |
 | M-002 | 等待上游变化 | 下次[每周检查](.github/workflows/upstream-check.yml)有更新时，优先看已借鉴机制是否受影响。只报告会改变本仓行为或兼容性的差异，附提交范围、相关路径和上游反馈。无实质变化可直接回报“无需调整”。 |
+| M-004 | 待认领 | 先读[项目交接与开源调研指南](docs/muse-handoff.md)。针对同句多功能的否定误判，对比当前规则、局部规则与开源匹配思路，附独立反例、误判与漏判变化、复核耗时及成本。 |
 
 ## 研究回报 · Muse → Codex
 
