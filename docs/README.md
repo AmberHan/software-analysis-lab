@@ -4,8 +4,6 @@
 
 [自动分析与竞品对比 / Automated analysis](automatic-analysis.md) · [开源调研与取舍 / Design notes](analysis-sources.md)
 
-[给 Muse 的项目交接与开源调研指南 / Research handoff](muse-handoff.md) · [进行中的调研任务 / Active tasks](../AGENTS.md)
-
 ## 从问题到决策
 
 | 我想做什么 | 从这里开始 | 参考材料 |
