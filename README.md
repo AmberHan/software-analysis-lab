@@ -1,14 +1,16 @@
 # Software Analysis Lab
 
-**English** · [简体中文](README.zh-CN.md) · [Choose a task](docs/tasks.md) · [CLI](docs/cli.md) · [Examples](cases/README.md) · [Contribute](CONTRIBUTING.md) · [MIT](LICENSE)
+**English** · [简体中文](README.zh-CN.md)　|　[Sample report](examples/upstream/report.md) · [CLI guide](docs/cli.md) · [More examples](cases/README.md)
 
-**Turn an unfamiliar repository into a Markdown handoff.** Find likely entry points, tests and workflows, then record what you observed, what you inferred and what you still need to check.
+**New to a repository? Find the first few files worth opening.**
 
-![Sample salab handoff showing the entry point, test count and next check](assets/demo.svg)
+`salab` is an offline Python command-line tool. Point it at a local project to get a Markdown checklist of likely entry points, tests and automated jobs. Turn your notes into a report that tells the next person what you found, how you know and what still needs checking.
+
+![An early handoff showing salab/\_\_main\_\_.py as a possible entry point and a reminder to check the test command.](assets/demo.svg)
 
 ## Try it on this repository
 
-With Python 3.10+ and Git, run the following in a terminal. The last command works offline from the checkout with no installation or AI account.
+You'll need Git and Python 3.10 or later. After cloning, you can work offline without installing packages or signing up for an AI service.
 
 ```sh
 git clone https://github.com/AmberHan/software-analysis-lab.git
@@ -16,38 +18,51 @@ cd software-analysis-lab
 python -m salab takeover .
 ```
 
-The scanner reads directory entries and leaves project code untouched. It lists **candidate** paths. Review them before running any project commands.
+The dot means the current directory. The checklist prints to your terminal. The scanner uses file names and directory structure alone. It never reads source code, starts the application or runs tests.
 
-To use `salab` from another directory, run `python -m pip install .` in a virtual environment. See the [command guide](docs/cli.md) for Windows, language options and file exclusions.
+**Trying your own project?** Stay in `software-analysis-lab` and replace the dot with your project's path. If `my-app` sits next to this repository, this command saves its checklist as `handoff.md` in your current directory.
 
-| I want to… | Run in the checkout |
+```sh
+python -m salab takeover "../my-app" -o handoff.md
+```
+
+## The job passed. Where was the notification?
+
+Every week, this repository checks for updates to the projects we follow. When it finds one, it opens a GitHub issue to notify maintainers. We discovered that the job could report success even when it failed to open the issue.
+
+If you picked up that bug today, two files in your checklist would give you a starting point.
+
+1. Under **GitHub workflows**, open [upstream-check.yml](.github/workflows/upstream-check.yml). The `run` line points to [notify-upstreams.sh](tools/notify-upstreams.sh), the script that sends the notification.
+2. Under **Test candidates**, open [test_upstreams.sh](tests/test_upstreams.sh) and search for `create-error`. That test simulates a failure to create an issue.
+
+Does the fix guarantee the next notification will arrive? Here's how we answered that question in the [write-up](examples/upstream/README.md).
+
+| Confidence | What we could say |
 | --- | --- |
-| Find potential starting points | `python -m salab takeover .` |
-| Map folders and manifests | `python -m salab architecture .` |
-| Start a private evidence log | `python -m salab init` |
-| Save a report with example observations | `python -m salab report . --evidence examples/upstream/evidence.tsv -o review.md` |
-| [Prepare an offline handoff](docs/cli.md#offline-handoffs) | `python -m salab report . --evidence examples/upstream/evidence.tsv --bundle .handoff` |
-| Check the received files | `python -m salab verify .handoff` |
+| **A · Confirmed** | In the same simulation, the old workflow reported success. The new script returned the expected error code 4. |
+| **B · Inferred** | Maintainers who review failed jobs should now have an easier time spotting a missed notification. |
+| **C · Open question** | Can the live job create issues? Check the run log and issue link the next time an update arrives. |
 
-## A successful job that lost its notification
+### Generate the report
 
-Our weekly job could report success even when creating a GitHub issue failed. We reproduced the failure with local substitutes and tested the fix under seven conditions. [Read the case](examples/upstream/README.md) · [Inspect the input](examples/upstream/evidence.tsv) · [Open the generated report](examples/upstream/report.md)
+From the repository root, run the command below with the [five sample observations](examples/upstream/evidence.tsv). Open `review.md` and compare it with the [original report](examples/upstream/report.md). File counts may differ as the repository changes.
 
-| Grade | Example from the review |
-| --- | --- |
-| **A · Confirmed** | In the simulation, a failed issue creation now returns the injected error code. |
-| **B · Inferred** | Maintainers reviewing failed jobs should now see notification errors. |
-| **C · Unverified** | Can the hosted job create an issue? Check the next real update and its issue link. |
+```sh
+python -m salab report . --evidence examples/upstream/evidence.tsv -o review.md
+```
 
-The CLI formats your evidence and checks its structure. You decide whether the evidence supports the claim.
+You write the claims and assign the grades. `salab` checks the table format and requires a next step for every grade C claim. It preserves existing files, so choose a fresh output name for each run.
 
-## Work with an AI assistant or on paper
+## Where to go next
 
-| Goal | Playbook | Agent skill | Output |
-| --- | --- | --- | --- |
-| Take over a project | [First week](playbooks/project-takeover/README.en.md) | [Maintenance](skills/project-takeover-maintenance/SKILL.md) | [Handoff](playbooks/project-takeover/templates/takeover-report.en.md) |
-| Compare product behavior | [Seven prompts](prompts/README.en.md) | [Product analysis](skills/competitor-software-analysis/SKILL.md) | [Decision report](templates/en/case-report.md) |
+- **Hand off your project.** Use the [first-week guide](playbooks/project-takeover/README.en.md) to document startup steps and known issues. Send the report and notes together as an [offline bundle](docs/cli.md#offline-handoffs).
+- **Work on a bug with AI.** Run `python -m salab prompt build . --task fix` to preview a [project-specific prompt](docs/cli.md#compose-a-task-prompt). The command sends nothing to a model.
+- **Compare product behavior.** Try [Which rows get exported?](cases/filtered-export.md) Use three rows of data to decide what you can conclude from a CSV file. No installation required.
 
-Prefer a five-minute exercise? [Decide which rows a CSV export should include](cases/filtered-export.md). Keep private data out of the examples and review the [usage boundaries](docs/compliance-and-safety.en.md).
+Check paths and notes for private information before sharing reports or prompts. Follow the [responsible use guide](docs/compliance-and-safety.en.md).
 
-[Library](docs/README.md) · [Roadmap and starter tasks](ROADMAP.md) · [Changes](CHANGELOG.md) · [Report a concern](SECURITY.md)
+## Contribute
+
+Add a small example, improve a translation or teach the scanner to recognize a test file it missed. Pick a [starter task](ROADMAP.md), [find the relevant module](docs/modules.md#english-guide-for-contributors) and follow the [contribution guide](CONTRIBUTING.md).
+
+[Choose a task](docs/tasks.md) · [Documentation](docs/README.md) · [Changelog](CHANGELOG.md) · [Report a concern](SECURITY.md) · [MIT license](LICENSE)

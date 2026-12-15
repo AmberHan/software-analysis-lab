@@ -1,19 +1,21 @@
-# 按任务选择入口 · Start with your task
+# 你在做哪件事？ · What are you working on?
 
-[资料索引 / Library](README.md) · [试用记录 / Pilot](dstack-pilot.md)
+[中文首页](../README.zh-CN.md) · [English home](../README.md) · [全部文档 / Documentation](README.md)
 
-按本次要交付的结果选一行。只在需要时查其他材料。跨任务的工作分别记录验收结果。
+选一行，打开对应语言的指南。每个链接下面都写了完成后应该能回答的问题。
 
-Choose the row for the outcome you need. If a project spans multiple tasks, verify each outcome separately.
+Pick a guide in your language. Use the question below each link to check your work.
 
-| 任务 / Task | 中文入口 | English entry | 原则与最小证据 / Minimum evidence |
-| --- | --- | --- | --- |
-| 竞品分析 / Product comparison | [分析提示词](../prompts/README.md) | [Analysis prompts](../prompts/README.en.md) | 先定授权范围，再给结论标来源和等级。 / Agree on scope, then cite and grade each claim. |
-| 项目接手 / Handoff | [接手指南](../playbooks/project-takeover/README.md) | [Handoff guide](../playbooks/project-takeover/README.en.md) | 记录版本、实际基线和未运行项。 / Record the revision, actual baseline and skipped steps. |
-| 修复缺陷 / Bug fix | [改前三问](../templates/change-review.md) | [Change review](../templates/change-review.md) | 同一输入下的失败、修复后结果和回归测试。 / Keep the failing input, corrected behavior and regression test. |
-| 重构 / Refactor | [任务规格](../templates/task-spec.md) | [Task specification](../templates/en/task-spec.md) | 先写保持不变的行为，再比较改动前后的输出和副作用。 / Define invariants, then replay the baseline and compare outputs and side effects. |
-| 安全审计 / Safety review | [授权与材料边界](compliance-and-safety.md) | [Responsible use](compliance-and-safety.en.md) | 确认授权范围，公开材料只保留脱敏影响和修复状态。 / Document authorization, sanitized impact and remediation status. |
+| 任务 / Task | 简体中文 | English |
+| --- | --- | --- |
+| 接手项目 / Handoff | [第一周指南](../playbooks/project-takeover/README.md)<br>哪个版本跑通了？哪些步骤还没试？ | [First week](../playbooks/project-takeover/README.en.md)<br>Which revision worked? What remains untested? |
+| 修复缺陷 / Bug fix | [改前三问](../templates/change-review.md)<br>用同一份输入，修复前后各得到了什么？哪条测试能防止问题重现？ | [Change review](../templates/change-review.md)<br>What changed for the same input? Which test would catch a regression? |
+| 重构 / Refactor | [写下改动范围](../templates/task-spec.md)<br>哪些输出和副作用必须保持不变？如何对照检查？ | [Define the change](../templates/en/task-spec.md)<br>Which outputs and side effects must stay the same? How will you compare them? |
+| 对比产品 / Product comparison | [分步分析提示词](../prompts/README.md)<br>获准查看的材料里，哪些能支持你的判断？还有什么没试过？ | [Analysis prompts](../prompts/README.en.md)<br>Which authorized observations support the comparison? What haven't you tried? |
+| 分享前复核 / Safety review | [授权和脱敏指南](compliance-and-safety.md)<br>哪些内容可以公开？是否已去掉私人信息？ | [Responsible use](compliance-and-safety.en.md)<br>What can you publish? Have you removed private details? |
 
-[中文提示词索引](../prompts/README.md)涵盖 00–08，其中 07 和 08 是独立复核任务。验证可参考[本仓试用样例](../examples/verify-salab/SKILL.md)。
+## 让同事也能复查 · Make the check repeatable
 
-Use the [verification example](../examples/verify-salab/SKILL.md) for a repeatable check. For a project-specific guide, start with the [skill template](../templates/verify-skill.md).
+想看看一次检查怎么记录？先看[本仓库的验证样例](../examples/verify-salab/SKILL.md)和[实际结果](dstack-pilot.md)，再用[空白模板](../templates/verify-skill.md)写下你的命令和预期输出。
+
+Compare the [verification example](../examples/verify-salab/SKILL.md) with its [recorded results](dstack-pilot.md). Use the [blank template](../templates/verify-skill.md) to document your commands and expected output.
