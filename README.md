@@ -1,75 +1,87 @@
 # Software Analysis Lab
 
-**English** · [简体中文](README.zh-CN.md)　|　[CLI guide](docs/cli.md) · [Automated analysis](docs/automatic-analysis.md#english-quick-start) · [Documentation](docs/README.md)
+**English** · [简体中文](README.zh-CN.md)　|　[CLI guide](docs/cli.md) · [Package inventory](docs/packages.md#english-quick-start) · [Documentation](docs/README.md)
 
-**Compare product features, trace calls in source code and decide what to build next.**
+**An open-source toolkit for comparing products, checking app versions, tracing code and deciding which features to adopt.**
 
-Give `salab` two product descriptions to see where their features differ and which passages support each finding. Point it at a codebase to find definitions, call sites and modules a change could affect.
+Start with product documents to compare features, an app package to check a particular release, or a source directory to trace an implementation. Each workflow works independently.
 
 ## Modules
 
-| Feature | What you can do | What you get |
+### Product research and decisions
+
+| Capability | What you can do | How |
 | --- | --- | --- |
-| [Product comparison](docs/automatic-analysis.md#english-quick-start) | Compare your product with competitors, including planned features and missing information | Feature matrix, excerpts and open questions |
-| [Repository mapping](docs/cli.md) | Locate entry points, configuration and tests in an unfamiliar project | Directory map and files to read first |
-| [Package inventory](docs/packages.md) | Check Android, iOS or Windows releases with `salab package demo.apk` | Available release fields, architecture, file digest and archive totals |
-| [Source analysis](docs/automatic-analysis.md#english-quick-start) | Identify direct and indirect callers before changing a function | Call paths, files and line numbers |
-| [Evidence tracking](templates/en/evidence-log.md) | Separate test results, inferences and unknowns | Sources and follow-up checks for each claim |
-| [Product decisions](templates/en/case-report.md) | Weigh user needs and engineering cost before adopting, adapting or deferring a feature | Priorities, rationale and acceptance criteria |
-| [AI assistance](prompts/README.en.md) | Ask an assistant to map user journeys and find gaps in your research | Reusable prompts and review questions |
-| [Reports and handoffs](docs/cli.md#offline-handoffs) | Share findings with a teammate who can check the files offline | Markdown report, evidence table and file manifest |
+| **Product comparison** | Compare claims in documents or specified public pages. Distinguish support, lack of support, plans, mentions, missing information and conflicting claims. | [Automated comparison](docs/automatic-analysis.md#english-quick-start) |
+| **Feature aliases** | Group aliases under a feature you choose and combine multiple sources for a single product. | [Define features](docs/automatic-analysis.md#english-quick-start) |
+| **Source tracing** | Follow evidence IDs to matching passages and locations. When a description is missing, see which sources were checked. | [Review evidence](docs/cli.md#add-evidence) |
+| **User journey analysis** | Use screenshot notes and observations to compare entry points, steps, prerequisites, plan limits and failure states. | [AI-assisted inventory](skills/competitor-software-analysis/SKILL.md) |
+| **Feature prioritization** | Get suggested follow-up checks for feature gaps. Weigh demand, cost and risk to set priorities and acceptance criteria. | [Decision template](templates/en/case-report.md) |
+
+### Source code, architecture and change impact
+
+| Capability | What you can do | How |
+| --- | --- | --- |
+| **Entry points** | Locate likely entry points, configuration files, tests and automated workflows. | [Inventory](docs/cli.md) · `takeover` |
+| **Project structure** | See top-level directory counts, source types, build manifests and tooling clues. | [Repository map](docs/cli.md) · `architecture` |
+| **Definitions and calls** | Locate functions, classes, methods, imports and call sites by file and line. | [Source analysis](docs/automatic-analysis.md#english-quick-start) · `semantic` |
+| **Key functions** | Rank definitions by number of callers. Inspect parameters and counts of branches, loops, returns and exceptions. | [Code structure](docs/automatic-analysis.md#english-quick-start) |
+| **Change impact** | Trace direct and indirect callers back to entry points and tests. See how many calls remain unresolved. | [Impact analysis](docs/automatic-analysis.md#english-quick-start) · `--focus` |
+
+`takeover` and `architecture` inspect paths only. `semantic` reads Python source and optionally [JavaScript and TypeScript](docs/automatic-analysis.md#english-quick-start). Static analysis does not run the project and can miss dynamic calls.
+
+### App package analysis
+
+Inspect a [local package](docs/packages.md#english-quick-start) without installing or launching the app. Available fields depend on the package format and host platform.
+
+| Platform | Formats | Available information |
+| --- | --- | --- |
+| Android | APK, AAR, APKS, XAPK | Package ID, version, build, SDK requirements, native architectures or split package details |
+| iOS | IPA | App name, bundle ID, version, build and minimum OS version |
+| Windows | EXE, MSIX, APPX | CPU architecture, product name, version and publisher where available |
+
+All formats include file size and SHA-256. Archives also provide counts and sizes by category, such as media, resources and program files. Check product documentation or test the app to confirm whether users can access a feature.
+
+### AI assistance, reports and collaboration
+
+| Capability | What you can do |
+| --- | --- |
+| [Generate AI prompts](docs/cli.md#compose-a-task-prompt) | Build prompts for handoffs, product comparisons, fixes, refactors and material reviews. Inspect, enable, disable and roll back custom prompt extensions. |
+| [Review conclusions](prompts/README.en.md) | Use guided prompts to spot omissions, overclaims and missing evidence. Mark findings as confirmed, inferred or unverified. |
+| [Generate reports](docs/cli.md#add-evidence) | Start an evidence table with `init` and combine it with a project map using `report`. Product, source and package analyses also export JSON. |
+| [Share and verify offline](docs/cli.md#offline-handoffs) | Package reports, optional evidence and a manifest with `--bundle`. Check file integrity and evidence format with `verify`. |
+| [Track upstream changes](docs/upstream-sync.md) | The weekly workflow checks registered upstream projects and alerts maintainers to changes for review. It also supports manual runs. |
 
 > **Moved** — Project handoff guides, team collaboration practices and maintenance templates moved to **[Vibe Coding Standards](https://github.com/AmberHan/vibe-coding-standards)**. [Find files by their former paths](docs/maintenance.md).
 
-## How do competing photo apps group faces?
+## Quick start
 
-**What can users do when the same person appears in two albums?** Both apps advertise automatic face grouping. A feature list alone can hide a useful difference in how users correct mistakes.
+**Work with an AI assistant.** Give an assistant that can read this repository the [product analysis skill](skills/competitor-software-analysis/SKILL.md), authorized and sanitized material, and the decision you need to make. You can also copy the [step-by-step prompts](prompts/README.en.md). Local commands never call a language model.
 
-Try the fictional help notes for [our app](examples/albums/ours.txt) and [a rival app](examples/albums/peer.txt). This comparison uses text alone. You can leave photos on your device.
-
-```mermaid
-flowchart LR
-    A["Our help notes"] --> C["salab compare<br/>Match features"]
-    B["Rival help notes"] --> C
-    C --> D["Both apps<br/>Group faces and remove<br/>misplaced photos"]
-    C --> E["Rival app only<br/>Select two groups → Merge"]
-    E -.-> F["Still to test<br/>Can users undo a merge?"]
-    classDef gap fill:#fff1d6,stroke:#b7791f,color:#713f12
-    classDef action fill:#d9f5ec,stroke:#16866a,color:#134e4a
-    class E gap
-    class D action
-```
-
-**Run the comparison.** You need Git and Python 3.10+. If you already have the repository, run just the last line from its root.
+**Run locally.** Use Git and Python 3.10+. Once cloned, the following commands work offline without a model account.
 
 ```sh
 git clone https://github.com/AmberHan/software-analysis-lab.git
 cd software-analysis-lab
-python -m salab compare Ours=examples/albums/ours.txt Rival=examples/albums/peer.txt
+python -m salab --help
 ```
 
-**Read the result.** Find “merging people” and look up `E005` and `E006` in the evidence table. Our app explicitly rules out merging. The rival describes how to do it. Neither document mentions undoing a merge. Test that separately.
-
-**Use your own materials.** Put your product first, then add each competitor as `Name=path`. Use plain text, Markdown or HTML. Transcribe any relevant screenshot text first. Append `--feature "Merging people"` to focus on one feature or `-o comparison.md` to save the report.
-
-## Where does a feature live in the code?
-
-Run these commands from the repository root. The first lists definitions and calls. The second traces callers of `scan`, the function that inventories a directory.
+Choose a command below. Replace `.` with your own project directory when needed.
 
 ```sh
-python -m salab semantic .
+# Compare product documents using the first product as the baseline
+python -m salab compare Atlas=examples/compare/atlas.md Birch=examples/compare/birch.md
+
+# Locate entry points and test candidates
+python -m salab takeover .
+
+# Find callers of a particular function
 python -m salab semantic . --focus salab.inventory.scan
 ```
 
-One caller is `salab.prompt.compose`, which builds prompts. When you change the scanning rules, check whether the generated prompts change too.
+For your own comparison, supply `Name=path` for each plain text, Markdown or HTML document. Transcribe screenshots first. To inspect an app package, run `python -m salab package "path-to-file"`. Results print to the terminal. Append `-o result.md` to save a new file.
 
-Replace `.` with your source directory, then replace `salab.inventory.scan` with a qualified name from the first report. Python works out of the box. [JavaScript and TypeScript](docs/automatic-analysis.md#english-quick-start) require extra setup. Static analysis does not run the application and may miss dynamic calls.
-
-## Turn a finding into a development task
-
-Record your recommendation in the [decision template](templates/en/case-report.md). For the photo app, first find out how often people see duplicate albums. If you decide to build merging, check that every photo survives the merge and that users can restore both original groups.
-
-[Analysis skill](skills/competitor-software-analysis/SKILL.md) · [Export a report with evidence](docs/cli.md#offline-handoffs) · [Before sharing](docs/compliance-and-safety.en.md)
+[Commands and options](docs/cli.md) · [Web sources and code analysis](docs/automatic-analysis.md#english-quick-start) · [Before sharing](docs/compliance-and-safety.en.md)
 
 ---
 
