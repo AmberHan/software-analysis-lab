@@ -52,10 +52,23 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: ${{ matrix.python }}
+      - name: Exercise the optional JS and TS compiler on Linux
+        if: runner.os == 'Linux'
+        run: |
+          npm install --prefix "$RUNNER_TEMP/ts" --ignore-scripts --no-audit --no-fund --no-save typescript@5.9.3
+          echo "SALAB_TEST_TYPESCRIPT=$RUNNER_TEMP/ts/node_modules/typescript/lib/typescript.js" >> "$GITHUB_ENV"
       - run: python -m unittest discover -s tests
       - name: Verify local reports and overwrite protection
         run: python tools/verify_salab.py
       - run: python -m pip install .
       - name: Exercise the installed command outside the checkout
         working-directory: ${{ runner.temp }}
-        run: salab report "${{ github.workspace }}" --lang zh --out handoff.md
+        run: |
+          salab report "${{ github.workspace }}" --lang zh --out handoff.md
+          salab semantic "${{ github.workspace }}" --focus salab.inventory.scan --json -o semantic.json
+          salab compare "Atlas=${{ github.workspace }}/examples/compare/atlas.md" "Birch=${{ github.workspace }}/examples/compare/birch.md" --bundle comparison
+          salab verify comparison
+      - name: Check packaged JS bridge
+        if: runner.os == 'Linux'
+        working-directory: ${{ runner.temp }}
+        run: salab semantic "$GITHUB_WORKSPACE/salab" --typescript "$SALAB_TEST_TYPESCRIPT" -o typescript.md

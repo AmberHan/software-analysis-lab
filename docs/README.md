@@ -2,6 +2,8 @@
 
 [中文首页](../README.zh-CN.md) · [English home](../README.md) · [模块导读 / How it works](modules.md) · [按任务选择 / Choose a task](tasks.md) · [案例与练习 / Examples](../cases/README.md)
 
+[自动分析与竞品对比 / Automated analysis](automatic-analysis.md) · [开源调研与取舍 / Design notes](analysis-sources.md)
+
 ## 从问题到决策
 
 | 我想做什么 | 从这里开始 | 参考材料 |

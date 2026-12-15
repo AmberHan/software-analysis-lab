@@ -2,6 +2,8 @@
 
 ## Unreleased · 未发布
 
+- [Automated analysis](docs/automatic-analysis.md) adds `semantic` for Python and optional JS/TS source graphs, plus `compare` for evidence-linked product comparisons. / 新增源码调用关系与影响分析，以及从产品资料到决策建议、证据表和交接包的自动对比。
+
 - Split the architecture template into a [code analysis map](templates/en/architecture-map.md) here and a [project handoff map](docs/maintenance.md) in the standards repository. / 本仓保留[代码分析地图](templates/architecture-map.md)，接手地图在规范仓库维护。
 - Documented [how we apply Vibe Coding Standards](CONTRIBUTING.md#maintenance-workflow) and added the CLI smoke check to CI. / 明确[本仓维护流程](CONTRIBUTING.zh-CN.md#本仓维护流程)，持续集成增加命令行冒烟验证。
 

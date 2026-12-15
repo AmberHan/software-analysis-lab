@@ -41,10 +41,7 @@ python -m salab takeover .
 
 The dot means the current project. Substitute your own path, for example `python -m salab architecture "../my-app"`. Both `takeover` and `architecture` inspect paths only. Read the relevant code or run tests to confirm behavior.
 
-<details>
-<summary>Feature preview · Automated product comparison and source analysis</summary>
-
-These examples require a development build with the new commands and sample files. Check `python -m salab --help` first and run only the commands listed in your version.
+### Automated product comparison and source analysis
 
 **Compare product documents.** Put your baseline product first. This example uses two fictional product descriptions from the repository and produces a feature matrix, evidence IDs and follow-up checks.
 
@@ -63,7 +60,7 @@ python -m salab semantic salab --focus render.cell
 
 Static analysis leaves the target application and its tests untouched. It can miss dynamic calls. JavaScript and TypeScript analysis also require Node.js and a trusted `typescript.js` file supplied via `--typescript`.
 
-</details>
+[Three-product walkthrough, HTTPS input and JS/TS setup](docs/automatic-analysis.md) · [Design notes and sources](docs/analysis-sources.md)
 
 ### Share findings with your team
 

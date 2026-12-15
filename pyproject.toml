@@ -21,5 +21,8 @@ Repository = "https://github.com/AmberHan/software-analysis-lab"
 [tool.setuptools]
 packages = ["salab"]
 
+[tool.setuptools.package-data]
+salab = ["*.cjs"]
+
 [tool.setuptools.dynamic]
 version = {attr = "salab.__version__"}

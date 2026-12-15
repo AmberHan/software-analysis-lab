@@ -41,10 +41,7 @@ python -m salab takeover . --lang zh
 
 `.` 代表当前项目。换成自己的项目路径即可，例如 `python -m salab architecture "../my-app" --lang zh`。`takeover` 和 `architecture` 只盘点路径。要确认程序实际怎样运行，还需要阅读代码或运行相关测试。
 
-<details>
-<summary>功能预览 · 自动对比产品资料与源码语义分析</summary>
-
-以下示例需要包含新命令和示例资料的开发版本。请先查看 `python -m salab --help`，仅运行当前版本列出的命令。
+### 自动对比产品资料与源码语义分析
 
 **自动对比产品资料**　把自己的产品放在第一位，作为对比基准。下面用两份随仓库提供的虚构产品说明生成对比表、证据编号和复核建议。
 
@@ -63,7 +60,7 @@ python -m salab semantic salab --focus render.cell --lang zh
 
 静态分析不会运行目标项目，动态调用可能遗漏。分析 JavaScript 或 TypeScript 还需要 Node.js，并用 `--typescript` 指定可信的 `typescript.js` 文件路径。
 
-</details>
+[查看三款产品的完整示例、网页输入和 JS/TS 用法](docs/automatic-analysis.md) · [开源参考与设计取舍](docs/analysis-sources.md)
 
 ### 我想把结论交给团队
 

@@ -1,7 +1,8 @@
-"""Create offline Markdown handoffs and repository maps / 离线生成项目交接材料。"""
+"""Analyze source, compare products and export reports / 源码分析、竞品对比与报告交付。"""
 
 import argparse
 import csv
+import json
 import sys
 from pathlib import Path
 
@@ -26,6 +27,23 @@ def main(argv=None):
     parser.add_argument("--version", action="version", version=f"salab {__version__}")
     commands = parser.add_subparsers(dest="command", required=True)
     prompt.add_commands(commands)
+    semantic = commands.add_parser("semantic", help="Read source and map calls / 源码语义与调用分析")
+    semantic.add_argument("directory", type=Path, nargs="?", default=Path("."))
+    semantic.add_argument("--focus", help="Qualified symbol for impact analysis / 指定符号分析影响")
+    semantic.add_argument("--typescript", type=Path, metavar="COMPILER_JS",
+                          help="Trusted typescript.js for JS/TS / 指定可信编译器以分析 JS/TS")
+    compare = commands.add_parser("compare", help="Compare product documents / 自动竞品对比")
+    compare.add_argument("products", nargs="+", metavar="NAME=SOURCE",
+                         help="First product is the baseline / 第一个产品为基准")
+    compare.add_argument("--feature", action="append", metavar="NAME|ALIAS")
+    compare.add_argument("--online", action="store_true", help="Allow explicit public HTTPS pages / 允许指定的公开网页")
+    for command in (semantic, compare):
+        command.add_argument("--lang", choices=("en", "zh"), default="en")
+        command.add_argument("--json", action="store_true", help="Structured results / 结构化结果")
+        output = command.add_mutually_exclusive_group()
+        output.add_argument("-o", "--out", type=Path)
+        if command is compare:
+            output.add_argument("--bundle", type=Path)
     init = commands.add_parser("init", help="Create an evidence log / 新建证据日志")
     init.add_argument("directory", type=Path, nargs="?", default=Path(".salab"))
     verify = commands.add_parser("verify", help="Check an offline handoff / 校验离线交接包")
@@ -46,6 +64,25 @@ def main(argv=None):
             command.add_argument("--evidence", type=Path, help="UTF-8 TSV / 证据日志")
     args = parser.parse_args(argv)
     try:
+        if args.command in ("semantic", "compare"):
+            if args.command == "semantic":
+                from .semantic import analyze, markdown
+                result = analyze(args.directory, args.focus, args.typescript)
+            else:
+                from .compare import compare_products, markdown
+                if args.json and args.bundle:
+                    parser.error("--json and --bundle are mutually exclusive")
+                result = compare_products(args.products, args.feature, args.online, args.lang)
+            text = (json.dumps(result, ensure_ascii=False, indent=2) + "\n"
+                    if args.json else markdown(result, args.lang))
+            if getattr(args, "bundle", None):
+                digest = export_bundle(args.bundle, text, args.lang, result["evidence"])
+                print(f"{args.bundle} · manifest.json SHA-256 {digest}")
+            elif args.out:
+                write_new(args.out, text)
+            else:
+                sys.stdout.write(text)
+            return
         if args.command == "prompt":
             prompt.run(args)
             return

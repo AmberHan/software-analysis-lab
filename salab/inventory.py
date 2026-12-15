@@ -67,10 +67,9 @@ def linked(path: Path) -> bool:
     return _linked(path.lstat())
 
 
-def scan(root: Path) -> Inventory:
+def project_files(root: Path):
     if not root.is_dir():
         raise ValueError(f"Expected a project directory / 需要项目目录: {root}")
-    result = Inventory()
     pending = [Path()]
     while pending:
         relative = pending.pop()
@@ -92,6 +91,12 @@ def scan(root: Path) -> Inventory:
                     files.append(name)
         # Match the previous walk order: local files first, then subtrees by name.
         for name in sorted(files):
-            result.record(relative / name)
+            yield relative / name
         pending.extend(relative / name for name in sorted(children, reverse=True))
+
+
+def scan(root: Path) -> Inventory:
+    result = Inventory()
+    for path in project_files(root):
+        result.record(path)
     return result

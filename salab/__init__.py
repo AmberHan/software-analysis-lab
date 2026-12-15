@@ -1,3 +1,3 @@
-"""Software Analysis Lab. Offline, path-based project handoffs."""
+"""Software Analysis Lab. Local source graphs, product comparisons and handoffs."""
 
 __version__ = "0.2.0.dev0"

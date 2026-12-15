@@ -20,6 +20,13 @@ flowchart TD
     B --> V["接收端校验 · verify"]
 ```
 
+## 两种自动分析 · Two analysis paths
+
+- `semantic` 复用目录筛选。由 [Python 解析器](../salab/python_graph.py)或[可选 JS/TS 编译器桥接程序](../salab/typescript.cjs)抽取定义、控制流和调用位置，再由[图遍历](../salab/semantic.py)定位受影响的调用方。
+- `compare` 只读取[显式指定的材料](../salab/product_sources.py)，经[维度提取与声明分类](../salab/features.py)生成[决策矩阵和五列证据](../salab/compare.py)，可接入原有交接包校验流程。
+
+See [automated analysis](automatic-analysis.md) for the source graph, product evidence pipeline and limitations. Both paths are separate from the inventory commands.
+
 ## 读代码时从哪里开始
 
 从 [`__main__.py`](../salab/__main__.py) 的 `main()` 看命令如何分发。例如，`report --evidence` 先检查记录，再扫描目录，最后生成 Markdown。指定 `--bundle` 时，还会把同一批记录写进交接包。

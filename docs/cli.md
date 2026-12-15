@@ -2,6 +2,8 @@
 
 [简体中文](cli.zh-CN.md) · [Home](../README.md) · [Worked report](../examples/upstream/report.md)
 
+See [automated analysis](automatic-analysis.md) for `semantic` and `compare`. Both support `--json`. Only `compare --online` requests explicit web pages.
+
 ## Run from a checkout
 
 Use Python 3.10 or later. Run from this project's root. No package installation, network connection, AI account or external service is needed for these commands.
@@ -79,4 +81,4 @@ Copy the example to create a text extension. Use an `id` starting with a lowerca
 
 ## Limits
 
-The map uses file names and extensions. A candidate entry, framework hint or test path needs confirmation. The tool never claims test success or infers a call graph. It shows up to ten paths per candidate list. It counts working-tree files, including untracked files, without consulting Git ignore rules. It skips hidden entries except `.github`, linked descendants, and [common output, dependency and sample directories](../salab/inventory.py). File and directory names may still be private. Inspect reports before sharing.
+The map uses file names and extensions. A candidate entry, framework hint or test path needs confirmation. Path inventory commands do not infer call graphs or test results. It shows up to ten paths per candidate list. It counts working-tree files, including untracked files, without consulting Git ignore rules. It skips hidden entries except `.github`, linked descendants, and [common output, dependency and sample directories](../salab/inventory.py). File and directory names may still be private. Inspect reports before sharing.
