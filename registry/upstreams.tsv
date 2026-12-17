@@ -21,3 +21,5 @@ Ponytail	DietrichGebert/ponytail	5cc61361772831d090f2f4c37129580d3be692ff	2026-1
 Craft Anything	storytold/craft-anything	44e20e77260cdfd717e6b3e070876cf05fb4c7dd	2026-12-14	M-003 暂缓；Study 已试跑（2026-12-18），Check 需已有重建版	HEAD
 Claude-BugHunter	elementalsouls/Claude-BugHunter	48b07c80a2cdf00e66ec542b1d292f3f4a2248fc	2026-12-14	与 Shannon M-005 合并再评估（2026-12-18），只提取 7 问关卡与 24 类索引，不整包安装	HEAD
 Shannon	KeygraphHQ/shannon	ccd96a286f635c6d1d7ccab1e353f7146ed81fc0	2026-12-17	M-005 待评估，仅观察，不安装；AGPL-3.0 只借机制	HEAD
+ARTEX	BaaRai/ARTEX	9c5069c6534391fd9ee656457cd8d53c6e9aa185	2026-12-18	待评估，并入 M-005 合并评估；AGPL-3.0 只借机制	HEAD
+nanolize	NVlabs/nanolize	749b983b059d8ccc957b9e717709bb68a011b1b7	2026-12-18	待评估，仓库瘦身保留行为	HEAD

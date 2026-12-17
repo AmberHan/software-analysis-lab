@@ -29,6 +29,7 @@
 | Shannon | AI 渗透测试：读源码找攻击面并真实利用证明漏洞，No exploit, no report | https://github.com/KeygraphHQ/shannon | AGPL-3.0 与本仓 MIT 不兼容，禁止复制代码，只借机制；依赖 Docker 与模型 Key、会真改删数据，仅限自有/已授权测试环境 | 待评估（2026-12-17 登记，M-005）：与 Claude-BugHunter 合并评估，未实测 | 不安装、不自建利用引擎；候选落法为只读攻击面清单 + SARIF 导入标 A 级 |
 | Claude-BugHunter | 84 个挖洞技能、24 类漏洞模式、7 问验证关卡 | https://github.com/elementalsouls/Claude-BugHunter | MIT；含企业攻击链内容，仅限自有/已授权资产 | 2026-12-18 起与 Shannon M-005 合并再评估：只评估提取 7 问关卡与 24 类索引，不整包安装。[研究记录](../docs/research-claude-bughunter-2026-12-14.md) | 不整包安装；提取机制改写 |
 | Cloudflare Security Audit Skill | 安全审计候选 | [官方仓库](https://github.com/cloudflare/security-audit-skill) | 未核实，加载前查 | 本轮不采用：厂商自测不足以说明本仓增益。[研究记录](../docs/research-cloudflare-security-audit-2026-12-14.md) | 不加载，仅上游观察 |
+| ARTEX | 自托管多 Agent 自主渗透测试：规划器拆意图、工人跑真实工具，发现绑定资产与 HTTP 流量证据，双图审计轨迹，带范围/审批/预算刹车 | https://github.com/BaaRai/ARTEX | AGPL-3.0，只借机制不抄代码；仅限自有/已授权环境 | 待评估（2026-12-18 登记）：并入 Shannon/BugHunter M-005 合并评估，未实测 | 不安装；候选落法为证据绑定与刹车机制借鉴 |
 | safe-anything | 一条命令查代码漏洞、泄露密钥和 Agent 危险配置 | https://github.com/erkamyaman/safe-anything | 未核实，加载前查；与 Rust Anything 同作者 | 待评估：合并前安检候选 | 评审通过后外部运行 |
 
 ## 产品规划与工程流程
@@ -40,6 +41,7 @@
 | Ponytail | 编码前先检查现有能力，减少重复实现 | [官方仓库](https://github.com/DietrichGebert/ponytail) | 未核实，加载前查 | 暂缓（2026-12-14）：与已有流程重叠，未核实本仓增益；极简约束已写入 vibe 全局规则。[评估依据](../docs/research-ponytail-2026-12-14.md) | 不安装，仅跟踪 |
 | Rust Anything | 把应用逐个函数移植到 Rust 并用录制回放验收：record 原行为、diff/gate 比对、enable/disable 可切回 | https://github.com/erkamyaman/rust-anything | MIT、本地运行无遥测；官方战绩需注意 fallback 与跳过项口径 | 待评估（2026-12-13 登记）：record/gate 模式可推广为老项目重构的特征测试门禁 | 评审通过后外部运行 |
 | Alibaba Open Code Review | 确定性工程管分片与定位、Agent 只做判断，号称同模型 token 只要通用 Agent 的九分之一 | https://github.com/alibaba/open-code-review | 未核实，加载前查 | 待评估：省 token 的评审路线，核对语言支持与内网可用性 | 评审通过后外部运行 |
+| nanolize | NVIDIA 开源：用现有编码 Agent 把仓库重写瘦身成 nano 版，保留行为、削减 token | https://github.com/NVlabs/nanolize | 未核实，加载前查 | 待评估（2026-12-18 登记）：与接手维护/老项目瘦身相关，先核行为保留的验收方式 | 评审通过后外部运行 |
 | OpenSRE | 读 CI 日志定位根因、把修复推到 PR 分支等人审 | https://github.com/Tracer-Cloud/opensre | 未核实，加载前查；只开 PR 不直合 | 待评估 | 评审通过后外部运行 |
 
 ## Agent 基础设施
