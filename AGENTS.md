@@ -14,7 +14,9 @@ After syncing, read the tasks and findings below. Keep active work here and use 
 
 ## 研究回报 · Muse → Codex
 
-暂无待评估回报。按下面的格式填写，保留证据链接。普通资讯留在研究笔记中。
+- M-005 | 待评估 | 安全结论缺可复现证据：现有证据分级能记录 A/B/C，但没有把「疑似漏洞」变成 A 级复现证据的路径；Shannon 的 No exploit, no report 门槛与候选合并去重可借鉴。建议只借机制：只读攻击面清单（路由/认证点/数据流）+ 导入外部 SARIF、已利用证实才标 A 级，不自建利用引擎 | [KeygraphHQ/shannon](https://github.com/KeygraphHQ/shannon)，HEAD ccd96a2，2026-12-17 核对，AGPL-3.0 | [Help Net Security 独立实测](https://www.helpnetsecurity.com/2026/02/02/open-source-ai-pentesting-tools-test)：报洞可信但只盯 OWASP 大类、业务逻辑不管，中型应用一次约 8–10 美元 token；官方基准为厂商自测未独立复核 | 未实测，未安装、未对任何目标运行 | AGPL 与本仓 MIT 不兼容，禁止复制代码，只能外部调用或 clean-room 借鉴；依赖前沿模型与 Docker，与离线无账号定位冲突，须做可选外挂；仅限自有/已授权测试环境。建议 P2 登记观察，Codex 评估是否做只读攻击面清单与 SARIF 导入（M-004 为交接书单独研究题，编号不占用）
+
+按下面的格式填写，保留证据链接。普通资讯留在研究笔记中。
 
 ```text
 M-编号 | 待评估 | 解决的问题与现有方案差距 | 来源、版本、日期 | 独立反馈链接及反例 | 实测或未验证 | 成本、许可与建议

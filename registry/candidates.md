@@ -24,5 +24,6 @@
 | Ponytail | 编码前先检查现有能力，减少重复实现 | [官方仓库](https://github.com/DietrichGebert/ponytail) | Skill/插件 | 暂缓（2026-12-14）。与已有流程重叠，未核实本仓增益。仅跟踪，不安装。[评估依据](../docs/research-ponytail-2026-12-14.md) |
 | Craft Anything | 外部行为对比与证据记录 | [官方仓库](https://github.com/storytold/craft-anything) | 工具/MCP | 暂缓。现有格式已覆盖记录需求，整包增益未证实。[试填记录](../docs/research-craft-anything-2026-12-14.md) |
 | Claude-BugHunter | 安全审计候选 | [官方仓库](https://github.com/elementalsouls/Claude-BugHunter) | Skill 包 | 不采用。现有流程重叠，未提供可复核的本仓收益，额外维护成本高。[研究记录](../docs/research-claude-bughunter-2026-12-14.md) |
+| Shannon | AI 渗透测试：读源码找攻击面并真实利用证明漏洞，No exploit, no report | [官方仓库](https://github.com/KeygraphHQ/shannon) | 工具 | 待评估（2026-12-17 登记，M-005）：AGPL-3.0 与本仓 MIT 不兼容，禁止复制代码；只借证据门槛与候选合并机制，候选落法为只读攻击面清单 + SARIF 导入标 A 级，不自建利用引擎。依赖 Docker 与模型 Key、会真改删数据，仅限自有/已授权测试环境。未实测 |
 
 评估时重点核对：许可证、最近维护、脚本是否安全、是否要求外传样本、与内网环境的兼容性（离线可用性）。

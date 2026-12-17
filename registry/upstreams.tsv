@@ -20,3 +20,4 @@ dstack (pstack fork)	EvilIrving/prompts-can	ebe4b062c25a86cbc4a93f478ba66033c8b0
 Ponytail	DietrichGebert/ponytail	5cc61361772831d090f2f4c37129580d3be692ff	2026-12-14	暂缓，仅观察，不安装	HEAD
 Craft Anything	storytold/craft-anything	44e20e77260cdfd717e6b3e070876cf05fb4c7dd	2026-12-14	M-003 暂缓，现有证据格式满足需求	HEAD
 Claude-BugHunter	elementalsouls/Claude-BugHunter	48b07c80a2cdf00e66ec542b1d292f3f4a2248fc	2026-12-14	M-003 不采用，仅保留上游观察	HEAD
+Shannon	KeygraphHQ/shannon	ccd96a286f635c6d1d7ccab1e353f7146ed81fc0	2026-12-17	M-005 待评估，仅观察，不安装；AGPL-3.0 只借机制	HEAD
