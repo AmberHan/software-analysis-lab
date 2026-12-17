@@ -8,7 +8,7 @@
 |---|---|---|---|---|---|
 | Zword | 面向 AI Agent 的反编译引擎，CLI + MCP，输出带字节证据与 complete/partial 状态的伪 C，适合快速分诊 | https://github.com/sai2fast/zword | Apache-2.0；项目很新、基准为作者自测，关键结论用 Ghidra/IDA 交叉验证 | 已实测（2026-12-13）：inspect /bin/ls 0.018s、decompile main 0.29s | 外部 CLI/MCP 调用，不把源码与二进制复制进本仓库 |
 | claude-reverse-engineering-skill | 给 Claude Code/Codex 的逆向工作流 Skill：识别文件、选已装工具、无头反编译、梳理网络面、带地址出报告 | https://github.com/EncidXVII/claude-reverse-engineering-skill | 未核实，加载前查 | 待评估 | 评审通过后装 Skill |
-| REA (Reverse Engineer Anything) | 一个 MCP 覆盖二进制、应用与运行时行为逆向，强调从喜欢的功能追到二进制层 | https://github.com/morluto/rea | 未核实，加载前查 | 待评估（只跟踪版本） | 评审通过后接 MCP |
+| REA (Reverse Engineer Anything) | 一个 MCP 覆盖二进制、应用与运行时行为逆向，强调从喜欢的功能追到二进制层 | https://github.com/morluto/rea | MIT（2026-12-18 核实）；深层反编译依赖 Hopper/Ghidra/IDA 等外部工具，商业工具须自备合法授权 | 待评估（只跟踪版本） | 评审通过后接 MCP |
 | GhidraMCP | 把 Ghidra 静态分析能力暴露给 Agent 的 MCP 服务 | https://github.com/13bm/GhidraMCP | 未核实，加载前查；依赖本地 Ghidra | 待评估 | 评审通过后接 MCP |
 | frida-mcp | Frida 动态分析 MCP：会话、脚本注入、进程与内存观察，跨平台 | https://github.com/fuzzmind/frida-mcp | 未核实，加载前查；注入类工具仅限自有/已授权目标 | 待评估 | 评审通过后接 MCP |
 | CLI-Anything | 自动把任意软件包成结构化 CLI 让 Agent 调用 | https://github.com/HKUDS/CLI-Anything | 未核实，加载前查；只对授权软件使用 | 待评估：竞品动态分析与自有工具 Agent 化 | 评审通过后外部运行 |
