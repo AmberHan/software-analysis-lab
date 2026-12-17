@@ -30,6 +30,7 @@
 | Claude-BugHunter | 84 个挖洞技能、24 类漏洞模式、7 问验证关卡 | https://github.com/elementalsouls/Claude-BugHunter | MIT；含企业攻击链内容，仅限自有/已授权资产 | 2026-12-18 起与 Shannon M-005 合并再评估：只评估提取 7 问关卡与 24 类索引，不整包安装。[研究记录](../docs/research-claude-bughunter-2026-12-14.md) | 不整包安装；提取机制改写 |
 | Cloudflare Security Audit Skill | 安全审计候选 | [官方仓库](https://github.com/cloudflare/security-audit-skill) | 未核实，加载前查 | 本轮不采用：厂商自测不足以说明本仓增益。[研究记录](../docs/research-cloudflare-security-audit-2026-12-14.md) | 不加载，仅上游观察 |
 | ARTEX | 自托管多 Agent 自主渗透测试：规划器拆意图、工人跑真实工具，发现绑定资产与 HTTP 流量证据，双图审计轨迹，带范围/审批/预算刹车 | https://github.com/BaaRai/ARTEX | AGPL-3.0，只借机制不抄代码；仅限自有/已授权环境 | 待评估（2026-12-18 登记）：并入 Shannon/BugHunter M-005 合并评估，未实测 | 不安装；候选落法为证据绑定与刹车机制借鉴 |
+| Decepticon | 自主红队 Agent：16 个专职 Agent 按杀伤链分工、每目标干净上下文，含漏洞研究五段流水线（扫描→检测→双通道验证→PoC→补丁）与 REA/Ghidra 逆向集成 | https://github.com/BitterSecurity/Decepticon | Apache-2.0；含遥测说明（TELEMETRY.md），加载前查；仅限自有/已授权目标，自带授权安全门 | 待评估（2026-12-18 登记）：并入 Shannon/BugHunter/ARTEX M-005 合并评估，未实测 | 不安装；候选落法为验证关卡与分工机制借鉴 |
 | safe-anything | 一条命令查代码漏洞、泄露密钥和 Agent 危险配置 | https://github.com/erkamyaman/safe-anything | 未核实，加载前查；与 Rust Anything 同作者 | 待评估：合并前安检候选 | 评审通过后外部运行 |
 
 ## 产品规划与工程流程

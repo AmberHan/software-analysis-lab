@@ -23,3 +23,4 @@ Claude-BugHunter	elementalsouls/Claude-BugHunter	48b07c80a2cdf00e66ec542b1d292f3
 Shannon	KeygraphHQ/shannon	ccd96a286f635c6d1d7ccab1e353f7146ed81fc0	2026-12-17	M-005 待评估，仅观察，不安装；AGPL-3.0 只借机制	HEAD
 ARTEX	BaaRai/ARTEX	9c5069c6534391fd9ee656457cd8d53c6e9aa185	2026-12-18	待评估，并入 M-005 合并评估；AGPL-3.0 只借机制	HEAD
 nanolize	NVlabs/nanolize	749b983b059d8ccc957b9e717709bb68a011b1b7	2026-12-18	待评估，仓库瘦身保留行为	HEAD
+Decepticon	BitterSecurity/Decepticon	621c618f0c0eedc0076e3e53a6053eea519c5306	2026-12-18	待评估，并入 M-005 合并评估；Apache-2.0，含遥测说明	HEAD
