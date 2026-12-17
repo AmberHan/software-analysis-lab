@@ -1,6 +1,8 @@
 # 能力货架：候选工具与 Skill
 
 > 本目录只登记、不内置第三方代码与二进制。真实任务需要某项能力时，按线取货：先安全审查（脚本、hooks、是否外传样本、许可证），再小样本试跑，评审通过才下载或加载，版本以 [upstreams.tsv](upstreams.tsv) 钉住的提交为准；用完把结论回写评审状态。登记不代表采用，暂缓/不采用的条目保留是为了不重复评估。评估按 `docs/skill-evaluation.md` 执行；许可证未核实的条目标明，加载前先查。
+>
+> 更新机制：[upstreams.tsv](upstreams.tsv) 里每条登记的上游由 GitHub Actions 每周日 20:30（北京时间）自动只读检查（`upstream-check` 工作流），有新提交自动开 Issue 待人工确认是否吸收；也可随时在 Actions 页手动触发，或本地跑 `bash tools/check-upstreams.sh`。新登记条目只要写进 upstreams.tsv 就自动纳入检查，无需改工作流。
 
 ## 代码逆向与反编译
 
