@@ -5,7 +5,7 @@ claude-reverse-engineering-skill	EncidXVII/claude-reverse-engineering-skill	c801
 REA	morluto/rea	81b39487837ceac56cba7c3873a206d12c972eb8	2026-12-13	待评估	HEAD
 GhidraMCP	13bm/GhidraMCP	954f91f11fe0d20b20cc20842f273db47e25abcc	2026-12-13	待评估	HEAD
 frida-mcp	fuzzmind/frida-mcp	aa36b1742578879bfe9f4886509fb4c478f2114a	2026-12-13	待评估	HEAD
-Addy Osmani Agent Skills	addyosmani/agent-skills	57d90c8b288b6d87787e6451f24af6e095ef4488	2026-12-13	待评估，与 Matt Pocock 技能重叠，只评估独有技能	HEAD
+Addy Osmani Agent Skills	addyosmani/agent-skills	57d90c8b288b6d87787e6451f24af6e095ef4488	2026-12-13	5 个独有技能已对照（2026-12-18），约束棘轮与废弃迁移已提取进 vibe，不整包安装	HEAD
 Context Mode	mksglu/context-mode	227719f888e466f9299dfba807a2e1ec43d83f3e	2026-12-14	待评估，上下文瘦身宣称需实测	HEAD
 Archify	tt-a1i/archify	e49d268e89f10970039b2e14975a2da39720fa73	2026-12-14	待评估，架构图	HEAD
 GitDiagram	ahmedkhaleel2004/gitdiagram	66239fecad46a80a7b46dd933a05df8a73a94d1b	2026-12-14	待评估，仓库架构图	HEAD
@@ -17,7 +17,7 @@ Chrome DevTools MCP	ChromeDevTools/chrome-devtools-mcp	09ccf1c00bcbe3fa8d4d89fd1
 OpenSRE	Tracer-Cloud/opensre	73d8f596dddae040cbfd2838548010174b28cf41	2026-12-14	待评估，CI 修复	HEAD
 Cloudflare Security Audit Skill	cloudflare/security-audit-skill	b76cf16b6b6b9d386f37ca15dbc8b4d292c9a7f6	2026-12-14	M-003 本轮不采用，仅保留上游观察	HEAD
 dstack (pstack fork)	EvilIrving/prompts-can	ebe4b062c25a86cbc4a93f478ba66033c8b0fbc7	2026-12-14	已试用验证方法，分支更新后人工复核 dstack 子目录，不安装整包	refs/heads/promptpaste
-Ponytail	DietrichGebert/ponytail	5cc61361772831d090f2f4c37129580d3be692ff	2026-12-14	暂缓，仅观察，不安装	HEAD
-Craft Anything	storytold/craft-anything	44e20e77260cdfd717e6b3e070876cf05fb4c7dd	2026-12-14	M-003 暂缓，现有证据格式满足需求	HEAD
-Claude-BugHunter	elementalsouls/Claude-BugHunter	48b07c80a2cdf00e66ec542b1d292f3f4a2248fc	2026-12-14	M-003 不采用，仅保留上游观察	HEAD
+Ponytail	DietrichGebert/ponytail	5cc61361772831d090f2f4c37129580d3be692ff	2026-12-14	暂缓，仅观察，不安装；极简约束已写入 vibe 全局规则	HEAD
+Craft Anything	storytold/craft-anything	44e20e77260cdfd717e6b3e070876cf05fb4c7dd	2026-12-14	M-003 暂缓；Study 已试跑（2026-12-18），Check 需已有重建版	HEAD
+Claude-BugHunter	elementalsouls/Claude-BugHunter	48b07c80a2cdf00e66ec542b1d292f3f4a2248fc	2026-12-14	与 Shannon M-005 合并再评估（2026-12-18），只提取 7 问关卡与 24 类索引，不整包安装	HEAD
 Shannon	KeygraphHQ/shannon	ccd96a286f635c6d1d7ccab1e353f7146ed81fc0	2026-12-17	M-005 待评估，仅观察，不安装；AGPL-3.0 只借机制	HEAD

@@ -36,7 +36,7 @@ Project handoff guides, team collaboration practices and maintenance templates m
 
 以下研究和上游记录保留当时的判断及历史路径。当前通用规范由新仓库维护。 / Research notes preserve historical decisions and paths. The standards repository maintains current guidance.
 
-- [验证试验](dstack-pilot.md) · [扩展评估](skill-evaluation.md) · [候选清单](../registry/candidates.md) · [已采用清单](../registry/adopted.md)
+- [验证试验](dstack-pilot.md) · [扩展评估](skill-evaluation.md) · [能力货架](../registry/candidates.md) · [已采用清单](../registry/adopted.md)
 - [上游同步](upstream-sync.md) · [上游登记表](../registry/upstreams.tsv) · [检查脚本](../tools/check-upstreams.sh)
 - [2026-12-14 资讯补充](supplement-2026-12-14.md) · [dstack 研究简报](research-dstack-2026-12-14.md)
 
