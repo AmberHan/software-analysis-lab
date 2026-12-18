@@ -39,5 +39,6 @@ Project handoff guides, team collaboration practices and maintenance templates m
 - [验证试验](dstack-pilot.md) · [扩展评估](skill-evaluation.md) · [能力货架](../registry/candidates.md) · [已采用清单](../registry/adopted.md)
 - [上游同步](upstream-sync.md) · [上游登记表](../registry/upstreams.tsv) · [检查脚本](../tools/check-upstreams.sh)
 - [2026-12-14 资讯补充](supplement-2026-12-14.md) · [dstack 研究简报](research-dstack-2026-12-14.md)
+- [M-005 安全审计合并评估](research-m005-security-evidence-2026-12-18.md) · [Shannon 试跑验收清单](research-shannon-trial-checklist-2026-12-18.md)
 
 本地检查命令为 `python tools/check_repo.py`。Run it from the repository root for an offline documentation check.
