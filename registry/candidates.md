@@ -28,7 +28,7 @@
 
 | 名称 | 用途 | 来源 | 许可证/边界 | 评审状态 | 加载方式 |
 |---|---|---|---|---|---|
-| Shannon | AI 渗透测试：读源码找攻击面并真实利用证明漏洞，No exploit, no report | https://github.com/KeygraphHQ/shannon | AGPL-3.0 与本仓 MIT 不兼容，禁止复制代码，只借机制；依赖 Docker 与模型 Key、会真改删数据，仅限自有/已授权测试环境 | 待评估（2026-12-17 登记，M-005）：与 Claude-BugHunter 合并评估，未实测 | 不安装、不自建利用引擎；候选落法为只读攻击面清单 + SARIF 导入标 A 级 |
+| Shannon | AI 渗透测试：读源码找攻击面并真实利用证明漏洞，No exploit, no report | https://github.com/KeygraphHQ/shannon | AGPL-3.0 与本仓 MIT 不兼容，禁止复制代码，只借机制；依赖 Docker 与模型 Key、会真改删数据，仅限自有/已授权测试环境 | 待评估（2026-12-17 登记，M-005）：与 Claude-BugHunter 合并评估，未实测；[试跑验收清单](../docs/research-shannon-trial-checklist-2026-12-18.md)已备（2026-12-18） | 不安装、不自建利用引擎；候选落法为只读攻击面清单 + SARIF 导入标 A 级 |
 | Claude-BugHunter | 84 个挖洞技能、24 类漏洞模式、7 问验证关卡 | https://github.com/elementalsouls/Claude-BugHunter | MIT；含企业攻击链内容，仅限自有/已授权资产 | 2026-12-18 起与 Shannon M-005 合并再评估：只评估提取 7 问关卡与 24 类索引，不整包安装。[研究记录](../docs/research-claude-bughunter-2026-12-14.md) | 不整包安装；提取机制改写 |
 | Cloudflare Security Audit Skill | 安全审计候选 | [官方仓库](https://github.com/cloudflare/security-audit-skill) | 未核实，加载前查 | 本轮不采用：厂商自测不足以说明本仓增益。[研究记录](../docs/research-cloudflare-security-audit-2026-12-14.md) | 不加载，仅上游观察 |
 | ARTEX | 自托管多 Agent 自主渗透测试：规划器拆意图、工人跑真实工具，发现绑定资产与 HTTP 流量证据，双图审计轨迹，带范围/审批/预算刹车 | https://github.com/BaaRai/ARTEX | AGPL-3.0，只借机制不抄代码；仅限自有/已授权环境 | 待评估（2026-12-18 登记）：并入 Shannon/BugHunter M-005 合并评估，未实测 | 不安装；候选落法为证据绑定与刹车机制借鉴 |
