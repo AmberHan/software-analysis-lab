@@ -28,6 +28,10 @@ jobs:
         env:
           BEFORE: ${{ github.event.before }}
         run: python3 tools/check_title.py --since "$BEFORE"
+      - name: Check commit attribution and secrets
+        env:
+          BEFORE: ${{ github.event.before || github.event.pull_request.base.sha }}
+        run: python3 tools/check_commits.py --since "$BEFORE"
       - name: Check documentation and registry
         run: python3 tools/check_repo.py
       - name: Check shell syntax and notification behavior
