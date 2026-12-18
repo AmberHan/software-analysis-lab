@@ -12,12 +12,12 @@ spec.loader.exec_module(check_commits)
 class SecretScanTests(unittest.TestCase):
     def test_flags_token_shapes(self):
         self.assertTrue(list(check_commits.secret_hits("key = 'ghp_" + "a" * 36 + "'")))
-        self.assertTrue(list(check_commits.secret_hits("-----BEGIN PRIVATE KEY-----")))
-        self.assertTrue(list(check_commits.secret_hits('api_key = "abcd1234efgh5678"')))
+        self.assertTrue(list(check_commits.secret_hits("-----BEGIN " + "PRIVATE KEY-----")))
+        self.assertTrue(list(check_commits.secret_hits("api_" + 'key = "abcd1234efgh5678"')))
 
     def test_ignores_prose_and_placeholders(self):
         self.assertFalse(list(check_commits.secret_hits("token 预算与密钥扫描说明")))
-        self.assertFalse(list(check_commits.secret_hits('api_key = "your-example-key-here"')))
+        self.assertFalse(list(check_commits.secret_hits("api_" + 'key = "your-example-key-here"')))
 
     def test_attribution_trailers(self):
         self.assertTrue(check_commits.ATTRIBUTION.search("fix: x\n\nCo-authored-by: Bot <b@x>"))
