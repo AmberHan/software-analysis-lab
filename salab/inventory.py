@@ -21,6 +21,7 @@ ENTRY = {
     "__main__.py", "main.py", "app.py", "main.go", "main.rs", "index.ts",
     "index.js", "main.ts", "main.js", "Main.java", "Program.cs", "main.c",
 }
+PACKAGE_FORMATS = {"apk", "aar", "apks", "xapk", "ipa", "appx", "msix", "exe"}
 SOURCE = {
     ".py", ".go", ".rs", ".js", ".ts", ".tsx", ".jsx", ".java", ".kt",
     ".cs", ".c", ".cpp", ".swift", ".rb", ".php", ".sh", ".ps1",
@@ -35,6 +36,7 @@ class Inventory:
     entry: list[str] = field(default_factory=list)
     tests: list[str] = field(default_factory=list)
     workflows: list[str] = field(default_factory=list)
+    has_package: bool = False
 
     def record(self, path: Path):
         name = path.name
@@ -97,6 +99,12 @@ def project_files(root: Path):
 
 def scan(root: Path) -> Inventory:
     result = Inventory()
+    venv_scripts = set()
     for path in project_files(root):
+        # project_files yields a directory's files before its subdirectories.
+        if path.name == "pyvenv.cfg":
+            venv_scripts.add(path.parent / "Scripts")
+        if path.suffix.lower()[1:] in PACKAGE_FORMATS and path.parent not in venv_scripts:
+            result.has_package = True
         result.record(path)
     return result

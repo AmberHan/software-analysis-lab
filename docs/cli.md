@@ -32,6 +32,33 @@ In a virtual environment, run `python -m pip install .` from this checkout. Pip 
 
 All scan commands accept `--lang en` (default), `--lang zh` and `--out NEW.md`. Standard output is the default. File output uses UTF-8 and refuses to overwrite an existing file. The parent directory must exist.
 
+## On-demand guides
+
+Plain `compare` and `package` reports offer a missing guide after printing the result. Answer `y`, `yes` or `是` to download. Enter, refusal and download failures preserve the report. Redirected output gets a hint on stderr without reading stdin. Suppress hints with `--json`, `--out`, `--bundle` or `--no-skill-hints`.
+
+```sh
+python -m salab skill list
+python -m salab skill search android
+python -m salab skill recommend apk --json
+python -m salab skill status
+python -m salab prompt build . --task compare
+```
+
+Assistants can query `recommend compare` or `recommend package`. Ask once if a guide is needed and the result includes a `question`. Comparison prompts favor package review when a visible file has a supported extension. This is a hint only. No filenames or sample text enter the suggestion. Prompt generation is offline and does not call a model. Use `--no-skill-hints` to omit suggestions.
+
+After consent, `fetch` downloads one guide immediately without a second question. Substitute `competitor-software-analysis` for general product reviews.
+
+```sh
+python -m salab skill fetch package-evidence
+python -m salab skill show package-evidence
+python -m salab prompt build . --task compare --skill package-evidence
+python -m salab skill remove package-evidence
+```
+
+Only `SKILL.md` and `LICENSE` from a pinned revision of this repository enter `~/.salab/updates/on-demand/<commit>/<name>/`. SHA-256 is checked on download and read. No sample uploads, scripts or global installations. Include text explicitly with `--skill`. Pass the same optional `--home PATH` throughout. Existing subscriptions take precedence. Removal affects only the pinned cache copy and leaves subscriptions and rollback history intact. On verification failure, `status` exits 2. Back up and inspect the files or choose a new home.
+
+Reference entries cannot be downloaded. PATH + or - indicates command discovery only. Check versions, permissions and MCP connectivity separately. See the [candidate list](../registry/candidates.md).
+
 ## Local updates
 
 For an older checkout, first run `git pull --ff-only origin main` on a clean `main`. Run these examples from the repository, or replace `python -m salab` with an up-to-date installed `salab` command elsewhere.

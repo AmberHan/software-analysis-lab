@@ -128,10 +128,13 @@ Python source analysis works out of the box. [JavaScript and TypeScript require 
 GitHub Actions checks upstreams weekly. To update your own copy, run these commands in the checkout.
 
 ```sh
+python -m salab skill list       # Browse guides and tool references offline
 python -m salab update           # Preview changes on GitHub
 python -m salab update --apply   # Install the analysis Skill or sync your selections
 python -m salab update --status  # Verify installed versions offline
 ```
+
+The [on-demand library](docs/cli.md#on-demand-guides) supports one-time downloads. Interactive comparisons and package reports offer missing guides and default to skipping them. Comparison prompts include consent instructions for the assistant.
 
 To update the checkout too, run `python -m salab update --project --apply` on a clean `main`. See [local updates](docs/cli.md#local-updates) for optional sources, prompt usage and rollback.
 

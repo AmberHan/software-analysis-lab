@@ -6,7 +6,7 @@ import json
 import sys
 from pathlib import Path
 
-from . import __version__, prompt, update
+from . import __version__, prompt, skills, update
 from .bundle import export_bundle, verify_bundle
 from .evidence import FIELDS, evidence
 from .inventory import scan
@@ -27,6 +27,7 @@ def main(argv=None):
     parser.add_argument("--version", action="version", version=f"salab {__version__}")
     commands = parser.add_subparsers(dest="command", required=True)
     prompt.add_commands(commands)
+    skills.add_commands(commands)
     update.add_commands(commands)
     semantic = commands.add_parser("semantic", help="Read source and map calls / 源码语义与调用分析")
     semantic.add_argument("directory", type=Path, nargs="?", default=Path("."))
@@ -47,6 +48,9 @@ def main(argv=None):
         output.add_argument("-o", "--out", type=Path)
         if command in (compare, package):
             output.add_argument("--bundle", type=Path)
+            command.add_argument("--home", type=Path, help="Skill storage / 技能缓存目录")
+            command.add_argument("--no-skill-hints", action="store_true",
+                                 help="Skip optional Skill suggestions / 本次跳过技能提醒")
     init = commands.add_parser("init", help="Create an evidence log / 新建证据日志")
     init.add_argument("directory", type=Path, nargs="?", default=Path(".salab"))
     verify = commands.add_parser("verify", help="Check an offline handoff / 校验离线交接包")
@@ -93,6 +97,12 @@ def main(argv=None):
                 write_new(args.out, text)
             else:
                 sys.stdout.write(text)
+            if args.command in skills.TASKS:
+                sys.stdout.flush()
+                skills.offer(args)
+            return
+        if args.command == "skill":
+            skills.run(args)
             return
         if args.command == "update":
             update.run(args)

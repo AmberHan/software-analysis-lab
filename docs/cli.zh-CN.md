@@ -32,6 +32,33 @@ python -m salab report . --lang zh --evidence examples/upstream/evidence.zh-CN.t
 
 三个盘点命令都接受 `--lang en`（默认）、`--lang zh` 和 `--out 新文件.md`。默认打印到终端。写入文件时使用 UTF-8，拒绝覆盖已有文件，父目录需已存在。
 
+## 按需技能库
+
+`compare` 和 `package` 输出普通报告后，交互终端会询问是否下载缺失的可选指南。输入 `y`、`yes` 或“是”才下载。回车、拒绝或下载失败均保留报告。重定向时只在标准错误显示提示，不读取输入。`--json`、`--out`、`--bundle` 或 `--no-skill-hints` 会关闭提醒。
+
+```sh
+python -m salab skill list --lang zh
+python -m salab skill search android --lang zh
+python -m salab skill recommend apk --lang zh --json
+python -m salab skill status --lang zh
+python -m salab prompt build . --task compare --lang zh
+```
+
+AI 助手可按任务查询 `recommend compare` 或 `recommend package`。只在确实需要且返回 `question` 时问一次。竞品提示词会根据目录中可见的安装包后缀优先推荐专项指南，文件名和样本内容不会进入询问。后缀仅作线索。提示词不调用模型、不联网。`--no-skill-hints` 可关闭建议。
+
+确认后，显式执行 `fetch` 会立即联网下载一项，不再二次询问。以下以安装包为例，普通竞品复核可换成 `competitor-software-analysis`。
+
+```sh
+python -m salab skill fetch package-evidence
+python -m salab skill show package-evidence
+python -m salab prompt build . --task compare --lang zh --skill package-evidence
+python -m salab skill remove package-evidence
+```
+
+只从本仓固定提交下载 `SKILL.md` 和 `LICENSE` 到 `~/.salab/updates/on-demand/<提交>/<名称>/`，下载和读取时核对 SHA-256。不会上传样本、执行脚本或改动全局 Skill。仅指定 `--skill` 才把正文加入提示词。各命令可沿用相同的 `--home 路径`。已有订阅优先复用。`remove` 仅移除当前固定版本的按需副本，订阅及其回退点保持原样。校验失败时 `status` 返回 2，请先备份检查或换用新的 `--home`。
+
+“仅参考”项不可下载。`PATH +` 表示找到相关命令，`-` 表示未找到。它不验证版本、授权或 MCP 连接。外部引擎需另行评审和配置。详见[候选清单](../registry/candidates.md)。
+
 ## 本地更新
 
 第一次使用旧版源码时，在干净的 `main` 上先执行 `git pull --ff-only origin main`。以下示例在仓库目录运行。已安装新版命令的用户可以在其他目录把 `python -m salab` 换成 `salab`。

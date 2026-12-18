@@ -13,12 +13,11 @@ from xml.etree.ElementTree import ParseError
 from xml.parsers.expat import ExpatError
 
 from .android_manifest import android, default_label, xml
-from .inventory import linked
+from .inventory import PACKAGE_FORMATS as FORMATS, linked
 from .render import cell, table
 from .windows_metadata import windows_exe
 
 MB = 1024 * 1024
-FORMATS = {"apk", "aar", "apks", "xapk", "ipa", "appx", "msix", "exe"}
 LABELS = {
     "name": ("Application", "应用名称"), "identifier": ("Identifier", "应用标识"),
     "version": ("Version", "版本"), "build": ("Build", "构建号"),

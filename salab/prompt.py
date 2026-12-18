@@ -5,7 +5,8 @@ from pathlib import Path
 from .inventory import scan
 from .prompt_profile import TASKS, change, load, unpack
 from .skill_sources import REA, SOURCES
-from .skill_store import installed
+from .skill_cache import DEFAULT, PACKAGE, guide
+from .skills import advice
 
 
 def compose(args):
@@ -57,8 +58,14 @@ def compose(args):
             state = t("active", "已生效")
             modules[f"plugin/{label}"] = plugin[args.lang]
         status.append(f"{label} · {state}")
-    if getattr(args, "skill", None):
-        commit, text = installed(args.home, args.skill)
+    if args.task == "compare" and not args.no_skill_hints:
+        suggested = PACKAGE if data.has_package else DEFAULT
+        if suggested != args.skill and args.skill != PACKAGE:
+            hint = advice(args.home, suggested, args.lang == "zh")
+            modules["optional-skill"] = hint
+            status.append(hint)
+    if args.skill:
+        commit, text = guide(args.home, args.skill)
         label = f"skill/{args.skill}@{commit[:12]}"
         modules[label] = text.strip()
         status.append(label)
@@ -88,9 +95,11 @@ def add_commands(parent):
         if inspect:
             sub.add_argument("directory", type=Path, nargs="?", default=Path("."))
             sub.add_argument("--task", choices=TASKS, default="takeover")
-            sub.add_argument("--skill", choices=[name for name in SOURCES if name != REA],
+            sub.add_argument("--skill", choices=[name for name in SOURCES if name != REA] + [PACKAGE],
                              help="Include a verified local text / 附加已校验的本地 Skill 文本")
             sub.add_argument("--home", type=Path, help="Skill storage / 同 update --home")
+            sub.add_argument("--no-skill-hints", action="store_true",
+                             help="Skip optional Skill suggestions / 本次跳过技能提醒")
             sub.add_argument("--lang", choices=("en", "zh"), default="en")
         elif name == "enable":
             sub.add_argument("plugin", type=Path)

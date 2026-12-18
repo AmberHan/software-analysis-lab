@@ -128,10 +128,13 @@ python -m salab report . --lang zh -o report.md
 GitHub Actions 每周检查上游。要把更新用到自己的电脑上，在仓库目录运行以下命令。
 
 ```sh
+python -m salab skill list --lang zh     # 离线查看可下载指南和候选工具
 python -m salab update           # 联网预览
 python -m salab update --apply   # 首次安装竞品分析 Skill，以后同步已选来源
 python -m salab update --status  # 离线检查本地版本
 ```
+
+[按需技能库](docs/cli.zh-CN.md#按需技能库)支持单次下载。竞品对比和安装包分析会在终端提示缺失的可选指南，默认跳过。生成 AI 提示词时也会给出询问建议。
 
 想同时更新源码，在干净的 `main` 上运行 `python -m salab update --project --apply`。订阅其他项目的 Skill、生成提示词和回退的方法见[本地更新指南](docs/cli.zh-CN.md#本地更新)。
 
