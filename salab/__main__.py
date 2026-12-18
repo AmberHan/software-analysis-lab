@@ -49,6 +49,8 @@ def main(argv=None):
         if command in (compare, package):
             output.add_argument("--bundle", type=Path)
             command.add_argument("--home", type=Path, help="Skill storage / 技能缓存目录")
+            command.add_argument("--need", choices=skills.MATCHES, type=str.lower,
+                                 help="Choose a guide to suggest / 指定需要的能力")
             command.add_argument("--no-skill-hints", action="store_true",
                                  help="Skip optional Skill suggestions / 本次跳过技能提醒")
     init = commands.add_parser("init", help="Create an evidence log / 新建证据日志")

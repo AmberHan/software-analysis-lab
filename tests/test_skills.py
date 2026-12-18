@@ -1,14 +1,16 @@
+import hashlib
 import io
 import json
 import tempfile
 import unittest
 import zipfile
 from contextlib import redirect_stderr, redirect_stdout
+from dataclasses import replace
 from pathlib import Path
 from unittest.mock import patch
 
 from salab.__main__ import main
-from salab.skill_cache import DEFAULT, PACKAGE, PIN, directory
+from salab.skill_cache import DEFAULT, GUIDES, PACKAGE, PIN, REPO, TOOL_PIN, directory
 from salab.skill_store import switch
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -33,10 +35,11 @@ class SkillTests(unittest.TestCase):
         self.addCleanup(mock.stop)
 
     def download(self, url, timeout):
-        prefix = f"https://raw.githubusercontent.com/AmberHan/software-analysis-lab/{PIN}/"
+        prefix = f"https://raw.githubusercontent.com/{REPO}/"
         self.assertTrue(url.startswith(prefix))
-        path = url[len(prefix):]
-        self.assertIn(path, ("LICENSE", f"skills/{DEFAULT}/SKILL.md", f"skills/{PACKAGE}/SKILL.md"))
+        commit, path = url[len(prefix):].split("/", 1)
+        self.assertIn(commit, (PIN, TOOL_PIN))
+        self.assertIn(path, ["LICENSE", *(g.path for g in GUIDES.values() if g.repo == REPO)])
         return io.BytesIO((ROOT / path).read_bytes().replace(b"\r\n", b"\n"))
 
     def cli(self, *args, answer=None, error=False):
@@ -55,13 +58,51 @@ class SkillTests(unittest.TestCase):
     def test_offline_catalog_and_boundaries(self):
         with patch("salab.skills.shutil.which", return_value=None):
             items = json.loads(self.cli("skill", "search", "Android", "--json")[0])
-        self.assertEqual([r["name"] for r in items if r["downloadable"]], [PACKAGE])
+        self.assertEqual({r["name"] for r in items if r["downloadable"]},
+                         {PACKAGE, "reverse-engineering", "frida-mcp"})
         self.assertIn({"frida": False}, [r["on_path"] for r in items])
-        for name in ("rea", "rea-version", "../outside", "https://example.org"):
+        for name in ("unknown", "rea-version", "../outside", "https://example.org"):
             self.cli("skill", "fetch", name, error=True)
         self.cli("skill", "show", PACKAGE, error=True)
         self.assertFalse(self.home.exists())
         self.network.assert_not_called()
+
+    def test_all_reverse_guides_are_selectable_and_removable(self):
+        routes = {"reverse": "reverse-engineering", "artifact": "rea", "native": "zword",
+                  "static": "ghidra-mcp", "runtime": "frida-mcp", "web": "chrome-devtools-mcp",
+                  "architecture": "archify", "cli": "cli-anything"}
+        rows = json.loads(self.cli("skill", "list", "--json")[0])
+        self.assertEqual({r["name"] for r in rows}, {DEFAULT, PACKAGE, *routes.values()})
+        for task, name in routes.items():
+            with self.subTest(name=name), patch.dict(GUIDES):
+                source = GUIDES[name]
+                self.network.side_effect = self.download
+                if source.repo != REPO:
+                    # Exercise the real path mapping without vendoring upstream material.
+                    payload = {p: p.encode() for p, _ in source.files().values()}
+                    def digest(path):
+                        return hashlib.sha256(payload[path]).hexdigest()
+                    GUIDES[name] = replace(source, entry=digest(source.path), license=digest("LICENSE"),
+                                           notice=digest("NOTICE") if source.notice else "")
+                    prefix = f"https://raw.githubusercontent.com/{source.repo}/{source.commit}/"
+                    self.network.side_effect = lambda url, timeout: io.BytesIO(payload[url.removeprefix(prefix)])
+                self.network.reset_mock()
+                item, = json.loads(self.cli("skill", "recommend", task, "--json")[0])
+                self.assertEqual(item["name"], name)
+                self.assertIn(source.repo, item["question"])
+                self.assertIn(name, self.cli("prompt", "build", self.project, "--need", task)[0])
+                self.cli(*COMPARE, "--need", task, answer="n\n")
+                self.network.assert_not_called()
+                self.cli(*COMPARE, "--need", task, answer="y\n")
+                self.assertEqual(self.network.call_count, len(source.files()))
+                text = self.cli("skill", "show", name)[0].strip()
+                prompt = self.cli("prompt", "build", self.project, "--task", "compare", "--skill", name)[0]
+                self.assertIn(text, prompt)
+                self.assertIn(source.commit[:12], prompt)
+                self.assertNotIn("optional-skill", prompt)
+                self.assertNotIn("question", json.loads(self.cli("skill", "recommend", name, "--json")[0])[0])
+                self.cli("skill", "remove", name)
+                self.assertFalse(directory(self.home, name).exists())
 
     def test_virtual_environment_executables_do_not_trigger_package_suggestions(self):
         (self.project / "pyvenv.cfg").touch()

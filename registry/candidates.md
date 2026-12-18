@@ -1,6 +1,6 @@
 # 能力货架：候选工具与 Skill
 
-> 本目录只登记、不内置第三方代码与二进制。真实任务需要某项能力时，按线取货：先安全审查（脚本、hooks、是否外传样本、许可证），再小样本试跑，评审通过才下载或加载，版本以 [upstreams.tsv](upstreams.tsv) 钉住的提交为准；用完把结论回写评审状态。登记不代表采用，暂缓/不采用的条目保留是为了不重复评估。评估按 `docs/skill-evaluation.md` 执行；许可证未核实的条目标明，加载前先查。
+> 本目录不内置第三方代码和二进制。已纳入[按需技能库](../docs/cli.zh-CN.md#按需技能库)的逆向指南无需另行评审。征得用户同意后按[固定版本](../salab/skill_cache.py)下载文本，工具及服务独立配置。其余候选沿用[筛选标准](../docs/skill-evaluation.md)，版本跟踪见 [upstreams.tsv](upstreams.tsv)。
 >
 > 更新机制：[upstreams.tsv](upstreams.tsv) 里每条登记的上游由 GitHub Actions 每周日 20:30（北京时间）自动只读检查（`upstream-check` 工作流），有新提交自动开 Issue 待人工确认是否吸收；也可随时在 Actions 页手动触发，或本地跑 `bash tools/check-upstreams.sh`。新登记条目只要写进 upstreams.tsv 就自动纳入检查，无需改工作流。
 
@@ -8,21 +8,21 @@
 
 | 名称 | 用途 | 来源 | 许可证/边界 | 评审状态 | 加载方式 |
 |---|---|---|---|---|---|
-| Zword | 面向 AI Agent 的反编译引擎，CLI + MCP，输出带字节证据与 complete/partial 状态的伪 C，适合快速分诊 | https://github.com/sai2fast/zword | Apache-2.0；项目很新、基准为作者自测，关键结论用 Ghidra/IDA 交叉验证 | 已实测（2026-12-13）：inspect /bin/ls 0.018s、decompile main 0.29s | 外部 CLI/MCP 调用，不把源码与二进制复制进本仓库 |
-| claude-reverse-engineering-skill | 给 Claude Code/Codex 的逆向工作流 Skill：识别文件、选已装工具、无头反编译、梳理网络面、带地址出报告 | https://github.com/EncidXVII/claude-reverse-engineering-skill | 未核实，加载前查 | 待评估 | 评审通过后装 Skill |
-| REA (Reverse Engineer Anything) | 一个 MCP 覆盖二进制、应用与运行时行为逆向，强调从喜欢的功能追到二进制层 | https://github.com/morluto/rea | MIT（2026-12-18 核实）；深层反编译依赖 Hopper/Ghidra/IDA 等外部工具，商业工具须自备合法授权 | 待评估（只跟踪版本） | 评审通过后接 MCP |
-| GhidraMCP | 把 Ghidra 静态分析能力暴露给 Agent 的 MCP 服务 | https://github.com/13bm/GhidraMCP | 未核实，加载前查；依赖本地 Ghidra | 待评估 | 评审通过后接 MCP |
-| frida-mcp | Frida 动态分析 MCP：会话、脚本注入、进程与内存观察，跨平台 | https://github.com/fuzzmind/frida-mcp | 未核实，加载前查；注入类工具仅限自有/已授权目标 | 待评估 | 评审通过后接 MCP |
-| CLI-Anything | 自动把任意软件包成结构化 CLI 让 Agent 调用 | https://github.com/HKUDS/CLI-Anything | 未核实，加载前查；只对授权软件使用 | 待评估：竞品动态分析与自有工具 Agent 化 | 评审通过后外部运行 |
+| Zword | 面向 AI Agent 的反编译引擎，CLI + MCP，输出带字节证据与 complete/partial 状态的伪 C，适合快速分诊 | https://github.com/sai2fast/zword | Apache-2.0；项目很新、基准为作者自测，关键结论用 Ghidra/IDA 交叉验证 | 本仓指南已加入，已实测（2026-12-13）：inspect /bin/ls 0.018s、decompile main 0.29s | `salab skill fetch zword` |
+| claude-reverse-engineering-skill | 给 Claude Code/Codex 的逆向工作流 Skill：识别文件、选已装工具、无头反编译、梳理网络面、带地址出报告 | https://github.com/EncidXVII/claude-reverse-engineering-skill | Apache-2.0 | 上游指南已加入 | `salab skill fetch reverse-engineering` |
+| REA (Reverse Engineer Anything) | 一个 MCP 覆盖二进制、应用与运行时行为逆向，强调从喜欢的功能追到二进制层 | https://github.com/morluto/rea | MIT（2026-12-18 核实）；深层反编译依赖 Hopper/Ghidra/IDA 等外部工具，商业工具须自备合法授权 | 上游指南已加入 | `salab skill fetch rea` |
+| GhidraMCP | 把 Ghidra 静态分析能力暴露给 Agent 的 MCP 服务 | https://github.com/13bm/GhidraMCP | Apache-2.0；依赖本地 Ghidra | 本仓指南已加入 | `salab skill fetch ghidra-mcp` |
+| frida-mcp | Frida 动态分析 MCP：会话、脚本注入、进程与内存观察，跨平台 | https://github.com/fuzzmind/frida-mcp | MIT；注入类工具仅限自有/已授权目标 | 本仓指南已加入 | `salab skill fetch frida-mcp` |
+| CLI-Anything | 自动把任意软件包成结构化 CLI 让 Agent 调用 | https://github.com/HKUDS/CLI-Anything | Apache-2.0；只对授权软件使用 | 上游指南已加入 | `salab skill fetch cli-anything` |
 
 ## 竞品分析与结构可视化
 
 | 名称 | 用途 | 来源 | 许可证/边界 | 评审状态 | 加载方式 |
 |---|---|---|---|---|---|
-| Archify | 本地 Skill 把想法、计划或代码库变成可交互架构图，节点钉提交、带耦合诊断 | https://github.com/tt-a1i/archify | Apache-2.0；本地运行，代码不出机器 | 待评估：与 GitDiagram 二选一试，接手/私有仓库优先 | 评审通过后装 Skill，装前审安装脚本 |
+| Archify | 本地 Skill 把想法、计划或代码库变成可交互架构图，节点钉提交、带耦合诊断 | https://github.com/tt-a1i/archify | Apache-2.0；本地运行，代码不出机器 | 上游指南已加入 | `salab skill fetch archify` |
 | GitDiagram | 在线服务把公开 GitHub 仓库变成可交互架构图，改链接即用，带一分钟讲解视频 | https://github.com/ahmedkhaleel2004/gitdiagram | MIT；私有仓库需交 token 给第三方，禁止这样用 | 待评估：公开竞品快速分诊 | 在线使用或 MCP，不安装；自托管门槛高不考虑 |
 | Craft Anything | clean-room 研究原版外部表现、重建、逐项比对，320 个工具，CLI/MCP | https://github.com/storytold/craft-anything | Apache-2.0；仅自有/已授权目标，alpha 版 | 暂缓（M-003）：现有证据格式已覆盖；Study 已试跑（2026-12-18，clean-room 抓取成功，Check 需已有重建版）。[试填记录](../docs/research-craft-anything-2026-12-14.md) | 官方预编译包外部运行，走 MCP 会话 |
-| Chrome DevTools MCP | Chrome 官方 MCP，Agent 直接操控真实浏览器调试、截图、测性能 | https://github.com/ChromeDevTools/chrome-devtools-mcp | 官方实现优先；未核实许可证，加载前查 | 待评估：动态分析与前端验证 | 评审通过后接 MCP |
+| Chrome DevTools MCP | Chrome 官方 MCP，Agent 直接操控真实浏览器调试、截图、测性能 | https://github.com/ChromeDevTools/chrome-devtools-mcp | Apache-2.0 | 上游指南已加入 | `salab skill fetch chrome-devtools-mcp` |
 
 ## 安全审计
 

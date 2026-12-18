@@ -55,9 +55,17 @@ python -m salab prompt build . --task compare --lang zh --skill package-evidence
 python -m salab skill remove package-evidence
 ```
 
-只从本仓固定提交下载 `SKILL.md` 和 `LICENSE` 到 `~/.salab/updates/on-demand/<提交>/<名称>/`，下载和读取时核对 SHA-256。不会上传样本、执行脚本或改动全局 Skill。仅指定 `--skill` 才把正文加入提示词。各命令可沿用相同的 `--home 路径`。已有订阅优先复用。`remove` 仅移除当前固定版本的按需副本，订阅及其回退点保持原样。校验失败时 `status` 返回 2，请先备份检查或换用新的 `--home`。
+从各来源固定提交下载 `SKILL.md`、`LICENSE` 和适用的 `NOTICE` 到 `~/.salab/updates/on-demand/<提交>/<名称>/`，下载和读取时核对 SHA-256。不会上传样本、执行脚本或改动全局 Skill。仅指定 `--skill` 才把正文加入提示词。各命令可沿用相同的 `--home 路径`。已有订阅优先复用。`remove` 仅移除当前固定版本的按需副本，订阅及其回退点保持原样。校验失败时 `status` 返回 2，请先备份检查或换用新的 `--home`。
 
-“仅参考”项不可下载。`PATH +` 表示找到相关命令，`-` 表示未找到。它不验证版本、授权或 MCP 连接。外部引擎需另行评审和配置。详见[候选清单](../registry/candidates.md)。
+逆向指南均已开放，使用 `skill recommend reverse --lang zh` 查询，用户同意后按返回的名称执行 `skill fetch reverse-engineering`。`compare`、`package` 和 `prompt build/status` 可用 `--need` 指定下表任务或技能名，替换默认建议。`--skill` 仍须给出技能名。
+
+| 任务 | 指南 | 来源 |
+| --- | --- | --- |
+| `reverse`、`artifact` | `reverse-engineering`、`rea` | 上游逆向工作流和 REA |
+| `native`、`static`、`runtime` | `zword`、`ghidra-mcp`、`frida-mcp` | 本仓编写的工具指南 |
+| `web`、`architecture`、`cli` | `chrome-devtools-mcp`、`archify`、`cli-anything` | 上游 Chrome DevTools、Archify 和 CLI Hub 入口 |
+
+仅缓存指南正文和许可文件。上游配套手册、脚本、引擎和 MCP 不会自动安装。`PATH +` 表示找到相关命令，`-` 表示未找到。它不验证版本、授权或 MCP 连接。外部引擎需独立配置。详见[候选清单](../registry/candidates.md)。
 
 ## 本地更新
 

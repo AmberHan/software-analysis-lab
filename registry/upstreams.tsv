@@ -1,19 +1,19 @@
 # name	repo	recorded_commit	checked_date	note	ref
 Zword	sai2fast/zword	026c080ccff0c80c4023cdc96660af9fa3804e20	2026-12-13	已实测 v0.2.2	HEAD
 Rust Anything	erkamyaman/rust-anything	1af897855425708f7e60800e2640589c7d956e2b	2026-12-13	待评估	HEAD
-claude-reverse-engineering-skill	EncidXVII/claude-reverse-engineering-skill	c80130dcb4ddbeb9f663352ff86ad72dd2d29c2a	2026-12-13	待评估	HEAD
-REA	morluto/rea	81b39487837ceac56cba7c3873a206d12c972eb8	2026-12-13	待评估	HEAD
-GhidraMCP	13bm/GhidraMCP	954f91f11fe0d20b20cc20842f273db47e25abcc	2026-12-13	待评估	HEAD
-frida-mcp	fuzzmind/frida-mcp	aa36b1742578879bfe9f4886509fb4c478f2114a	2026-12-13	待评估	HEAD
+claude-reverse-engineering-skill	EncidXVII/claude-reverse-engineering-skill	c80130dcb4ddbeb9f663352ff86ad72dd2d29c2a	2026-12-13	已加入按需指南	HEAD
+REA	morluto/rea	81b39487837ceac56cba7c3873a206d12c972eb8	2026-12-13	已加入按需指南	HEAD
+GhidraMCP	13bm/GhidraMCP	954f91f11fe0d20b20cc20842f273db47e25abcc	2026-12-13	已加入按需指南	HEAD
+frida-mcp	fuzzmind/frida-mcp	aa36b1742578879bfe9f4886509fb4c478f2114a	2026-12-13	已加入按需指南	HEAD
 Addy Osmani Agent Skills	addyosmani/agent-skills	57d90c8b288b6d87787e6451f24af6e095ef4488	2026-12-13	5 个独有技能已对照（2026-12-18），约束棘轮与废弃迁移已提取进 vibe，不整包安装	HEAD
 Context Mode	mksglu/context-mode	227719f888e466f9299dfba807a2e1ec43d83f3e	2026-12-14	待评估，上下文瘦身宣称需实测	HEAD
-Archify	tt-a1i/archify	e49d268e89f10970039b2e14975a2da39720fa73	2026-12-14	待评估，架构图	HEAD
+Archify	tt-a1i/archify	e49d268e89f10970039b2e14975a2da39720fa73	2026-12-14	已加入按需指南，架构图	HEAD
 GitDiagram	ahmedkhaleel2004/gitdiagram	66239fecad46a80a7b46dd933a05df8a73a94d1b	2026-12-14	待评估，仓库架构图	HEAD
 Orca	stablyai/orca	56be5811009fe78b2dbb36aeffff1c8626e8b09c	2026-12-14	待评估，多 Agent 编排	HEAD
 Alibaba Open Code Review	alibaba/open-code-review	d924178d2637413fbf924d138922a59a778c2c5a	2026-12-14	待评估，代码评审	HEAD
 safe-anything	erkamyaman/safe-anything	affa73fd0b46570b98fb9b971f6377e6cc128090	2026-12-14	待评估，Agent 配置安检	HEAD
-CLI-Anything	HKUDS/CLI-Anything	34f519533bc175d2fe287ab8316b0dd99bb9cc43	2026-12-14	待评估，软件 Agent 化	HEAD
-Chrome DevTools MCP	ChromeDevTools/chrome-devtools-mcp	09ccf1c00bcbe3fa8d4d89fd1313c6cca69bc0e9	2026-12-14	待评估，浏览器动态分析	HEAD
+CLI-Anything	HKUDS/CLI-Anything	34f519533bc175d2fe287ab8316b0dd99bb9cc43	2026-12-14	已加入按需指南，软件 Agent 化	HEAD
+Chrome DevTools MCP	ChromeDevTools/chrome-devtools-mcp	09ccf1c00bcbe3fa8d4d89fd1313c6cca69bc0e9	2026-12-14	已加入按需指南，浏览器动态分析	HEAD
 OpenSRE	Tracer-Cloud/opensre	73d8f596dddae040cbfd2838548010174b28cf41	2026-12-14	待评估，CI 修复	HEAD
 Cloudflare Security Audit Skill	cloudflare/security-audit-skill	b76cf16b6b6b9d386f37ca15dbc8b4d292c9a7f6	2026-12-14	M-003 本轮不采用，仅保留上游观察	HEAD
 dstack (pstack fork)	EvilIrving/prompts-can	ebe4b062c25a86cbc4a93f478ba66033c8b0fbc7	2026-12-14	已试用验证方法，分支更新后人工复核 dstack 子目录，不安装整包	refs/heads/promptpaste

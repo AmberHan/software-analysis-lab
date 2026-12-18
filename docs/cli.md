@@ -55,9 +55,17 @@ python -m salab prompt build . --task compare --skill package-evidence
 python -m salab skill remove package-evidence
 ```
 
-Only `SKILL.md` and `LICENSE` from a pinned revision of this repository enter `~/.salab/updates/on-demand/<commit>/<name>/`. SHA-256 is checked on download and read. No sample uploads, scripts or global installations. Include text explicitly with `--skill`. Pass the same optional `--home PATH` throughout. Existing subscriptions take precedence. Removal affects only the pinned cache copy and leaves subscriptions and rollback history intact. On verification failure, `status` exits 2. Back up and inspect the files or choose a new home.
+Only `SKILL.md`, `LICENSE` and applicable `NOTICE` files from pinned sources enter `~/.salab/updates/on-demand/<commit>/<name>/`. SHA-256 is checked on download and read. No sample uploads, scripts or global installations. Include text explicitly with `--skill`. Pass the same optional `--home PATH` throughout. Existing subscriptions take precedence. Removal affects only the pinned cache copy and leaves subscriptions and rollback history intact. On verification failure, `status` exits 2. Back up and inspect the files or choose a new home.
 
-Reference entries cannot be downloaded. PATH + or - indicates command discovery only. Check versions, permissions and MCP connectivity separately. See the [candidate list](../registry/candidates.md).
+Use `skill recommend reverse` and, after consent, `skill fetch reverse-engineering`. Override the suggestion in `compare`, `package` or `prompt build/status` with `--need TASK` or `--need NAME`. Use the guide name for `--skill`.
+
+| Tasks | Guides | Source |
+| --- | --- | --- |
+| `reverse`, `artifact` | `reverse-engineering`, `rea` | Upstream workflow and REA |
+| `native`, `static`, `runtime` | `zword`, `ghidra-mcp`, `frida-mcp` | Local guides for external tools |
+| `web`, `architecture`, `cli` | `chrome-devtools-mcp`, `archify`, `cli-anything` | Upstream Chrome DevTools, Archify and CLI Hub entries |
+
+Companion manuals, scripts, engines and MCP servers are separate. PATH + or - indicates command discovery only. Check versions, permissions and MCP connectivity separately. See the [candidate list](../registry/candidates.md).
 
 ## Local updates
 
